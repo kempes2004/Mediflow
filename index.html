@@ -34,8 +34,49 @@
         <p>&copy; 2027 MEDIFLOW. <span id="footer-text">Tous droits réservés.</span></p>
     </footer>
 
-    <!-- C'est ici qu'on lie le cerveau (JavaScript) à la page -->
-    <script src="script.js"></script>
+    <script>
+        // Dictionnaire de traductions
+        const translations = {
+            fr: {
+                welcome: "Bienvenue sur MEDIFLOW",
+                subtitle: "La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.",
+                btnRegister: "Inscrire mon établissement",
+                btnLogin: "Se connecter",
+                footer: "Tous droits réservés.",
+                langButton: "EN"
+            },
+            en: {
+                welcome: "Welcome to MEDIFLOW",
+                subtitle: "The independent medical platform for hospitals, clinics, and approved suppliers.",
+                btnRegister: "Register my facility",
+                btnLogin: "Log in",
+                footer: "All rights reserved.",
+                langButton: "FR"
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function updateLanguage() {
+            const t = translations[currentLang];
+            
+            document.getElementById('welcome-text').textContent = t.welcome;
+            document.getElementById('subtitle-text').textContent = t.subtitle;
+            document.getElementById('btn-register').textContent = t.btnRegister;
+            document.getElementById('btn-login').textContent = t.btnLogin;
+            document.getElementById('footer-text').textContent = t.footer;
+            document.getElementById('lang-toggle').textContent = t.langButton;
+            
+            document.documentElement.lang = currentLang;
+        }
+
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            updateLanguage();
+        });
+
+        updateLanguage();
+    </script>
 
 </body>
 </html>
