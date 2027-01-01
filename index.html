@@ -3,14 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MEDIFLOW - Accueil</title>
+    <title>MEDIFLOW</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333; text-align: center; padding: 20px; margin: 0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
         header { background-color: #0056b3; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
         .logo { font-size: 1.2rem; font-weight: bold; }
+        #lang-toggle { background-color: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        .page { display: none; }
+        .page.active { display: block; }
         .btn { display: inline-block; background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-size: 16px; border: none; cursor: pointer; width: 80%; max-width: 300px; }
         .btn-secondary { background-color: white; color: #0056b3; border: 2px solid #0056b3; }
-        #lang-toggle { background-color: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer; width: auto; }
+        .container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
+        h2 { color: #0056b3; margin-bottom: 20px; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; font-size: 14px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+        .info-box { background-color: #e6f0fa; border-left: 4px solid #0056b3; padding: 10px; margin-bottom: 20px; font-size: 13px; color: #555; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #0056b3; text-decoration: none; cursor: pointer; }
+        main { text-align: center; }
     </style>
 </head>
 <body>
@@ -20,29 +31,97 @@
         <button id="lang-toggle">EN</button>
     </header>
 
-    <main>
-        <h2 id="welcome-text">Bienvenue sur MEDIFLOW</h2>
-        <p id="subtitle-text">La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.</p>
-        
-        <br>
-        <button class="btn" id="btn-register">Inscrire mon établissement
-        <br><br>
-        <button class="btn btn-secondary" id="btn-login">Se connecter</button>
-    </main>
+    <!-- PAGE D'ACCUEIL -->
+    <div id="home-page" class="page active">
+        <main>
+            <h2 id="welcome-text">Bienvenue sur MEDIFLOW</h2>
+            <p id="subtitle-text">La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.</p>
+            
+            <br>
+            <button class="btn" id="btn-register" onclick="showPage('register-page')">Inscrire mon établissement</button>
+            <br><br>
+            <button class="btn btn-secondary" id="btn-login">Se connecter</button>
+        </main>
+    </div>
 
-    <footer style="margin-top: 40px; color: #666; font-size: 14px;">
-        <p>&copy; 2027 MEDIFLOW. <span id="footer-text">Tous droits réservés.</span></p>
-    </footer>
+    <!-- PAGE D'INSCRIPTION -->
+    <div id="register-page" class="page">
+        <div class="container">
+            <h2 id="form-title">Inscription de l'établissement</h2>
+            
+            <div class="info-box" id="info-box">
+                ⚠️ Votre inscription sera examinée par l'équipe MEDIFLOW avant validation.
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label id="label-name" for="facility-name">Nom de l'établissement *</label>
+                    <input type="text" id="facility-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="label-type" for="facility-type">Type d'établissement *</label>
+                    <select id="facility-type" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="hopital">Hôpital</option>
+                        <option value="clinique">Clinique</option>
+                        <option value="centre-sante">Centre de santé</option>
+                        <option value="cabinet">Cabinet médical</option>
+                        <option value="laboratoire">Laboratoire</option>
+                        <option value="pharmacie">Pharmacie</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label id="label-address" for="address">Adresse complète *</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label id="label-phone" for="phone">Numéro de téléphone *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="label-email" for="email">Email de contact *</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="label-license" for="license">Numéro d'agrément / Licence *</label>
+                    <input type="text" id="license" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="label-password" for="password">Mot de passe *</label>
+                    <input type="password" id="password" required minlength="6">
+                </div>
+
+                <button type="submit" class="btn" id="btn-submit">Soumettre l'inscription</button>
+            </form>
+
+            <a class="back-link" id="back-link" onclick="showPage('home-page')">← Retour à l'accueil</a>
+        </div>
+    </div>
 
     <script>
-        // Dictionnaire de traductions
         const translations = {
             fr: {
                 welcome: "Bienvenue sur MEDIFLOW",
                 subtitle: "La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.",
                 btnRegister: "Inscrire mon établissement",
                 btnLogin: "Se connecter",
-                footer: "Tous droits réservés.",
+                formTitle: "Inscription de l'établissement",
+                infoBox: "⚠️ Votre inscription sera examinée par l'équipe MEDIFLOW avant validation.",
+                labelName: "Nom de l'établissement *",
+                labelType: "Type d'établissement *",
+                labelAddress: "Adresse complète *",
+                labelPhone: "Numéro de téléphone *",
+                labelEmail: "Email de contact *",
+                labelLicense: "Numéro d'agrément / Licence *",
+                labelPassword: "Mot de passe *",
+                btnSubmit: "Soumettre l'inscription",
+                backLink: "← Retour à l'accueil",
                 langButton: "EN"
             },
             en: {
@@ -50,12 +129,28 @@
                 subtitle: "The independent medical platform for hospitals, clinics, and approved suppliers.",
                 btnRegister: "Register my facility",
                 btnLogin: "Log in",
-                footer: "All rights reserved.",
+                formTitle: "Facility Registration",
+                infoBox: "⚠️ Your registration will be reviewed by the MEDIFLOW team before validation.",
+                labelName: "Facility Name *",
+                labelType: "Facility Type *",
+                labelAddress: "Full Address *",
+                labelPhone: "Phone Number *",
+                labelEmail: "Contact Email *",
+                labelLicense: "License / Registration Number *",
+                labelPassword: "Password *",
+                btnSubmit: "Submit Registration",
+                backLink: "← Back to Home",
                 langButton: "FR"
             }
         };
 
         let currentLang = 'fr';
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
 
         function updateLanguage() {
             const t = translations[currentLang];
@@ -64,7 +159,17 @@
             document.getElementById('subtitle-text').textContent = t.subtitle;
             document.getElementById('btn-register').textContent = t.btnRegister;
             document.getElementById('btn-login').textContent = t.btnLogin;
-            document.getElementById('footer-text').textContent = t.footer;
+            document.getElementById('form-title').textContent = t.formTitle;
+            document.getElementById('info-box').textContent = t.infoBox;
+            document.getElementById('label-name').textContent = t.labelName;
+            document.getElementById('label-type').textContent = t.labelType;
+            document.getElementById('label-address').textContent = t.labelAddress;
+            document.getElementById('label-phone').textContent = t.labelPhone;
+            document.getElementById('label-email').textContent = t.labelEmail;
+            document.getElementById('label-license').textContent = t.labelLicense;
+            document.getElementById('label-password').textContent = t.labelPassword;
+            document.getElementById('btn-submit').textContent = t.btnSubmit;
+            document.getElementById('back-link').textContent = t.backLink;
             document.getElementById('lang-toggle').textContent = t.langButton;
             
             document.documentElement.lang = currentLang;
@@ -73,6 +178,14 @@
         document.getElementById('lang-toggle').addEventListener('click', () => {
             currentLang = currentLang === 'fr' ? 'en' : 'fr';
             updateLanguage();
+        });
+
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(currentLang === 'fr' ? 
+                '✅ Inscription soumise avec succès ! Vous recevrez un email de confirmation sous 48h.' : 
+                '✅ Registration submitted successfully! You will receive a confirmation email within 48h.');
+            showPage('home-page');
         });
 
         updateLanguage();
