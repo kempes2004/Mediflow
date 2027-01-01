@@ -47,6 +47,15 @@
         .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
         .status-validated { background-color: #d4edda; color: #155724; }
         .status-pending { background-color: #fff3cd; color: #856404; }
+
+        /* Marketplace styles */
+        .product-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: center; }
+        .product-emoji { font-size: 3rem; margin-bottom: 10px; }
+        .product-name { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; color: #333; }
+        .product-desc { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+        .product-price { font-size: 1.2rem; font-weight: bold; color: #0056b3; margin-bottom: 10px; }
+        .btn-add { background-color: #28a745; color: white; width: 100%; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
+        .btn-add:hover { background-color: #218838; }
     </style>
 </head>
 <body>
@@ -162,13 +171,13 @@
         </div>
         <h3 id="menu-title">Accès rapide</h3>
         <div class="menu-grid">
-            <button class="menu-item" onclick="alert('Marketplace - Bientôt disponible')">
+            <!-- LIEN MIS À JOUR VERS LA MARKETPLACE -->
+            <button class="menu-item" onclick="showPage('marketplace-page')">
                 <span class="menu-item-icon">🛒</span> <span id="menu-marketplace">Marketplace</span>
             </button>
             <button class="menu-item" onclick="alert('Mes commandes - Bientôt disponible')">
                 <span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span>
             </button>
-            <!-- LIEN MIS À JOUR VERS LA PAGE FOURNISSEURS -->
             <button class="menu-item" onclick="showPage('suppliers-page')">
                 <span class="menu-item-icon">🤝</span> <span id="menu-suppliers">Fournisseurs agréés</span>
             </button>
@@ -182,7 +191,7 @@
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
     </div>
 
-    <!-- PAGE FOURNISSEURS AGRÉÉS (NOUVEAU) -->
+    <!-- PAGE FOURNISSEURS AGRÉÉS -->
     <div id="suppliers-page" class="page">
         <div class="container">
             <h2 id="suppliers-title">Fournisseurs agréés</h2>
@@ -214,6 +223,40 @@
 
             <button class="btn" id="btn-add-supplier" style="width: 100%; margin-top: 10px;" onclick="alert('Fonctionnalité d\'ajout en cours de développement')">+ Ajouter un fournisseur</button>
             <a class="back-link" id="suppliers-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div>
+    </div>
+
+    <!-- PAGE MARKETPLACE (NOUVEAU) -->
+    <div id="marketplace-page" class="page">
+        <div class="container">
+            <h2 id="marketplace-title">Marketplace Médicale</h2>
+            <p id="marketplace-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Équipements et consommables auprès de nos fournisseurs agréés.</p>
+            
+            <div class="product-card">
+                <div class="product-emoji">🩺</div>
+                <div class="product-name" id="prod1-name">Stéthoscope Professionnel</div>
+                <div class="product-desc" id="prod1-desc">Haute qualité, double face, idéal pour la cardiologie.</div>
+                <div class="product-price" id="prod1-price">45,00 €</div>
+                <button class="btn-add" id="prod1-btn" onclick="addToCart('Stéthoscope Professionnel')">Ajouter au panier</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-emoji">😷</div>
+                <div class="product-name" id="prod2-name">Masques Chirurgicaux (Boîte de 50)</div>
+                <div class="product-desc" id="prod2-desc">Masques à 3 plis, norme EN 14683, type IIR.</div>
+                <div class="product-price" id="prod2-price">8,50 €</div>
+                <button class="btn-add" id="prod2-btn" onclick="addToCart('Masques Chirurgicaux')">Ajouter au panier</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-emoji">🩸</div>
+                <div class="product-name" id="prod3-name">Tensiomètre Électronique</div>
+                <div class="product-desc" id="prod3-desc">Bras, écran LCD rétroéclairé, mémoire de 2 utilisateurs.</div>
+                <div class="product-price" id="prod3-price">32,00 €</div>
+                <button class="btn-add" id="prod3-btn" onclick="addToCart('Tensiomètre Électronique')">Ajouter au panier</button>
+            </div>
+
+            <a class="back-link" id="marketplace-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
 
@@ -262,7 +305,23 @@
                 statusValid: "Validé",
                 statusPending: "En attente",
                 btnAddSupplier: "+ Ajouter un fournisseur",
-                suppliersBackLink: "← Retour au tableau de bord"
+                suppliersBackLink: "← Retour au tableau de bord",
+                marketplaceTitle: "Marketplace Médicale",
+                marketplaceSubtitle: "Équipements et consommables auprès de nos fournisseurs agréés.",
+                prod1Name: "Stéthoscope Professionnel",
+                prod1Desc: "Haute qualité, double face, idéal pour la cardiologie.",
+                prod1Price: "45,00 €",
+                prod1Btn: "Ajouter au panier",
+                prod2Name: "Masques Chirurgicaux (Boîte de 50)",
+                prod2Desc: "Masques à 3 plis, norme EN 14683, type IIR.",
+                prod2Price: "8,50 €",
+                prod2Btn: "Ajouter au panier",
+                prod3Name: "Tensiomètre Électronique",
+                prod3Desc: "Bras, écran LCD rétroéclairé, mémoire de 2 utilisateurs.",
+                prod3Price: "32,00 €",
+                prod3Btn: "Ajouter au panier",
+                marketplaceBackLink: "← Retour au tableau de bord",
+                alertAdd: " a été ajouté à votre panier !"
             },
             en: {
                 welcome: "Welcome to MEDIFLOW",
@@ -307,7 +366,23 @@
                 statusValid: "Validated",
                 statusPending: "Pending",
                 btnAddSupplier: "+ Add a supplier",
-                suppliersBackLink: "← Back to Dashboard"
+                suppliersBackLink: "← Back to Dashboard",
+                marketplaceTitle: "Medical Marketplace",
+                marketplaceSubtitle: "Equipment and consumables from our approved suppliers.",
+                prod1Name: "Professional Stethoscope",
+                prod1Desc: "High quality, dual-head, ideal for cardiology.",
+                prod1Price: "45.00 €",
+                prod1Btn: "Add to cart",
+                prod2Name: "Surgical Masks (Box of 50)",
+                prod2Desc: "3-ply masks, EN 14683 standard, type IIR.",
+                prod2Price: "8.50 €",
+                prod2Btn: "Add to cart",
+                prod3Name: "Electronic Blood Pressure Monitor",
+                prod3Desc: "Arm, backlit LCD screen, 2-user memory.",
+                prod3Price: "32.00 €",
+                prod3Btn: "Add to cart",
+                marketplaceBackLink: "← Back to Dashboard",
+                alertAdd: " has been added to your cart!"
             }
         };
 
@@ -323,6 +398,13 @@
             if (confirm(currentLang === 'fr' ? 'Êtes-vous sûr de vouloir vous déconnecter ?' : 'Are you sure you want to log out?')) {
                 showPage('home-page');
             }
+        }
+
+        function addToCart(productNameFr) {
+            const name = currentLang === 'fr' ? productNameFr : 
+                         (productNameFr === 'Stéthoscope Professionnel' ? 'Professional Stethoscope' : 
+                          productNameFr === 'Masques Chirurgicaux' ? 'Surgical Masks' : 'Electronic Blood Pressure Monitor');
+            alert(name + translations[currentLang].alertAdd);
         }
 
         function updateLanguage() {
@@ -363,7 +445,6 @@
             document.getElementById('menu-sav').textContent = t.menuSav;
             document.getElementById('btn-logout').textContent = t.btnLogout;
             
-            // Nouveaux textes pour la page fournisseurs
             document.getElementById('suppliers-title').textContent = t.suppliersTitle;
             document.getElementById('suppliers-subtitle').textContent = t.suppliersSubtitle;
             document.getElementById('sup-cat-1').textContent = t.supCat1;
@@ -374,6 +455,23 @@
             document.getElementById('status-pending').textContent = t.statusPending;
             document.getElementById('btn-add-supplier').textContent = t.btnAddSupplier;
             document.getElementById('suppliers-back-link').textContent = t.suppliersBackLink;
+
+            // Marketplace translations
+            document.getElementById('marketplace-title').textContent = t.marketplaceTitle;
+            document.getElementById('marketplace-subtitle').textContent = t.marketplaceSubtitle;
+            document.getElementById('prod1-name').textContent = t.prod1Name;
+            document.getElementById('prod1-desc').textContent = t.prod1Desc;
+            document.getElementById('prod1-price').textContent = t.prod1Price;
+            document.getElementById('prod1-btn').textContent = t.prod1Btn;
+            document.getElementById('prod2-name').textContent = t.prod2Name;
+            document.getElementById('prod2-desc').textContent = t.prod2Desc;
+            document.getElementById('prod2-price').textContent = t.prod2Price;
+            document.getElementById('prod2-btn').textContent = t.prod2Btn;
+            document.getElementById('prod3-name').textContent = t.prod3Name;
+            document.getElementById('prod3-desc').textContent = t.prod3Desc;
+            document.getElementById('prod3-price').textContent = t.prod3Price;
+            document.getElementById('prod3-btn').textContent = t.prod3Btn;
+            document.getElementById('marketplace-back-link').textContent = t.marketplaceBackLink;
             
             document.documentElement.lang = currentLang;
         }
