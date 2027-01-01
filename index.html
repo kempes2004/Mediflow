@@ -12,8 +12,9 @@
         #lang-toggle { background-color: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
         .page { display: none; }
         .page.active { display: block; }
-        .btn { display: inline-block; background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-size: 16px; border: none; cursor: pointer; width: 80%; max-width: 300px; }
+        .btn { display: inline-block; background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-size: 16px; border: none; cursor: pointer; width: 80%; max-width: 300px; text-align: center; }
         .btn-secondary { background-color: white; color: #0056b3; border: 2px solid #0056b3; }
+        .btn-small { padding: 8px 15px; font-size: 14px; width: auto; }
         .container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
         h2 { color: #0056b3; margin-bottom: 20px; text-align: center; }
         h3 { color: #0056b3; margin-bottom: 15px; }
@@ -33,11 +34,19 @@
         .stat-number { font-size: 2rem; font-weight: bold; color: #0056b3; }
         .stat-label { font-size: 0.9rem; color: #666; margin-top: 5px; }
         .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        .menu-item { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; cursor: pointer; border: none; font-size: 1rem; transition: background 0.3s; }
+        .menu-item { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; cursor: pointer; border: none; font-size: 1rem; transition: background 0.3s; width: 100%; }
         .menu-item:hover { background: #e6f0fa; }
         .menu-item-icon { font-size: 1.5rem; margin-right: 10px; }
         .logout-btn { background-color: #dc3545; color: white; margin-top: 20px; }
         .logout-btn:hover { background-color: #c82333; }
+
+        /* Suppliers list styles */
+        .supplier-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .supplier-info h4 { color: #333; margin-bottom: 5px; }
+        .supplier-info p { color: #666; font-size: 13px; }
+        .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .status-validated { background-color: #d4edda; color: #155724; }
+        .status-pending { background-color: #fff3cd; color: #856404; }
     </style>
 </head>
 <body>
@@ -52,7 +61,6 @@
         <main>
             <h2 id="welcome-text">Bienvenue sur MEDIFLOW</h2>
             <p id="subtitle-text">La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.</p>
-            
             <br>
             <button class="btn" id="btn-register" onclick="showPage('register-page')">Inscrire mon établissement</button>
             <br><br>
@@ -64,17 +72,12 @@
     <div id="register-page" class="page">
         <div class="container">
             <h2 id="form-title">Inscription de l'établissement</h2>
-            
-            <div class="info-box" id="info-box">
-                ⚠️ Votre inscription sera examinée par l'équipe MEDIFLOW avant validation.
-            </div>
-
+            <div class="info-box" id="info-box">⚠️ Votre inscription sera examinée par l'équipe MEDIFLOW avant validation.</div>
             <form id="register-form">
                 <div class="form-group">
                     <label id="label-name" for="facility-name">Nom de l'établissement *</label>
                     <input type="text" id="facility-name" required>
                 </div>
-
                 <div class="form-group">
                     <label id="label-type" for="facility-type">Type d'établissement *</label>
                     <select id="facility-type" required>
@@ -88,35 +91,28 @@
                         <option value="prestataire">Prestataire (Commercialisation d'appareils et consommables médicaux)</option>
                     </select>
                 </div>
-
                 <div class="form-group">
                     <label id="label-address" for="address">Adresse complète *</label>
                     <textarea id="address" rows="3" required></textarea>
                 </div>
-
                 <div class="form-group">
                     <label id="label-phone" for="phone">Numéro de téléphone *</label>
                     <input type="tel" id="phone" required>
                 </div>
-
                 <div class="form-group">
                     <label id="label-email" for="email">Email de contact *</label>
                     <input type="email" id="email" required>
                 </div>
-
                 <div class="form-group">
                     <label id="label-license" for="license">Numéro d'agrément / Licence *</label>
                     <input type="text" id="license" required>
                 </div>
-
                 <div class="form-group">
                     <label id="label-password" for="password">Mot de passe *</label>
                     <input type="password" id="password" required minlength="6">
                 </div>
-
                 <button type="submit" class="btn" id="btn-submit">Soumettre l'inscription</button>
             </form>
-
             <a class="back-link" id="back-link" onclick="showPage('home-page')">← Retour à l'accueil</a>
         </div>
     </div>
@@ -125,21 +121,17 @@
     <div id="login-page" class="page">
         <div class="container">
             <h2 id="login-title">Connexion</h2>
-            
             <form id="login-form">
                 <div class="form-group">
                     <label id="login-email-label" for="login-email">Email</label>
                     <input type="email" id="login-email" required>
                 </div>
-
                 <div class="form-group">
                     <label id="login-password-label" for="login-password">Mot de passe</label>
                     <input type="password" id="login-password" required>
                 </div>
-
                 <button type="submit" class="btn" id="btn-login-submit">Se connecter</button>
             </form>
-
             <a class="back-link" id="login-back-link" onclick="showPage('home-page')">← Retour à l'accueil</a>
         </div>
     </div>
@@ -150,7 +142,6 @@
             <h2 id="dashboard-welcome">Bonjour, Hôpital Central</h2>
             <p id="dashboard-subtitle">Bienvenue dans votre espace personnel</p>
         </div>
-
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-number">12</div>
@@ -169,32 +160,61 @@
                 <div class="stat-label" id="stat-tickets">Tickets SAV</div>
             </div>
         </div>
-
         <h3 id="menu-title">Accès rapide</h3>
         <div class="menu-grid">
             <button class="menu-item" onclick="alert('Marketplace - Bientôt disponible')">
-                <span class="menu-item-icon">🛒</span>
-                <span id="menu-marketplace">Marketplace</span>
+                <span class="menu-item-icon">🛒</span> <span id="menu-marketplace">Marketplace</span>
             </button>
             <button class="menu-item" onclick="alert('Mes commandes - Bientôt disponible')">
-                <span class="menu-item-icon">📦</span>
-                <span id="menu-orders">Mes commandes</span>
+                <span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span>
             </button>
-            <button class="menu-item" onclick="alert('Fournisseurs - Bientôt disponible')">
-                <span class="menu-item-icon">🤝</span>
-                <span id="menu-suppliers">Fournisseurs agréés</span>
+            <!-- LIEN MIS À JOUR VERS LA PAGE FOURNISSEURS -->
+            <button class="menu-item" onclick="showPage('suppliers-page')">
+                <span class="menu-item-icon">🤝</span> <span id="menu-suppliers">Fournisseurs agréés</span>
             </button>
             <button class="menu-item" onclick="alert('Équipements - Bientôt disponible')">
-                <span class="menu-item-icon">🏥</span>
-                <span id="menu-equipment">Mes équipements</span>
+                <span class="menu-item-icon">🏥</span> <span id="menu-equipment">Mes équipements</span>
             </button>
             <button class="menu-item" onclick="alert('SAV - Bientôt disponible')">
-                <span class="menu-item-icon">🔧</span>
-                <span id="menu-sav">Service après-vente</span>
+                <span class="menu-item-icon">🔧</span> <span id="menu-sav">Service après-vente</span>
             </button>
         </div>
-
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
+    </div>
+
+    <!-- PAGE FOURNISSEURS AGRÉÉS (NOUVEAU) -->
+    <div id="suppliers-page" class="page">
+        <div class="container">
+            <h2 id="suppliers-title">Fournisseurs agréés</h2>
+            <p id="suppliers-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Liste de vos partenaires médicaux validés par MEDIFLOW.</p>
+            
+            <div class="supplier-card">
+                <div class="supplier-info">
+                    <h4>MediSupply Corp</h4>
+                    <p id="sup-cat-1">Matériel chirurgical & Consommables</p>
+                </div>
+                <span class="status status-validated" id="status-valid">Validé</span>
+            </div>
+
+            <div class="supplier-card">
+                <div class="supplier-info">
+                    <h4>SantéMatériel SA</h4>
+                    <p id="sup-cat-2">Imagerie médicale & Diagnostic</p>
+                </div>
+                <span class="status status-validated" id="status-valid-2">Validé</span>
+            </div>
+
+            <div class="supplier-card">
+                <div class="supplier-info">
+                    <h4>PharmaLogistique</h4>
+                    <p id="sup-cat-3">Produits pharmaceutiques</p>
+                </div>
+                <span class="status status-pending" id="status-pending">En attente</span>
+            </div>
+
+            <button class="btn" id="btn-add-supplier" style="width: 100%; margin-top: 10px;" onclick="alert('Fonctionnalité d\'ajout en cours de développement')">+ Ajouter un fournisseur</button>
+            <a class="back-link" id="suppliers-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div</div>
     </div>
 
     <script>
@@ -233,7 +253,16 @@
                 menuSuppliers: "Fournisseurs agréés",
                 menuEquipment: "Mes équipements",
                 menuSav: "Service après-vente",
-                btnLogout: "Déconnexion"
+                btnLogout: "Déconnexion",
+                suppliersTitle: "Fournisseurs agréés",
+                suppliersSubtitle: "Liste de vos partenaires médicaux validés par MEDIFLOW.",
+                supCat1: "Matériel chirurgical & Consommables",
+                supCat2: "Imagerie médicale & Diagnostic",
+                supCat3: "Produits pharmaceutiques",
+                statusValid: "Validé",
+                statusPending: "En attente",
+                btnAddSupplier: "+ Ajouter un fournisseur",
+                suppliersBackLink: "← Retour au tableau de bord"
             },
             en: {
                 welcome: "Welcome to MEDIFLOW",
@@ -269,7 +298,16 @@
                 menuSuppliers: "Approved Suppliers",
                 menuEquipment: "My Equipment",
                 menuSav: "After-Sales Service",
-                btnLogout: "Log out"
+                btnLogout: "Log out",
+                suppliersTitle: "Approved Suppliers",
+                suppliersSubtitle: "List of your medical partners validated by MEDIFLOW.",
+                supCat1: "Surgical Equipment & Consumables",
+                supCat2: "Medical Imaging & Diagnostics",
+                supCat3: "Pharmaceutical Products",
+                statusValid: "Validated",
+                statusPending: "Pending",
+                btnAddSupplier: "+ Add a supplier",
+                suppliersBackLink: "← Back to Dashboard"
             }
         };
 
@@ -324,6 +362,18 @@
             document.getElementById('menu-equipment').textContent = t.menuEquipment;
             document.getElementById('menu-sav').textContent = t.menuSav;
             document.getElementById('btn-logout').textContent = t.btnLogout;
+            
+            // Nouveaux textes pour la page fournisseurs
+            document.getElementById('suppliers-title').textContent = t.suppliersTitle;
+            document.getElementById('suppliers-subtitle').textContent = t.suppliersSubtitle;
+            document.getElementById('sup-cat-1').textContent = t.supCat1;
+            document.getElementById('sup-cat-2').textContent = t.supCat2;
+            document.getElementById('sup-cat-3').textContent = t.supCat3;
+            document.getElementById('status-valid').textContent = t.statusValid;
+            document.getElementById('status-valid-2').textContent = t.statusValid;
+            document.getElementById('status-pending').textContent = t.statusPending;
+            document.getElementById('btn-add-supplier').textContent = t.btnAddSupplier;
+            document.getElementById('suppliers-back-link').textContent = t.suppliersBackLink;
             
             document.documentElement.lang = currentLang;
         }
