@@ -14,7 +14,6 @@
         .page.active { display: block; }
         .btn { display: inline-block; background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-size: 16px; border: none; cursor: pointer; width: 80%; max-width: 300px; text-align: center; }
         .btn-secondary { background-color: white; color: #0056b3; border: 2px solid #0056b3; }
-        .btn-small { padding: 8px 15px; font-size: 14px; width: auto; }
         .container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
         h2 { color: #0056b3; margin-bottom: 20px; text-align: center; }
         h3 { color: #0056b3; margin-bottom: 15px; }
@@ -24,8 +23,6 @@
         .info-box { background-color: #e6f0fa; border-left: 4px solid #0056b3; padding: 10px; margin-bottom: 20px; font-size: 13px; color: #555; }
         .back-link { display: block; text-align: center; margin-top: 15px; color: #0056b3; text-decoration: none; cursor: pointer; }
         main { text-align: center; }
-        
-        /* Dashboard styles */
         .dashboard-header { background: linear-gradient(135deg, #0056b3, #004494); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
         .dashboard-header h2 { color: white; margin-bottom: 5px; }
         .dashboard-header p { opacity: 0.9; }
@@ -38,17 +35,17 @@
         .menu-item:hover { background: #e6f0fa; }
         .menu-item-icon { font-size: 1.5rem; margin-right: 10px; }
         .logout-btn { background-color: #dc3545; color: white; margin-top: 20px; }
-        .logout-btn:hover { background-color: #c82333; }
-
-        /* Suppliers list styles */
-        .supplier-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .supplier-info h4 { color: #333; margin-bottom: 5px; }
-        .supplier-info p { color: #666; font-size: 13px; }
-        .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .supplier-card, .order-card, .equipment-card, .ticket-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+        .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4 { color: #333; margin-bottom: 5px; }
+        .supplier-info p, .order-info p, .equipment-info p, .ticket-info p { color: #666; font-size: 13px; }
+        .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 5px; }
         .status-validated { background-color: #d4edda; color: #155724; }
         .status-pending { background-color: #fff3cd; color: #856404; }
-
-        /* Marketplace styles */
+        .status-delivered { background-color: #d4edda; color: #155724; }
+        .status-shipped { background-color: #cce5ff; color: #004085; }
+        .status-processing { background-color: #fff3cd; color: #856404; }
+        .status-active { background-color: #d4edda; color: #155724; }
+        .status-maintenance { background-color: #f8d7da; color: #721c24; }
         .product-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: center; }
         .product-emoji { font-size: 3rem; margin-bottom: 10px; }
         .product-name { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; color: #333; }
@@ -171,20 +168,19 @@
         </div>
         <h3 id="menu-title">Accès rapide</h3>
         <div class="menu-grid">
-            <!-- LIEN MIS À JOUR VERS LA MARKETPLACE -->
             <button class="menu-item" onclick="showPage('marketplace-page')">
                 <span class="menu-item-icon">🛒</span> <span id="menu-marketplace">Marketplace</span>
             </button>
-            <button class="menu-item" onclick="alert('Mes commandes - Bientôt disponible')">
+            <button class="menu-item" onclick="showPage('orders-page')">
                 <span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span>
             </button>
             <button class="menu-item" onclick="showPage('suppliers-page')">
                 <span class="menu-item-icon">🤝</span> <span id="menu-suppliers">Fournisseurs agréés</span>
             </button>
-            <button class="menu-item" onclick="alert('Équipements - Bientôt disponible')">
+            <button class="menu-item" onclick="showPage('equipment-page')">
                 <span class="menu-item-icon">🏥</span> <span id="menu-equipment">Mes équipements</span>
             </button>
-            <button class="menu-item" onclick="alert('SAV - Bientôt disponible')">
+            <button class="menu-item" onclick="showPage('sav-page')">
                 <span class="menu-item-icon">🔧</span> <span id="menu-sav">Service après-vente</span>
             </button>
         </div>
@@ -226,7 +222,7 @@
         </div>
     </div>
 
-    <!-- PAGE MARKETPLACE (NOUVEAU) -->
+    <!-- PAGE MARKETPLACE -->
     <div id="marketplace-page" class="page">
         <div class="container">
             <h2 id="marketplace-title">Marketplace Médicale</h2>
@@ -257,6 +253,128 @@
             </div>
 
             <a class="back-link" id="marketplace-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div>
+    </div>
+
+    <!-- PAGE COMMANDES (NOUVEAU) -->
+    <div id="orders-page" class="page">
+        <div class="container">
+            <h2 id="orders-title">Mes Commandes</h2>
+            <p id="orders-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Suivi de vos approvisionnements en temps réel.</p>
+            
+            <div class="order-card">
+                <div class="order-info">
+                    <h4 id="order1-title">Commande #CMD-2027-001</h4>
+                    <p id="order1-date">Date: 15/12/2026</p>
+                    <p id="order1-items">10x Stéthoscopes, 50x Masques</p>
+                    <p id="order1-total">Total: 495,00 €</p>
+                </div>
+                <span class="status status-delivered" id="order1-status">Livré</span>
+            </div>
+
+            <div class="order-card">
+                <div class="order-info">
+                    <h4 id="order2-title">Commande #CMD-2027-002</h4>
+                    <p id="order2-date">Date: 28/12/2026</p>
+                    <p id="order2-items">5x Tensiomètres</p>
+                    <p id="order2-total">Total: 160,00 €</p>
+                </div>
+                <span class="status status-shipped" id="order2-status">Expédié</span>
+            </div>
+
+            <div class="order-card">
+                <div class="order-info">
+                    <h4 id="order3-title">Commande #CMD-2027-003</h4>
+                    <p id="order3-date">Date: 02/01/2027</p>
+                    <p id="order3-items">100x Gants stériles, 20x Blouses</p>
+                    <p id="order3-total">Total: 285,00 €</p>
+                </div>
+                <span class="status status-processing" id="order3-status">En traitement</span>
+            </div>
+
+            <a class="back-link" id="orders-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div>
+    </div>
+
+    <!-- PAGE ÉQUIPEMENTS (NOUVEAU) -->
+    <div id="equipment-page" class="page">
+        <div class="container">
+            <h2 id="equipment-title">Mes Équipements</h2>
+            <p id="equipment-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Gestion et suivi de votre parc médical.</p>
+            
+            <div class="equipment-card">
+                <div class="equipment-info">
+                    <h4 id="equip1-name">Échographe Portable</h4>
+                    <p id="equip1-serial">N° Série: ECH-2024-0456</p>
+                    <p id="equip1-location">Service: Urgences</p>
+                    <p id="equip1-date">Acheté le: 10/03/2024</p>
+                </div>
+                <span class="status status-active" id="equip1-status">Actif</span>
+            </div>
+
+            <div class="equipment-card">
+                <div class="equipment-info">
+                    <h4 id="equip2-name">Défibrillateur</h4>
+                    <p id="equip2-serial">N° Série: DEF-2023-0891</p>
+                    <p id="equip2-location">Service: Cardiologie</p>
+                    <p id="equip2-date">Acheté le: 22/07/2023</p>
+                </div>
+                <span class="status status-active" id="equip2-status">Actif</span>
+            </div>
+
+            <div class="equipment-card">
+                <div class="equipment-info">
+                    <h4 id="equip3-name">Scanner IRM</h4>
+                    <p id="equip3-serial">N° Série: IRM-2022-0123</p>
+                    <p id="equip3-location">Service: Imagerie</p>
+                    <p id="equip3-date">Acheté le: 15/01/2022</p>
+                </div>
+                <span class="status status-maintenance" id="equip3-status">En maintenance</span>
+            </div>
+
+            <button class="btn" id="btn-add-equipment" style="width: 100%; margin-top: 10px;" onclick="alert('Fonctionnalité d\'ajout en cours de développement')">+ Ajouter un équipement</button>
+            <a class="back-link" id="equipment-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div>
+    </div>
+
+    <!-- PAGE SAV (NOUVEAU) -->
+    <div id="sav-page" class="page">
+        <div class="container">
+            <h2 id="sav-title">Service Après-Vente</h2>
+            <p id="sav-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Suivi de vos demandes de maintenance et réparation.</p>
+            
+            <div class="ticket-card">
+                <div class="ticket-info">
+                    <h4 id="ticket1-title">Ticket #SAV-2027-001</h4>
+                    <p id="ticket1-equip">Équipement: Échographe Portable</p>
+                    <p id="ticket1-issue">Problème: Écran noir intermittent</p>
+                    <p id="ticket1-date">Ouvert le: 28/12/2026</p>
+                </div>
+                <span class="status status-processing" id="ticket1-status">En cours</span>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-info">
+                    <h4 id="ticket2-title">Ticket #SAV-2027-002</h4>
+                    <p id="ticket2-equip">Équipement: Scanner IRM</p>
+                    <p id="ticket2-issue">Problème: Calibration nécessaire</p>
+                    <p id="ticket2-date">Ouvert le: 30/12/2026</p>
+                </div>
+                <span class="status status-processing" id="ticket2-status">En cours</span>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-info">
+                    <h4 id="ticket3-title">Ticket #SAV-2026-045</h4>
+                    <p id="ticket3-equip">Équipement: Défibrillateur</p>
+                    <p id="ticket3-issue">Problème: Remplacement batterie</p>
+                    <p id="ticket3-date">Ouvert le: 15/11/2026</p>
+                </div>
+                <span class="status status-validated" id="ticket3-status">Résolu</span>
+            </div>
+
+            <button class="btn" id="btn-new-ticket" style="width: 100%; margin-top: 10px;" onclick="alert('Fonctionnalité de création de ticket en cours de développement')">+ Nouveau ticket SAV</button>
+            <a class="back-link" id="sav-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
 
@@ -321,7 +439,63 @@
                 prod3Price: "32,00 €",
                 prod3Btn: "Ajouter au panier",
                 marketplaceBackLink: "← Retour au tableau de bord",
-                alertAdd: " a été ajouté à votre panier !"
+                alertAdd: " a été ajouté à votre panier !",
+                ordersTitle: "Mes Commandes",
+                ordersSubtitle: "Suivi de vos approvisionnements en temps réel.",
+                order1Title: "Commande #CMD-2027-001",
+                order1Date: "Date: 15/12/2026",
+                order1Items: "10x Stéthoscopes, 50x Masques",
+                order1Total: "Total: 495,00 €",
+                order1Status: "Livré",
+                order2Title: "Commande #CMD-2027-002",
+                order2Date: "Date: 28/12/2026",
+                order2Items: "5x Tensiomètres",
+                order2Total: "Total: 160,00 €",
+                order2Status: "Expédié",
+                order3Title: "Commande #CMD-2027-003",
+                order3Date: "Date: 02/01/2027",
+                order3Items: "100x Gants stériles, 20x Blouses",
+                order3Total: "Total: 285,00 €",
+                order3Status: "En traitement",
+                ordersBackLink: "← Retour au tableau de bord",
+                equipmentTitle: "Mes Équipements",
+                equipmentSubtitle: "Gestion et suivi de votre parc médical.",
+                equip1Name: "Échographe Portable",
+                equip1Serial: "N° Série: ECH-2024-0456",
+                equip1Location: "Service: Urgences",
+                equip1Date: "Acheté le: 10/03/2024",
+                equip1Status: "Actif",
+                equip2Name: "Défibrillateur",
+                equip2Serial: "N° Série: DEF-2023-0891",
+                equip2Location: "Service: Cardiologie",
+                equip2Date: "Acheté le: 22/07/2023",
+                equip2Status: "Actif",
+                equip3Name: "Scanner IRM",
+                equip3Serial: "N° Série: IRM-2022-0123",
+                equip3Location: "Service: Imagerie",
+                equip3Date: "Acheté le: 15/01/2022",
+                equip3Status: "En maintenance",
+                btnAddEquipment: "+ Ajouter un équipement",
+                equipmentBackLink: "← Retour au tableau de bord",
+                savTitle: "Service Après-Vente",
+                savSubtitle: "Suivi de vos demandes de maintenance et réparation.",
+                ticket1Title: "Ticket #SAV-2027-001",
+                ticket1Equip: "Équipement: Échographe Portable",
+                ticket1Issue: "Problème: Écran noir intermittent",
+                ticket1Date: "Ouvert le: 28/12/2026",
+                ticket1Status: "En cours",
+                ticket2Title: "Ticket #SAV-2027-002",
+                ticket2Equip: "Équipement: Scanner IRM",
+                ticket2Issue: "Problème: Calibration nécessaire",
+                ticket2Date: "Ouvert le: 30/12/2026",
+                ticket2Status: "En cours",
+                ticket3Title: "Ticket #SAV-2026-045",
+                ticket3Equip: "Équipement: Défibrillateur",
+                ticket3Issue: "Problème: Remplacement batterie",
+                ticket3Date: "Ouvert le: 15/11/2026",
+                ticket3Status: "Résolu",
+                btnNewTicket: "+ Nouveau ticket SAV",
+                savBackLink: "← Retour au tableau de bord"
             },
             en: {
                 welcome: "Welcome to MEDIFLOW",
@@ -382,7 +556,63 @@
                 prod3Price: "32.00 €",
                 prod3Btn: "Add to cart",
                 marketplaceBackLink: "← Back to Dashboard",
-                alertAdd: " has been added to your cart!"
+                alertAdd: " has been added to your cart!",
+                ordersTitle: "My Orders",
+                ordersSubtitle: "Real-time tracking of your supplies.",
+                order1Title: "Order #CMD-2027-001",
+                order1Date: "Date: 12/15/2026",
+                order1Items: "10x Stethoscopes, 50x Masks",
+                order1Total: "Total: 495.00 €",
+                order1Status: "Delivered",
+                order2Title: "Order #CMD-2027-002",
+                order2Date: "Date: 12/28/2026",
+                order2Items: "5x Blood Pressure Monitors",
+                order2Total: "Total: 160.00 €",
+                order2Status: "Shipped",
+                order3Title: "Order #CMD-2027-003",
+                order3Date: "Date: 01/02/2027",
+                order3Items: "100x Sterile Gloves, 20x Lab Coats",
+                order3Total: "Total: 285.00 €",
+                order3Status: "Processing",
+                ordersBackLink: "← Back to Dashboard",
+                equipmentTitle: "My Equipment",
+                equipmentSubtitle: "Management and tracking of your medical fleet.",
+                equip1Name: "Portable Ultrasound",
+                equip1Serial: "Serial No: ECH-2024-0456",
+                equip1Location: "Department: Emergency",
+                equip1Date: "Purchased on: 03/10/2024",
+                equip1Status: "Active",
+                equip2Name: "Defibrillator",
+                equip2Serial: "Serial No: DEF-2023-0891",
+                equip2Location: "Department: Cardiology",
+                equip2Date: "Purchased on: 07/22/2023",
+                equip2Status: "Active",
+                equip3Name: "MRI Scanner",
+                equip3Serial: "Serial No: IRM-2022-0123",
+                equip3Location: "Department: Imaging",
+                equip3Date: "Purchased on: 01/15/2022",
+                equip3Status: "Under Maintenance",
+                btnAddEquipment: "+ Add equipment",
+                equipmentBackLink: "← Back to Dashboard",
+                savTitle: "After-Sales Service",
+                savSubtitle: "Tracking of your maintenance and repair requests.",
+                ticket1Title: "Ticket #SAV-2027-001",
+                ticket1Equip: "Equipment: Portable Ultrasound",
+                ticket1Issue: "Issue: Intermittent black screen",
+                ticket1Date: "Opened on: 12/28/2026",
+                ticket1Status: "In Progress",
+                ticket2Title: "Ticket #SAV-2027-002",
+                ticket2Equip: "Equipment: MRI Scanner",
+                ticket2Issue: "Issue: Calibration needed",
+                ticket2Date: "Opened on: 12/30/2026",
+                ticket2Status: "In Progress",
+                ticket3Title: "Ticket #SAV-2026-045",
+                ticket3Equip: "Equipment: Defibrillator",
+                ticket3Issue: "Issue: Battery replacement",
+                ticket3Date: "Opened on: 11/15/2026",
+                ticket3Status: "Resolved",
+                btnNewTicket: "+ New support ticket",
+                savBackLink: "← Back to Dashboard"
             }
         };
 
@@ -456,7 +686,6 @@
             document.getElementById('btn-add-supplier').textContent = t.btnAddSupplier;
             document.getElementById('suppliers-back-link').textContent = t.suppliersBackLink;
 
-            // Marketplace translations
             document.getElementById('marketplace-title').textContent = t.marketplaceTitle;
             document.getElementById('marketplace-subtitle').textContent = t.marketplaceSubtitle;
             document.getElementById('prod1-name').textContent = t.prod1Name;
@@ -472,6 +701,65 @@
             document.getElementById('prod3-price').textContent = t.prod3Price;
             document.getElementById('prod3-btn').textContent = t.prod3Btn;
             document.getElementById('marketplace-back-link').textContent = t.marketplaceBackLink;
+
+            document.getElementById('orders-title').textContent = t.ordersTitle;
+            document.getElementById('orders-subtitle').textContent = t.ordersSubtitle;
+            document.getElementById('order1-title').textContent = t.order1Title;
+            document.getElementById('order1-date').textContent = t.order1Date;
+            document.getElementById('order1-items').textContent = t.order1Items;
+            document.getElementById('order1-total').textContent = t.order1Total;
+            document.getElementById('order1-status').textContent = t.order1Status;
+            document.getElementById('order2-title').textContent = t.order2Title;
+            document.getElementById('order2-date').textContent = t.order2Date;
+            document.getElementById('order2-items').textContent = t.order2Items;
+            document.getElementById('order2-total').textContent = t.order2Total;
+            document.getElementById('order2-status').textContent = t.order2Status;
+            document.getElementById('order3-title').textContent = t.order3Title;
+            document.getElementById('order3-date').textContent = t.order3Date;
+            document.getElementById('order3-items').textContent = t.order3Items;
+            document.getElementById('order3-total').textContent = t.order3Total;
+            document.getElementById('order3-status').textContent = t.order3Status;
+            document.getElementById('orders-back-link').textContent = t.ordersBackLink;
+
+            document.getElementById('equipment-title').textContent = t.equipmentTitle;
+            document.getElementById('equipment-subtitle').textContent = t.equipmentSubtitle;
+            document.getElementById('equip1-name').textContent = t.equip1Name;
+            document.getElementById('equip1-serial').textContent = t.equip1Serial;
+            document.getElementById('equip1-location').textContent = t.equip1Location;
+            document.getElementById('equip1-date').textContent = t.equip1Date;
+            document.getElementById('equip1-status').textContent = t.equip1Status;
+            document.getElementById('equip2-name').textContent = t.equip2Name;
+            document.getElementById('equip2-serial').textContent = t.equip2Serial;
+            document.getElementById('equip2-location').textContent = t.equip2Location;
+            document.getElementById('equip2-date').textContent = t.equip2Date;
+            document.getElementById('equip2-status').textContent = t.equip2Status;
+            document.getElementById('equip3-name').textContent = t.equip3Name;
+            document.getElementById('equip3-serial').textContent = t.equip3Serial;
+            document.getElementById('equip3-location').textContent = t.equip3Location;
+            document.getElementById('equip3-date').textContent = t.equip3Date;
+            document.getElementById('equip3-status').textContent = t.equip3Status;
+            document.getElementById('btn-add-equipment').textContent = t.btnAddEquipment;
+            document.getElementById('equipment-back-link').textContent = t.equipmentBackLink;
+
+            document.getElementById('sav-title').textContent = t.savTitle;
+            document.getElementById('sav-subtitle').textContent = t.savSubtitle;
+            document.getElementById('ticket1-title').textContent = t.ticket1Title;
+            document.getElementById('ticket1-equip').textContent = t.ticket1Equip;
+            document.getElementById('ticket1-issue').textContent = t.ticket1Issue;
+            document.getElementById('ticket1-date').textContent = t.ticket1Date;
+            document.getElementById('ticket1-status').textContent = t.ticket1Status;
+            document.getElementById('ticket2-title').textContent = t.ticket2Title;
+            document.getElementById('ticket2-equip').textContent = t.ticket2Equip;
+            document.getElementById('ticket2-issue').textContent = t.ticket2Issue;
+            document.getElementById('ticket2-date').textContent = t.ticket2Date;
+            document.getElementById('ticket2-status').textContent = t.ticket2Status;
+            document.getElementById('ticket3-title').textContent = t.ticket3Title;
+            document.getElementById('ticket3-equip').textContent = t.ticket3Equip;
+            document.getElementById('ticket3-issue').textContent = t.ticket3Issue;
+            document.getElementById('ticket3-date').textContent = t.ticket3Date;
+            document.getElementById('ticket3-status').textContent = t.ticket3Status;
+            document.getElementById('btn-new-ticket').textContent = t.btnNewTicket;
+            document.getElementById('sav-back-link').textContent = t.savBackLink;
             
             document.documentElement.lang = currentLang;
         }
