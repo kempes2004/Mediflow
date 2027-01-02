@@ -36,24 +36,19 @@
         .menu-item-icon { font-size: 1.5rem; margin-right: 10px; }
         .logout-btn { background-color: #dc3545; color: white; margin-top: 20px; }
         .logout-btn:hover { background-color: #c82333; }
-        .supplier-card, .order-card, .equipment-card, .ticket-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
-        .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4 { color: #333; margin-bottom: 5px; }
-        .supplier-info p, .order-info p, .equipment-info p, .ticket-info p { color: #666; font-size: 13px; }
+        .supplier-card, .order-card, .equipment-card, .ticket-card, .product-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+        .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4, .product-name { color: #333; margin-bottom: 5px; font-weight: bold; }
+        .supplier-info p, .order-info p, .equipment-info p, .ticket-info p, .product-desc { color: #666; font-size: 13px; }
         .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 5px; }
-        .status-validated { background-color: #d4edda; color: #155724; }
-        .status-pending { background-color: #fff3cd; color: #856404; }
-        .status-delivered { background-color: #d4edda; color: #155724; }
+        .status-validated, .status-delivered, .status-active { background-color: #d4edda; color: #155724; }
+        .status-pending, .status-processing { background-color: #fff3cd; color: #856404; }
         .status-shipped { background-color: #cce5ff; color: #004085; }
-        .status-processing { background-color: #fff3cd; color: #856404; }
-        .status-active { background-color: #d4edda; color: #155724; }
         .status-maintenance { background-color: #f8d7da; color: #721c24; }
-        .product-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: center; }
-        .product-emoji { font-size: 3rem; margin-bottom: 10px; }
-        .product-name { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; color: #333; }
-        .product-desc { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
-        .product-price { font-size: 1.2rem; font-weight: bold; color: #0056b3; margin-bottom: 10px; }
+        .product-emoji { font-size: 3rem; margin-bottom: 10px; text-align: center; }
+        .product-price { font-size: 1.2rem; font-weight: bold; color: #0056b3; margin: 10px 0; text-align: center; }
         .btn-add { background-color: #28a745; color: white; width: 100%; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
         .btn-add:hover { background-color: #218838; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
@@ -146,43 +141,57 @@
     <!-- TABLEAU DE BORD -->
     <div id="dashboard-page" class="page">
         <div class="dashboard-header">
-            <h2 id="dashboard-welcome">Bonjour</h2>
+            <h2 id="dashboard-welcome">Bienvenue</h2>
             <p id="dashboard-subtitle">Bienvenue dans votre espace personnel</p>
         </div>
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-number">12</div>
-                <div class="stat-label" id="stat-orders">Commandes en cours</div>
+                <div class="stat-number" id="stat-1-num">12</div>
+                <div class="stat-label" id="stat-1-label">Commandes en cours</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">8</div>
-                <div class="stat-label" id="stat-suppliers">Fournisseurs</div>
+                <div class="stat-number" id="stat-2-num">8</div>
+                <div class="stat-label" id="stat-2-label">Fournisseurs</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">45</div>
-                <div class="stat-label" id="stat-equipment">Équipements</div>
+                <div class="stat-number" id="stat-3-num">45</div>
+                <div class="stat-label" id="stat-3-label">Équipements</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">3</div>
-                <div class="stat-label" id="stat-tickets">Tickets SAV</div>
+                <div class="stat-number" id="stat-4-num">3</div>
+                <div class="stat-label" id="stat-4-label">Tickets SAV</div>
             </div>
         </div>
         <h3 id="menu-title">Accès rapide</h3>
         <div class="menu-grid">
-            <button class="menu-item" onclick="showPage('marketplace-page')">
+            <!-- Menus Acheteur (Hôpital, Clinique, etc.) -->
+            <button class="menu-item buyer-menu" onclick="showPage('marketplace-page')">
                 <span class="menu-item-icon">🛒</span> <span id="menu-marketplace">Marketplace</span>
             </button>
-            <button class="menu-item" onclick="showPage('orders-page')">
+            <button class="menu-item buyer-menu" onclick="showPage('orders-page')">
                 <span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span>
             </button>
-            <button class="menu-item" onclick="showPage('suppliers-page')">
-                <span class="menu-item-icon">🤝</span> <span id="menu-suppliers">Fournisseurs agréés</span>
-            </button>
-            <button class="menu-item" onclick="showPage('equipment-page')">
+            <button class="menu-item buyer-menu" onclick="showPage('equipment-page')">
                 <span class="menu-item-icon">🏥</span> <span id="menu-equipment">Mes équipements</span>
             </button>
+
+            <!-- Menus Vendeur (Prestataire) -->
+            <button class="menu-item seller-menu hidden" onclick="alert('Ajouter un produit - Bientôt disponible')">
+                <span class="menu-item-icon">➕</span> <span id="menu-add-product">Ajouter un produit</span>
+            </button>
+            <button class="menu-item seller-menu hidden" onclick="alert('Mes ventes - Bientôt disponible')">
+                <span class="menu-item-icon">📈</span> <span id="menu-sales">Mes ventes</span>
+            </button>
+            <button class="menu-item seller-menu hidden" onclick="alert('Gestion des stocks - Bientôt disponible')">
+                <span class="menu-item-icon">📦</span> <span id="menu-stock">Gestion des stocks</span>
+            </button>
+
+            <!-- Menu Commun (Acheteur ET Vendeur) -->
             <button class="menu-item" onclick="showPage('sav-page')">
                 <span class="menu-item-icon">🔧</span> <span id="menu-sav">Service après-vente</span>
+            </button>
+            <button class="menu-item" onclick="showPage('suppliers-page')">
+                <span class="menu-item-icon">🤝</span> <span id="menu-suppliers">Annuaire des partenaires</span>
             </button>
         </div>
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
@@ -191,9 +200,8 @@
     <!-- PAGE FOURNISSEURS AGRÉÉS -->
     <div id="suppliers-page" class="page">
         <div class="container">
-            <h2 id="suppliers-title">Fournisseurs agréés</h2>
+            <h2 id="suppliers-title">Annuaire des partenaires</h2>
             <p id="suppliers-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Liste de vos partenaires médicaux validés par MEDIFLOW.</p>
-            
             <div class="supplier-card">
                 <div class="supplier-info">
                     <h4>MediSupply Corp</h4>
@@ -201,7 +209,6 @@
                 </div>
                 <span class="status status-validated" id="status-valid">Validé</span>
             </div>
-
             <div class="supplier-card">
                 <div class="supplier-info">
                     <h4>SantéMatériel SA</h4>
@@ -209,16 +216,6 @@
                 </div>
                 <span class="status status-validated" id="status-valid-2">Validé</span>
             </div>
-
-            <div class="supplier-card">
-                <div class="supplier-info">
-                    <h4>PharmaLogistique</h4>
-                    <p id="sup-cat-3">Produits pharmaceutiques</p>
-                </div>
-                <span class="status status-pending" id="status-pending">En attente</span>
-            </div>
-
-            <button class="btn" id="btn-add-supplier" style="width: 100%; margin-top: 10px;" onclick="alert('Fonctionnalité d\'ajout en cours de développement')">+ Ajouter un fournisseur</button>
             <a class="back-link" id="suppliers-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
@@ -228,7 +225,6 @@
         <div class="container">
             <h2 id="marketplace-title">Marketplace Médicale</h2>
             <p id="marketplace-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Équipements et consommables auprès de nos fournisseurs agréés.</p>
-            
             <div class="product-card">
                 <div class="product-emoji">🩺</div>
                 <div class="product-name" id="prod1-name">Stéthoscope Professionnel</div>
@@ -236,7 +232,6 @@
                 <div class="product-price" id="prod1-price">45,00 €</div>
                 <button class="btn-add" id="prod1-btn" onclick="addToCart('Stéthoscope Professionnel')">Ajouter au panier</button>
             </div>
-
             <div class="product-card">
                 <div class="product-emoji">😷</div>
                 <div class="product-name" id="prod2-name">Masques Chirurgicaux (Boîte de 50)</div>
@@ -244,15 +239,6 @@
                 <div class="product-price" id="prod2-price">8,50 €</div>
                 <button class="btn-add" id="prod2-btn" onclick="addToCart('Masques Chirurgicaux')">Ajouter au panier</button>
             </div>
-
-            <div class="product-card">
-                <div class="product-emoji">🩸</div>
-                <div class="product-name" id="prod3-name">Tensiomètre Électronique</div>
-                <div class="product-desc" id="prod3-desc">Bras, écran LCD rétroéclairé, mémoire de 2 utilisateurs.</div>
-                <div class="product-price" id="prod3-price">32,00 €</div>
-                <button class="btn-add" id="prod3-btn" onclick="addToCart('Tensiomètre Électronique')">Ajouter au panier</button>
-            </div>
-
             <a class="back-link" id="marketplace-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
@@ -262,7 +248,6 @@
         <div class="container">
             <h2 id="orders-title">Mes Commandes</h2>
             <p id="orders-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Suivi de vos approvisionnements en temps réel.</p>
-            
             <div class="order-card">
                 <div class="order-info">
                     <h4 id="order1-title">Commande #CMD-2027-001</h4>
@@ -272,27 +257,6 @@
                 </div>
                 <span class="status status-delivered" id="order1-status">Livré</span>
             </div>
-
-            <div class="order-card">
-                <div class="order-info">
-                    <h4 id="order2-title">Commande #CMD-2027-002</h4>
-                    <p id="order2-date">Date: 28/12/2026</p>
-                    <p id="order2-items">5x Tensiomètres</p>
-                    <p id="order2-total">Total: 160,00 €</p>
-                </div>
-                <span class="status status-shipped" id="order2-status">Expédié</span>
-            </div>
-
-            <div class="order-card">
-                <div class="order-info">
-                    <h4 id="order3-title">Commande #CMD-2027-003</h4>
-                    <p id="order3-date">Date: 02/01/2027</p>
-                    <p id="order3-items">100x Gants stériles, 20x Blouses</p>
-                    <p id="order3-total">Total: 285,00 €</p>
-                </div>
-                <span class="status status-processing" id="order3-status">En traitement</span>
-            </div>
-
             <a class="back-link" id="orders-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
@@ -302,76 +266,44 @@
         <div class="container">
             <h2 id="equipment-title">Mes Équipements</h2>
             <p id="equipment-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Gestion et suivi de votre parc médical.</p>
-            
             <div class="equipment-card">
                 <div class="equipment-info">
                     <h4 id="equip1-name">Échographe Portable</h4>
                     <p id="equip1-serial">N° Série: ECH-2024-0456</p>
                     <p id="equip1-location">Service: Urgences</p>
-                    <p id="equip1-date">Acheté le: 10/03/2024</p>
                 </div>
                 <span class="status status-active" id="equip1-status">Actif</span>
             </div>
-
-            <div class="equipment-card">
-                <div class="equipment-info">
-                    <h4 id="equip2-name">Défibrillateur</h4>
-                    <p id="equip2-serial">N° Série: DEF-2023-0891</p>
-                    <p id="equip2-location">Service: Cardiologie</p>
-                    <p id="equip2-date">Acheté le: 22/07/2023</p>
-                </div>
-                <span class="status status-active" id="equip2-status">Actif</span>
-            </div>
-
-            <div class="equipment-card">
-                <div class="equipment-info">
-                    <h4 id="equip3-name">Scanner IRM</h4>
-                    <p id="equip3-serial">N° Série: IRM-2022-0123</p>
-                    <p id="equip3-location">Service: Imagerie</p>
-                    <p id="equip3-date">Acheté le: 15/01/2022</p>
-                </div>
-                <span class="status status-maintenance" id="equip3-status">En maintenance</span>
-            </div>
-
-            <button class="btn" id="btn-add-equipment" style="width: 100%; margin-top: 10px;" onclick="alert('Fonctionnalité d\'ajout en cours de développement')">+ Ajouter un équipement</button>
             <a class="back-link" id="equipment-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
 
-    <!-- PAGE SAV -->
+    <!-- PAGE SAV (COMMUNE AUX DEUX RÔLES) -->
     <div id="sav-page" class="page">
         <div class="container">
             <h2 id="sav-title">Service Après-Vente</h2>
             <p id="sav-subtitle" style="text-align: center; color: #666; margin-bottom: 20px; font-size: 14px;">Suivi de vos demandes de maintenance et réparation.</p>
             
-            <div class="ticket-card">
-                <div class="ticket-info">
-                    <h4 id="ticket1-title">Ticket #SAV-2027-001</h4>
-                    <p id="ticket1-equip">Équipement: Échographe Portable</p>
-                    <p id="ticket1-issue">Problème: Écran noir intermittent</p>
-                    <p id="ticket1-date">Ouvert le: 28/12/2026</p>
+            <!-- Contenu dynamique selon le rôle -->
+            <div id="sav-content">
+                <div class="ticket-card">
+                    <div class="ticket-info">
+                        <h4 id="ticket1-title">Ticket #SAV-2027-001</h4>
+                        <p id="ticket1-detail">Équipement: Échographe Portable</p>
+                        <p id="ticket1-issue">Problème: Écran noir intermittent</p>
+                        <p id="ticket1-date">Ouvert le: 28/12/2026</p>
+                    </div>
+                    <span class="status status-processing" id="ticket1-status">En cours</span>
                 </div>
-                <span class="status status-processing" id="ticket1-status">En cours</span>
-            </div>
-
-            <div class="ticket-card">
-                <div class="ticket-info">
-                    <h4 id="ticket2-title">Ticket #SAV-2027-002</h4>
-                    <p id="ticket2-equip">Équipement: Scanner IRM</p>
-                    <p id="ticket2-issue">Problème: Calibration nécessaire</p>
-                    <p id="ticket2-date">Ouvert le: 30/12/2026</p>
+                <div class="ticket-card">
+                    <div class="ticket-info">
+                        <h4 id="ticket2-title">Ticket #SAV-2027-002</h4>
+                        <p id="ticket2-detail">Équipement: Scanner IRM</p>
+                        <p id="ticket2-issue">Problème: Calibration nécessaire</p>
+                        <p id="ticket2-date">Ouvert le: 30/12/2026</p>
+                    </div>
+                    <span class="status status-processing" id="ticket2-status">En cours</span>
                 </div>
-                <span class="status status-processing" id="ticket2-status">En cours</span>
-            </div>
-
-            <div class="ticket-card">
-                <div class="ticket-info">
-                    <h4 id="ticket3-title">Ticket #SAV-2026-045</h4>
-                    <p id="ticket3-equip">Équipement: Défibrillateur</p>
-                    <p id="ticket3-issue">Problème: Remplacement batterie</p>
-                    <p id="ticket3-date">Ouvert le: 15/11/2026</p>
-                </div>
-                <span class="status status-validated" id="ticket3-status">Résolu</span>
             </div>
 
             <button class="btn" id="btn-new-ticket" style="width: 100%; margin-top: 10px;" onclick="alert('Fonctionnalité de création de ticket en cours de développement')">+ Nouveau ticket SAV</button>
@@ -381,47 +313,91 @@
 
     <script>
         // --- GESTION DES DONNÉES (LocalStorage) ---
-        function getUsers() {
-            return JSON.parse(localStorage.getItem('mediflow_users')) || [];
-        }
-
+        function getUsers() { return JSON.parse(localStorage.getItem('mediflow_users')) || []; }
         function saveUser(user) {
             const users = getUsers();
             users.push(user);
             localStorage.setItem('mediflow_users', JSON.stringify(users));
         }
+        function getCurrentUser() { return JSON.parse(localStorage.getItem('mediflow_current_user')); }
+        function setCurrentUser(user) { localStorage.setItem('mediflow_current_user', JSON.stringify(user)); }
+        function clearCurrentUser() { localStorage.removeItem('mediflow_current_user'); }
 
-        function getCurrentUser() {
-            return JSON.parse(localStorage.getItem('mediflow_current_user'));
-        }
-
-        function setCurrentUser(user) {
-            localStorage.setItem('mediflow_current_user', JSON.stringify(user));
-        }
-
-        function clearCurrentUser() {
-            localStorage.removeItem('mediflow_current_user');
-        }
-
-        // --- NAVIGATION ---
+        // --- NAVIGATION & RÔLES ---
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0, 0);
-            
-            // Si on va sur le dashboard, on met à jour le nom
             if (pageId === 'dashboard-page') {
                 updateDashboardUI();
+            }
+            if (pageId === 'sav-page') {
+                updateSavUI();
             }
         }
 
         function updateDashboardUI() {
             const user = getCurrentUser();
             const t = translations[currentLang];
+            
             if (user) {
                 document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomePrefix + user.name;
+                
+                const isSeller = user.type === 'prestataire';
+                
+                document.querySelectorAll('.buyer-menu').forEach(el => el.classList.toggle('hidden', isSeller));
+                document.querySelectorAll('.seller-menu').forEach(el => el.classList.toggle('hidden', !isSeller));
+
+                if (isSeller) {
+                    document.getElementById('stat-1-label').textContent = t.statSales;
+                    document.getElementById('stat-2-label').textContent = t.statProducts;
+                    document.getElementById('stat-3-label').textContent = t.statClients;
+                    document.getElementById('stat-4-label').textContent = t.statTickets;
+                } else {
+                    document.getElementById('stat-1-label').textContent = t.statOrders;
+                    document.getElementById('stat-2-label').textContent = t.statSuppliers;
+                    document.getElementById('stat-3-label').textContent = t.statEquipment;
+                    document.getElementById('stat-4-label').textContent = t.statTickets;
+                }
             } else {
                 document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomeDefault;
+            }
+        }
+
+        function updateSavUI() {
+            const user = getCurrentUser();
+            const t = translations[currentLang];
+            
+            if (user && user.type === 'prestataire') {
+                // Vue Prestataire : suivi des équipements installés chez les clients
+                document.getElementById('sav-title').textContent = t.savTitleSeller;
+                document.getElementById('sav-subtitle').textContent = t.savSubtitleSeller;
+                document.getElementById('ticket1-title').textContent = t.ticketSeller1Title;
+                document.getElementById('ticket1-detail').textContent = t.ticketSeller1Detail;
+                document.getElementById('ticket1-issue').textContent = t.ticketSeller1Issue;
+                document.getElementById('ticket1-date').textContent = t.ticketSeller1Date;
+                document.getElementById('ticket1-status').textContent = t.ticketSeller1Status;
+                document.getElementById('ticket2-title').textContent = t.ticketSeller2Title;
+                document.getElementById('ticket2-detail').textContent = t.ticketSeller2Detail;
+                document.getElementById('ticket2-issue').textContent = t.ticketSeller2Issue;
+                document.getElementById('ticket2-date').textContent = t.ticketSeller2Date;
+                document.getElementById('ticket2-status').textContent = t.ticketSeller2Status;
+                document.getElementById('btn-new-ticket').textContent = t.btnNewTicketSeller;
+            } else {
+                // Vue Acheteur (Hôpital, etc.) : suivi de ses propres équipements
+                document.getElementById('sav-title').textContent = t.savTitle;
+                document.getElementById('sav-subtitle').textContent = t.savSubtitle;
+                document.getElementById('ticket1-title').textContent = t.ticket1Title;
+                document.getElementById('ticket1-detail').textContent = t.ticket1Equip;
+                document.getElementById('ticket1-issue').textContent = t.ticket1Issue;
+                document.getElementById('ticket1-date').textContent = t.ticket1Date;
+                document.getElementById('ticket1-status').textContent = t.ticket1Status;
+                document.getElementById('ticket2-title').textContent = t.ticket2Title;
+                document.getElementById('ticket2-detail').textContent = t.ticket2Equip;
+                document.getElementById('ticket2-issue').textContent = t.ticket2Issue;
+                document.getElementById('ticket2-date').textContent = t.ticket2Date;
+                document.getElementById('ticket2-status').textContent = t.ticket2Status;
+                document.getElementById('btn-new-ticket').textContent = t.btnNewTicket;
             }
         }
 
@@ -433,9 +409,7 @@
         }
 
         function addToCart(productNameFr) {
-            const name = currentLang === 'fr' ? productNameFr : 
-                         (productNameFr === 'Stéthoscope Professionnel' ? 'Professional Stethoscope' : 
-                          productNameFr === 'Masques Chirurgicaux' ? 'Surgical Masks' : 'Electronic Blood Pressure Monitor');
+            const name = currentLang === 'fr' ? productNameFr : (productNameFr === 'Stéthoscope Professionnel' ? 'Professional Stethoscope' : 'Surgical Masks');
             alert(name + translations[currentLang].alertAdd);
         }
 
@@ -470,21 +444,24 @@
                 statSuppliers: "Fournisseurs",
                 statEquipment: "Équipements",
                 statTickets: "Tickets SAV",
+                statSales: "Ventes ce mois",
+                statProducts: "Produits en ligne",
+                statClients: "Clients actifs",
                 menuTitle: "Accès rapide",
                 menuMarketplace: "Marketplace",
                 menuOrders: "Mes commandes",
-                menuSuppliers: "Fournisseurs agréés",
                 menuEquipment: "Mes équipements",
                 menuSav: "Service après-vente",
+                menuAddProduct: "Ajouter un produit",
+                menuSales: "Mes ventes",
+                menuStock: "Gestion des stocks",
+                menuSuppliers: "Annuaire des partenaires",
                 btnLogout: "Déconnexion",
-                suppliersTitle: "Fournisseurs agréés",
+                suppliersTitle: "Annuaire des partenaires",
                 suppliersSubtitle: "Liste de vos partenaires médicaux validés par MEDIFLOW.",
                 supCat1: "Matériel chirurgical & Consommables",
                 supCat2: "Imagerie médicale & Diagnostic",
-                supCat3: "Produits pharmaceutiques",
                 statusValid: "Validé",
-                statusPending: "En attente",
-                btnAddSupplier: "+ Ajouter un fournisseur",
                 suppliersBackLink: "← Retour au tableau de bord",
                 marketplaceTitle: "Marketplace Médicale",
                 marketplaceSubtitle: "Équipements et consommables auprès de nos fournisseurs agréés.",
@@ -496,10 +473,6 @@
                 prod2Desc: "Masques à 3 plis, norme EN 14683, type IIR.",
                 prod2Price: "8,50 €",
                 prod2Btn: "Ajouter au panier",
-                prod3Name: "Tensiomètre Électronique",
-                prod3Desc: "Bras, écran LCD rétroéclairé, mémoire de 2 utilisateurs.",
-                prod3Price: "32,00 €",
-                prod3Btn: "Ajouter au panier",
                 marketplaceBackLink: "← Retour au tableau de bord",
                 alertAdd: " a été ajouté à votre panier !",
                 ordersTitle: "Mes Commandes",
@@ -509,36 +482,15 @@
                 order1Items: "10x Stéthoscopes, 50x Masques",
                 order1Total: "Total: 495,00 €",
                 order1Status: "Livré",
-                order2Title: "Commande #CMD-2027-002",
-                order2Date: "Date: 28/12/2026",
-                order2Items: "5x Tensiomètres",
-                order2Total: "Total: 160,00 €",
-                order2Status: "Expédié",
-                order3Title: "Commande #CMD-2027-003",
-                order3Date: "Date: 02/01/2027",
-                order3Items: "100x Gants stériles, 20x Blouses",
-                order3Total: "Total: 285,00 €",
-                order3Status: "En traitement",
                 ordersBackLink: "← Retour au tableau de bord",
                 equipmentTitle: "Mes Équipements",
                 equipmentSubtitle: "Gestion et suivi de votre parc médical.",
                 equip1Name: "Échographe Portable",
                 equip1Serial: "N° Série: ECH-2024-0456",
                 equip1Location: "Service: Urgences",
-                equip1Date: "Acheté le: 10/03/2024",
                 equip1Status: "Actif",
-                equip2Name: "Défibrillateur",
-                equip2Serial: "N° Série: DEF-2023-0891",
-                equip2Location: "Service: Cardiologie",
-                equip2Date: "Acheté le: 22/07/2023",
-                equip2Status: "Actif",
-                equip3Name: "Scanner IRM",
-                equip3Serial: "N° Série: IRM-2022-0123",
-                equip3Location: "Service: Imagerie",
-                equip3Date: "Acheté le: 15/01/2022",
-                equip3Status: "En maintenance",
-                btnAddEquipment: "+ Ajouter un équipement",
                 equipmentBackLink: "← Retour au tableau de bord",
+                // SAV Vue Acheteur
                 savTitle: "Service Après-Vente",
                 savSubtitle: "Suivi de vos demandes de maintenance et réparation.",
                 ticket1Title: "Ticket #SAV-2027-001",
@@ -551,13 +503,22 @@
                 ticket2Issue: "Problème: Calibration nécessaire",
                 ticket2Date: "Ouvert le: 30/12/2026",
                 ticket2Status: "En cours",
-                ticket3Title: "Ticket #SAV-2026-045",
-                ticket3Equip: "Équipement: Défibrillateur",
-                ticket3Issue: "Problème: Remplacement batterie",
-                ticket3Date: "Ouvert le: 15/11/2026",
-                ticket3Status: "Résolu",
                 btnNewTicket: "+ Nouveau ticket SAV",
                 savBackLink: "← Retour au tableau de bord",
+                // SAV Vue Prestataire
+                savTitleSeller: "Suivi des installations",
+                savSubtitleSeller: "Interventions sur les équipements installés chez vos clients.",
+                ticketSeller1Title: "Intervention #INT-2027-001",
+                ticketSeller1Detail: "Client: Hôpital Central - Échographe Portable",
+                ticketSeller1Issue: "Demande: Maintenance préventive programmée",
+                ticketSeller1Date: "Planifié le: 05/01/2027",
+                ticketSeller1Status: "Planifié",
+                ticketSeller2Title: "Intervention #INT-2027-002",
+                ticketSeller2Detail: "Client: Clinique du Nord - Scanner IRM",
+                ticketSeller2Issue: "Demande: Calibration urgente",
+                ticketSeller2Date: "Ouvert le: 30/12/2026",
+                ticketSeller2Status: "En cours",
+                btnNewTicketSeller: "+ Planifier une intervention",
                 registerSuccess: "✅ Inscription réussie ! Vous pouvez maintenant vous connecter.",
                 registerErrorExists: "❌ Cet email est déjà utilisé par un autre établissement.",
                 loginError: "❌ Email ou mot de passe incorrect."
@@ -591,21 +552,24 @@
                 statSuppliers: "Suppliers",
                 statEquipment: "Equipment",
                 statTickets: "Support Tickets",
+                statSales: "Sales this month",
+                statProducts: "Products online",
+                statClients: "Active clients",
                 menuTitle: "Quick Access",
                 menuMarketplace: "Marketplace",
                 menuOrders: "My Orders",
-                menuSuppliers: "Approved Suppliers",
                 menuEquipment: "My Equipment",
                 menuSav: "After-Sales Service",
+                menuAddProduct: "Add a product",
+                menuSales: "My Sales",
+                menuStock: "Stock Management",
+                menuSuppliers: "Partners Directory",
                 btnLogout: "Log out",
-                suppliersTitle: "Approved Suppliers",
+                suppliersTitle: "Partners Directory",
                 suppliersSubtitle: "List of your medical partners validated by MEDIFLOW.",
                 supCat1: "Surgical Equipment & Consumables",
                 supCat2: "Medical Imaging & Diagnostics",
-                supCat3: "Pharmaceutical Products",
                 statusValid: "Validated",
-                statusPending: "Pending",
-                btnAddSupplier: "+ Add a supplier",
                 suppliersBackLink: "← Back to Dashboard",
                 marketplaceTitle: "Medical Marketplace",
                 marketplaceSubtitle: "Equipment and consumables from our approved suppliers.",
@@ -617,10 +581,6 @@
                 prod2Desc: "3-ply masks, EN 14683 standard, type IIR.",
                 prod2Price: "8.50 €",
                 prod2Btn: "Add to cart",
-                prod3Name: "Electronic Blood Pressure Monitor",
-                prod3Desc: "Arm, backlit LCD screen, 2-user memory.",
-                prod3Price: "32.00 €",
-                prod3Btn: "Add to cart",
                 marketplaceBackLink: "← Back to Dashboard",
                 alertAdd: " has been added to your cart!",
                 ordersTitle: "My Orders",
@@ -630,36 +590,15 @@
                 order1Items: "10x Stethoscopes, 50x Masks",
                 order1Total: "Total: 495.00 €",
                 order1Status: "Delivered",
-                order2Title: "Order #CMD-2027-002",
-                order2Date: "Date: 12/28/2026",
-                order2Items: "5x Blood Pressure Monitors",
-                order2Total: "Total: 160.00 €",
-                order2Status: "Shipped",
-                order3Title: "Order #CMD-2027-003",
-                order3Date: "Date: 01/02/2027",
-                order3Items: "100x Sterile Gloves, 20x Lab Coats",
-                order3Total: "Total: 285.00 €",
-                order3Status: "Processing",
                 ordersBackLink: "← Back to Dashboard",
                 equipmentTitle: "My Equipment",
                 equipmentSubtitle: "Management and tracking of your medical fleet.",
                 equip1Name: "Portable Ultrasound",
                 equip1Serial: "Serial No: ECH-2024-0456",
                 equip1Location: "Department: Emergency",
-                equip1Date: "Purchased on: 03/10/2024",
                 equip1Status: "Active",
-                equip2Name: "Defibrillator",
-                equip2Serial: "Serial No: DEF-2023-0891",
-                equip2Location: "Department: Cardiology",
-                equip2Date: "Purchased on: 07/22/2023",
-                equip2Status: "Active",
-                equip3Name: "MRI Scanner",
-                equip3Serial: "Serial No: IRM-2022-0123",
-                equip3Location: "Department: Imaging",
-                equip3Date: "Purchased on: 01/15/2022",
-                equip3Status: "Under Maintenance",
-                btnAddEquipment: "+ Add equipment",
                 equipmentBackLink: "← Back to Dashboard",
+                // SAV Buyer View
                 savTitle: "After-Sales Service",
                 savSubtitle: "Tracking of your maintenance and repair requests.",
                 ticket1Title: "Ticket #SAV-2027-001",
@@ -672,13 +611,22 @@
                 ticket2Issue: "Issue: Calibration needed",
                 ticket2Date: "Opened on: 12/30/2026",
                 ticket2Status: "In Progress",
-                ticket3Title: "Ticket #SAV-2026-045",
-                ticket3Equip: "Equipment: Defibrillator",
-                ticket3Issue: "Issue: Battery replacement",
-                ticket3Date: "Opened on: 11/15/2026",
-                ticket3Status: "Resolved",
                 btnNewTicket: "+ New support ticket",
                 savBackLink: "← Back to Dashboard",
+                // SAV Seller View
+                savTitleSeller: "Installation Tracking",
+                savSubtitleSeller: "Interventions on equipment installed at your clients.",
+                ticketSeller1Title: "Intervention #INT-2027-001",
+                ticketSeller1Detail: "Client: Central Hospital - Portable Ultrasound",
+                ticketSeller1Issue: "Request: Scheduled preventive maintenance",
+                ticketSeller1Date: "Scheduled on: 01/05/2027",
+                ticketSeller1Status: "Scheduled",
+                ticketSeller2Title: "Intervention #INT-2027-002",
+                ticketSeller2Detail: "Client: North Clinic - MRI Scanner",
+                ticketSeller2Issue: "Request: Urgent calibration",
+                ticketSeller2Date: "Opened on: 12/30/2026",
+                ticketSeller2Status: "In Progress",
+                btnNewTicketSeller: "+ Schedule an intervention",
                 registerSuccess: "✅ Registration successful! You can now log in.",
                 registerErrorExists: "❌ This email is already in use by another facility.",
                 loginError: "❌ Incorrect email or password."
@@ -689,7 +637,6 @@
 
         function updateLanguage() {
             const t = translations[currentLang];
-            
             document.getElementById('welcome-text').textContent = t.welcome;
             document.getElementById('subtitle-text').textContent = t.subtitle;
             document.getElementById('btn-register').textContent = t.btnRegister;
@@ -712,29 +659,23 @@
             document.getElementById('btn-login-submit').textContent = t.btnLoginSubmit;
             document.getElementById('login-back-link').textContent = t.loginBackLink;
             document.getElementById('dashboard-subtitle').textContent = t.dashboardSubtitle;
-            document.getElementById('stat-orders').textContent = t.statOrders;
-            document.getElementById('stat-suppliers').textContent = t.statSuppliers;
-            document.getElementById('stat-equipment').textContent = t.statEquipment;
-            document.getElementById('stat-tickets').textContent = t.statTickets;
             document.getElementById('menu-title').textContent = t.menuTitle;
             document.getElementById('menu-marketplace').textContent = t.menuMarketplace;
             document.getElementById('menu-orders').textContent = t.menuOrders;
-            document.getElementById('menu-suppliers').textContent = t.menuSuppliers;
             document.getElementById('menu-equipment').textContent = t.menuEquipment;
             document.getElementById('menu-sav').textContent = t.menuSav;
+            document.getElementById('menu-add-product').textContent = t.menuAddProduct;
+            document.getElementById('menu-sales').textContent = t.menuSales;
+            document.getElementById('menu-stock').textContent = t.menuStock;
+            document.getElementById('menu-suppliers').textContent = t.menuSuppliers;
             document.getElementById('btn-logout').textContent = t.btnLogout;
-            
             document.getElementById('suppliers-title').textContent = t.suppliersTitle;
             document.getElementById('suppliers-subtitle').textContent = t.suppliersSubtitle;
             document.getElementById('sup-cat-1').textContent = t.supCat1;
             document.getElementById('sup-cat-2').textContent = t.supCat2;
-            document.getElementById('sup-cat-3').textContent = t.supCat3;
             document.getElementById('status-valid').textContent = t.statusValid;
             document.getElementById('status-valid-2').textContent = t.statusValid;
-            document.getElementById('status-pending').textContent = t.statusPending;
-            document.getElementById('btn-add-supplier').textContent = t.btnAddSupplier;
             document.getElementById('suppliers-back-link').textContent = t.suppliersBackLink;
-
             document.getElementById('marketplace-title').textContent = t.marketplaceTitle;
             document.getElementById('marketplace-subtitle').textContent = t.marketplaceSubtitle;
             document.getElementById('prod1-name').textContent = t.prod1Name;
@@ -745,12 +686,7 @@
             document.getElementById('prod2-desc').textContent = t.prod2Desc;
             document.getElementById('prod2-price').textContent = t.prod2Price;
             document.getElementById('prod2-btn').textContent = t.prod2Btn;
-            document.getElementById('prod3-name').textContent = t.prod3Name;
-            document.getElementById('prod3-desc').textContent = t.prod3Desc;
-            document.getElementById('prod3-price').textContent = t.prod3Price;
-            document.getElementById('prod3-btn').textContent = t.prod3Btn;
             document.getElementById('marketplace-back-link').textContent = t.marketplaceBackLink;
-
             document.getElementById('orders-title').textContent = t.ordersTitle;
             document.getElementById('orders-subtitle').textContent = t.ordersSubtitle;
             document.getElementById('order1-title').textContent = t.order1Title;
@@ -758,59 +694,18 @@
             document.getElementById('order1-items').textContent = t.order1Items;
             document.getElementById('order1-total').textContent = t.order1Total;
             document.getElementById('order1-status').textContent = t.order1Status;
-            document.getElementById('order2-title').textContent = t.order2Title;
-            document.getElementById('order2-date').textContent = t.order2Date;
-            document.getElementById('order2-items').textContent = t.order2Items;
-            document.getElementById('order2-total').textContent = t.order2Total;
-            document.getElementById('order2-status').textContent = t.order2Status;
-            document.getElementById('order3-title').textContent = t.order3Title;
-            document.getElementById('order3-date').textContent = t.order3Date;
-            document.getElementById('order3-items').textContent = t.order3Items;
-            document.getElementById('order3-total').textContent = t.order3Total;
-            document.getElementById('order3-status').textContent = t.order3Status;
             document.getElementById('orders-back-link').textContent = t.ordersBackLink;
-
             document.getElementById('equipment-title').textContent = t.equipmentTitle;
             document.getElementById('equipment-subtitle').textContent = t.equipmentSubtitle;
             document.getElementById('equip1-name').textContent = t.equip1Name;
             document.getElementById('equip1-serial').textContent = t.equip1Serial;
             document.getElementById('equip1-location').textContent = t.equip1Location;
-            document.getElementById('equip1-date').textContent = t.equip1Date;
             document.getElementById('equip1-status').textContent = t.equip1Status;
-            document.getElementById('equip2-name').textContent = t.equip2Name;
-            document.getElementById('equip2-serial').textContent = t.equip2Serial;
-            document.getElementById('equip2-location').textContent = t.equip2Location;
-            document.getElementById('equip2-date').textContent = t.equip2Date;
-            document.getElementById('equip2-status').textContent = t.equip2Status;
-            document.getElementById('equip3-name').textContent = t.equip3Name;
-            document.getElementById('equip3-serial').textContent = t.equip3Serial;
-            document.getElementById('equip3-location').textContent = t.equip3Location;
-            document.getElementById('equip3-date').textContent = t.equip3Date;
-            document.getElementById('equip3-status').textContent = t.equip3Status;
-            document.getElementById('btn-add-equipment').textContent = t.btnAddEquipment;
             document.getElementById('equipment-back-link').textContent = t.equipmentBackLink;
-
-            document.getElementById('sav-title').textContent = t.savTitle;
-            document.getElementById('sav-subtitle').textContent = t.savSubtitle;
-            document.getElementById('ticket1-title').textContent = t.ticket1Title;
-            document.getElementById('ticket1-equip').textContent = t.ticket1Equip;
-            document.getElementById('ticket1-issue').textContent = t.ticket1Issue;
-            document.getElementById('ticket1-date').textContent = t.ticket1Date;
-            document.getElementById('ticket1-status').textContent = t.ticket1Status;
-            document.getElementById('ticket2-title').textContent = t.ticket2Title;
-            document.getElementById('ticket2-equip').textContent = t.ticket2Equip;
-            document.getElementById('ticket2-issue').textContent = t.ticket2Issue;
-            document.getElementById('ticket2-date').textContent = t.ticket2Date;
-            document.getElementById('ticket2-status').textContent = t.ticket2Status;
-            document.getElementById('ticket3-title').textContent = t.ticket3Title;
-            document.getElementById('ticket3-equip').textContent = t.ticket3Equip;
-            document.getElementById('ticket3-issue').textContent = t.ticket3Issue;
-            document.getElementById('ticket3-date').textContent = t.ticket3Date;
-            document.getElementById('ticket3-status').textContent = t.ticket3Status;
-            document.getElementById('btn-new-ticket').textContent = t.btnNewTicket;
             document.getElementById('sav-back-link').textContent = t.savBackLink;
             
             updateDashboardUI();
+            updateSavUI();
             document.documentElement.lang = currentLang;
         }
 
@@ -819,17 +714,14 @@
             updateLanguage();
         });
 
-        // --- GESTION INSCRIPTION ---
         document.getElementById('register-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = document.getElementById('email').value;
             const users = getUsers();
-            
             if (users.find(u => u.email === email)) {
                 alert(translations[currentLang].registerErrorExists);
                 return;
             }
-
             const newUser = {
                 name: document.getElementById('facility-name').value,
                 type: document.getElementById('facility-type').value,
@@ -840,22 +732,18 @@
                 password: document.getElementById('password').value,
                 status: 'pending'
             };
-
             saveUser(newUser);
             alert(translations[currentLang].registerSuccess);
             document.getElementById('register-form').reset();
             showPage('home-page');
         });
 
-        // --- GESTION CONNEXION ---
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
             const users = getUsers();
-            
             const user = users.find(u => u.email === email && u.password === password);
-            
             if (user) {
                 setCurrentUser(user);
                 showPage('dashboard-page');
@@ -864,9 +752,7 @@
             }
         });
 
-        // Initialisation
         updateLanguage();
     </script>
-
 </body>
 </html>
