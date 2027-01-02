@@ -4,9 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEDIFLOW</title>
-    <!-- CSS externe -->
-    <link rel="stylesheet" href="css/style.css">
-    <!-- Chart.js pour les graphiques -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
+        header { background-color: #0056b3; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.2rem; font-weight: bold; }
+        #lang-toggle { background-color: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .btn { display: inline-block; background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-size: 16px; border: none; cursor: pointer; width: 80%; max-width: 300px; text-align: center; }
+        .btn-secondary { background-color: white; color: #0056b3; border: 2px solid #0056b3; }
+        .container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
+        h2 { color: #0056b3; margin-bottom: 20px; text-align: center; }
+        h3 { color: #0056b3; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; font-size: 14px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+        .info-box { background-color: #e6f0fa; border-left: 4px solid #0056b3; padding: 10px; margin-bottom: 20px; font-size: 13px; color: #555; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #0056b3; text-decoration: none; cursor: pointer; }
+        main { text-align: center; }
+        .dashboard-header { background: linear-gradient(135deg, #0056b3, #004494); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .dashboard-header h2 { color: white; margin-bottom: 5px; }
+        .dashboard-header p { opacity: 0.9; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #0056b3; }
+        .stat-label { font-size: 0.9rem; color: #666; margin-top: 5px; }
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .menu-item { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; cursor: pointer; border: none; font-size: 1rem; transition: background 0.3s; width: 100%; }
+        .menu-item:hover { background: #e6f0fa; }
+        .menu-item-icon { font-size: 1.5rem; margin-right: 10px; }
+        .logout-btn { background-color: #dc3545; color: white; margin-top: 20px; }
+        .supplier-card, .order-card, .equipment-card, .ticket-card, .product-card, .cart-item { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+        .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4, .product-name, .cart-item-name { color: #333; margin-bottom: 5px; font-weight: bold; }
+        .supplier-info p, .order-info p, .equipment-info p, .ticket-info p, .product-desc, .cart-item-price { color: #666; font-size: 13px; }
+        .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 5px; }
+        .status-validated, .status-delivered, .status-active { background-color: #d4edda; color: #155724; }
+        .status-pending, .status-processing { background-color: #fff3cd; color: #856404; }
+        .status-shipped { background-color: #cce5ff; color: #004085; }
+        .status-maintenance { background-color: #f8d7da; color: #721c24; }
+        .product-emoji { font-size: 3rem; margin-bottom: 10px; text-align: center; }
+        .product-price { font-size: 1.2rem; font-weight: bold; color: #0056b3; margin: 10px 0; text-align: center; }
+        .btn-add { background-color: #28a745; color: white; width: 100%; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
+        .btn-add:hover { background-color: #218838; }
+        .hidden { display: none !important; }
+        .cart-total { font-size: 1.3rem; font-weight: bold; text-align: right; margin: 20px 0; color: #0056b3; }
+        .btn-remove { background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; float: right; }
+        .search-box { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 20px; font-size: 14px; }
+        .profile-info { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        .profile-info p { margin: 5px 0; }
+        .notification-badge { background: #dc3545; color: white; border-radius: 50%; padding: 2px 6px; font-size: 11px; margin-left: 5px; }
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -21,7 +69,6 @@
         </div>
     </header>
 
-    <!-- PAGE D'ACCUEIL -->
     <div id="home-page" class="page active">
         <main>
             <h2 id="welcome-text">Bienvenue sur MEDIFLOW</h2>
@@ -33,7 +80,6 @@
         </main>
     </div>
 
-    <!-- PAGE D'INSCRIPTION -->
     <div id="register-page" class="page">
         <div class="container">
             <h2 id="form-title">Inscription de l'établissement</h2>
@@ -71,7 +117,6 @@
         </div>
     </div>
 
-    <!-- PAGE DE CONNEXION -->
     <div id="login-page" class="page">
         <div class="container">
             <h2 id="login-title">Connexion</h2>
@@ -90,7 +135,6 @@
         </div>
     </div>
 
-    <!-- TABLEAU DE BORD -->
     <div id="dashboard-page" class="page">
         <div class="dashboard-header">
             <h2 id="dashboard-welcome">Bienvenue</h2>
@@ -120,19 +164,15 @@
             <button class="menu-item buyer-menu" onclick="showPage('cart-page')"><span class="menu-item-icon">🛍️</span> <span id="menu-cart">Mon Panier</span> <span id="cart-count" class="notification-badge">0</span></button>
             <button class="menu-item buyer-menu" onclick="showPage('orders-page')"><span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span></button>
             <button class="menu-item buyer-menu" onclick="showPage('equipment-page')"><span class="menu-item-icon">🏥</span> <span id="menu-equipment">Mes équipements</span></button>
-            
             <button class="menu-item seller-menu hidden" onclick="showPage('add-product-page')"><span class="menu-item-icon">➕</span> <span id="menu-add-product">Ajouter un produit</span></button>
             <button class="menu-item seller-menu hidden" onclick="showPage('my-products-page')"><span class="menu-item-icon">📈</span> <span id="menu-my-products">Mes produits</span></button>
-            
             <button class="menu-item admin-menu hidden" onclick="showPage('admin-page')"><span class="menu-item-icon">🛡️</span> <span id="menu-admin">Validation inscriptions</span> <span id="admin-pending-count" class="notification-badge">0</span></button>
-            
             <button class="menu-item" onclick="showPage('sav-page')"><span class="menu-item-icon">🔧</span> <span id="menu-sav">Service après-vente</span></button>
             <button class="menu-item" onclick="showPage('profile-page')"><span class="menu-item-icon">👤</span> <span id="menu-profile">Mon profil</span></button>
         </div>
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
     </div>
 
-    <!-- PAGE ADMINISTRATEUR -->
     <div id="admin-page" class="page">
         <div class="container">
             <h2 id="admin-title">Gestion des Inscriptions</h2>
@@ -142,7 +182,6 @@
         </div>
     </div>
 
-    <!-- PAGE STATISTIQUES -->
     <div id="stats-page" class="page">
         <div class="container">
             <h2 id="stats-title">Statistiques Globales</h2>
@@ -156,7 +195,6 @@
         </div>
     </div>
 
-    <!-- PAGE NOTIFICATIONS -->
     <div id="notifications-page" class="page">
         <div class="container">
             <h2 id="notif-title">Notifications</h2>
@@ -166,7 +204,6 @@
         </div>
     </div>
 
-    <!-- PAGE MARKETPLACE -->
     <div id="marketplace-page" class="page">
         <div class="container">
             <h2 id="marketplace-title">Marketplace Médicale</h2>
@@ -176,7 +213,6 @@
         </div>
     </div>
 
-    <!-- PAGE PANIER -->
     <div id="cart-page" class="page">
         <div class="container">
             <h2 id="cart-title">Mon Panier</h2>
@@ -187,7 +223,6 @@
         </div>
     </div>
 
-    <!-- PAGE COMMANDES -->
     <div id="orders-page" class="page">
         <div class="container">
             <h2 id="orders-title">Mes Commandes</h2>
@@ -196,7 +231,6 @@
         </div>
     </div>
 
-    <!-- PAGE ÉQUIPEMENTS -->
     <div id="equipment-page" class="page">
         <div class="container">
             <h2 id="equipment-title">Mes Équipements</h2>
@@ -206,7 +240,6 @@
         </div>
     </div>
 
-    <!-- PAGE AJOUT ÉQUIPEMENT -->
     <div id="add-equipment-page" class="page">
         <div class="container">
             <h2 id="add-equip-title">Ajouter un équipement</h2>
@@ -220,7 +253,6 @@
         </div>
     </div>
 
-    <!-- PAGE SAV -->
     <div id="sav-page" class="page">
         <div class="container">
             <h2 id="sav-title">Service Après-Vente</h2>
@@ -230,7 +262,6 @@
         </div>
     </div>
 
-    <!-- PAGE AJOUT TICKET -->
     <div id="add-ticket-page" class="page">
         <div class="container">
             <h2 id="add-ticket-title">Créer un ticket SAV</h2>
@@ -243,7 +274,6 @@
         </div>
     </div>
 
-    <!-- PAGE PROFIL -->
     <div id="profile-page" class="page">
         <div class="container">
             <h2 id="profile-title">Mon Profil</h2>
@@ -252,7 +282,6 @@
         </div>
     </div>
 
-    <!-- PAGE AJOUT PRODUIT -->
     <div id="add-product-page" class="page">
         <div class="container">
             <h2 id="add-product-title">Ajouter un produit</h2>
@@ -266,7 +295,6 @@
         </div>
     </div>
 
-    <!-- PAGE MES PRODUITS -->
     <div id="my-products-page" class="page">
         <div class="container">
             <h2 id="my-products-title">Mes Produits</h2>
@@ -275,9 +303,7 @@
         </div>
     </div>
 
-    <!-- SCRIPTS -->
     <script>
-        // --- GESTION DES DONNÉES ---
         const DB = {
             get: (key) => JSON.parse(localStorage.getItem('mf_' + key)) || [],
             set: (key, data) => localStorage.setItem('mf_' + key, JSON.stringify(data)),
@@ -293,12 +319,10 @@
         let ordersChartInstance = null;
         let equipmentChartInstance = null;
 
-        // --- NAVIGATION ---
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0, 0);
-            
             if (pageId === 'dashboard-page') updateDashboardUI();
             if (pageId === 'cart-page') renderCart();
             if (pageId === 'orders-page') renderOrders();
@@ -323,15 +347,12 @@
             const user = DB.get('currentUser');
             const t = translations[currentLang];
             if (!user) { document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomeDefault; return; }
-            
             document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomePrefix + user.name;
             const isSeller = user.type === 'prestataire';
             const isAdmin = user.type === 'admin';
-            
             document.querySelectorAll('.buyer-menu').forEach(el => el.classList.toggle('hidden', isSeller || isAdmin));
             document.querySelectorAll('.seller-menu').forEach(el => el.classList.toggle('hidden', !isSeller));
             document.querySelectorAll('.admin-menu').forEach(el => el.classList.toggle('hidden', !isAdmin));
-
             if (isAdmin) {
                 document.getElementById('stat-1-label').textContent = t.statTotalUsers;
                 document.getElementById('stat-2-label').textContent = t.statPending;
@@ -367,17 +388,7 @@
                 return;
             }
             users.forEach(u => {
-                container.innerHTML += `
-                    <div class="supplier-card">
-                        <div class="supplier-info">
-                            <h4>${u.name}</h4>
-                            <p>${u.type} | ${u.email}</p>
-                        </div>
-                        <div style="display:flex; gap:10px; margin-top:10px;">
-                            <button class="btn btn-add" style="flex:1; font-size:14px;" onclick="validateUser('${u.email}')">${t.btnValidate}</button>
-                            <button class="btn btn-remove" style="flex:1; font-size:14px; float:none;" onclick="rejectUser('${u.email}')">${t.btnReject}</button>
-                        </div>
-                    </div>`;
+                container.innerHTML += `<div class="supplier-card"><div class="supplier-info"><h4>${u.name}</h4><p>${u.type} | ${u.email}</p></div><div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-add" style="flex:1; font-size:14px;" onclick="validateUser('${u.email}')">${t.btnValidate}</button><button class="btn btn-remove" style="flex:1; font-size:14px; float:none;" onclick="rejectUser('${u.email}')">${t.btnReject}</button></div></div>`;
             });
         }
 
@@ -397,7 +408,7 @@
             const users = DB.get('users');
             const filtered = users.filter(u => u.email !== email);
             DB.set('users', filtered);
-            addNotification(currentLang === 'fr' ? `Compte rejeté et supprimé` : `Account rejected and deleted`);
+            addNotification(currentLang === 'fr' ? `Compte rejeté` : `Account rejected`);
             renderAdmin();
             updateBadges();
         }
@@ -419,11 +430,7 @@
                 return;
             }
             notifs.forEach(n => {
-                container.innerHTML += `
-                    <div class="ticket-card" style="border-left: 4px solid ${n.read ? '#ddd' : '#0056b3'};">
-                        <p style="font-weight:bold; font-size:14px;">${n.message}</p>
-                        <p style="font-size:12px; color:#666; margin-top:5px;">${n.date}</p>
-                    </div>`;
+                container.innerHTML += `<div class="ticket-card" style="border-left: 4px solid ${n.read ? '#ddd' : '#0056b3'};"><p style="font-weight:bold; font-size:14px;">${n.message}</p><p style="font-size:12px; color:#666; margin-top:5px;">${n.date}</p></div>`;
                 if (!n.read) n.read = true;
             });
             DB.set('notifications', notifs);
@@ -440,33 +447,23 @@
             const t = translations[currentLang];
             const orders = DB.get('orders');
             const equipment = DB.get('equipment');
-            
             if (ordersChartInstance) ordersChartInstance.destroy();
             if (equipmentChartInstance) equipmentChartInstance.destroy();
-
             const ctx1 = document.getElementById('ordersChart').getContext('2d');
             ordersChartInstance = new Chart(ctx1, {
                 type: 'bar',
                 data: {
                     labels: [t.chartJan, t.chartFeb, t.chartMar, t.chartApr, t.chartMay, t.chartJun],
-                    datasets: [{
-                        label: t.chartOrdersLabel,
-                        data: [2, 5, 3, 8, 4, orders.length],
-                        backgroundColor: '#0056b3'
-                    }]
+                    datasets: [{ label: t.chartOrdersLabel, data: [2, 5, 3, 8, 4, orders.length], backgroundColor: '#0056b3' }]
                 },
                 options: { responsive: true, plugins: { legend: { display: false } } }
             });
-
             const ctx2 = document.getElementById('equipmentChart').getContext('2d');
             equipmentChartInstance = new Chart(ctx2, {
                 type: 'doughnut',
                 data: {
                     labels: [t.chartActive, t.chartMaintenance],
-                    datasets: [{
-                        data: [equipment.length > 0 ? equipment.length : 3, 1],
-                        backgroundColor: ['#28a745', '#dc3545']
-                    }]
+                    datasets: [{ data: [equipment.length > 0 ? equipment.length : 3, 1], backgroundColor: ['#28a745', '#dc3545'] }]
                 },
                 options: { responsive: true }
             });
@@ -481,13 +478,7 @@
             container.innerHTML = '';
             if (filtered.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noProductsFound}</p>`; return; }
             filtered.forEach(p => {
-                container.innerHTML += `<div class="product-card">
-                    <div class="product-emoji">${p.emoji || '📦'}</div>
-                    <div class="product-name">${p.name}</div>
-                    <div class="product-desc">${p.desc}</div>
-                    <div class="product-price">${p.price.toFixed(2)} €</div>
-                    <button class="btn-add" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">${t.btnAddToCart}</button>
-                </div>`;
+                container.innerHTML += `<div class="product-card"><div class="product-emoji">${p.emoji || '📦'}</div><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-price">${p.price.toFixed(2)} €</div><button class="btn-add" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">${t.btnAddToCart}</button></div>`;
             });
         }
 
@@ -506,11 +497,7 @@
             let total = 0;
             cart.forEach((item, index) => {
                 total += item.price;
-                container.innerHTML += `<div class="cart-item">
-                    <span class="btn-remove" onclick="removeFromCart(${index})">✕</span>
-                    <div class="cart-item-name">${item.name}</div>
-                    <div class="cart-item-price">${item.price.toFixed(2)} €</div>
-                </div>`;
+                container.innerHTML += `<div class="cart-item"><span class="btn-remove" onclick="removeFromCart(${index})">✕</span><div class="cart-item-name">${item.name}</div><div class="cart-item-price">${item.price.toFixed(2)} €</div></div>`;
             });
             document.getElementById('cart-total').textContent = `${t.cartTotal}: ${total.toFixed(2)} €`;
         }
@@ -532,7 +519,7 @@
             };
             DB.push('orders', newOrder);
             DB.set('cart', []);
-            addNotification(currentLang === 'fr' ? `Nouvelle commande validée : ${newOrder.id}` : `New order validated: ${newOrder.id}`);
+            addNotification(currentLang === 'fr' ? `Nouvelle commande : ${newOrder.id}` : `New order: ${newOrder.id}`);
             alert(t.checkoutSuccess);
             showPage('orders-page');
             updateBadges();
@@ -547,15 +534,7 @@
             orders.forEach(o => {
                 const statusClass = o.status === 'processing' ? 'status-processing' : 'status-delivered';
                 const statusText = o.status === 'processing' ? t.statusProcessing : t.statusDelivered;
-                container.innerHTML += `<div class="order-card">
-                    <div class="order-info">
-                        <h4>${t.orderPrefix} ${o.id}</h4>
-                        <p>${t.orderDate} ${o.date}</p>
-                        <p>${o.items}</p>
-                        <p><strong>${t.orderTotal} ${o.total}</strong></p>
-                    </div>
-                    <span class="status ${statusClass}">${statusText}</span>
-                </div>`;
+                container.innerHTML += `<div class="order-card"><div class="order-info"><h4>${t.orderPrefix} ${o.id}</h4><p>${t.orderDate} ${o.date}</p><p>${o.items}</p><p><strong>${t.orderTotal} ${o.total}</strong></p></div><span class="status ${statusClass}">${statusText}</span></div>`;
             });
         }
 
@@ -566,10 +545,7 @@
             container.innerHTML = '';
             if (eq.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noEquipment}</p>`; return; }
             eq.forEach(e => {
-                container.innerHTML += `<div class="equipment-card">
-                    <div class="equipment-info"><h4>${e.name}</h4><p>${t.equipSerial} ${e.serial}</p><p>${t.equipLocation} ${e.location}</p></div>
-                    <span class="status status-active">${t.statusActive}</span>
-                </div>`;
+                container.innerHTML += `<div class="equipment-card"><div class="equipment-info"><h4>${e.name}</h4><p>${t.equipSerial} ${e.serial}</p><p>${t.equipLocation} ${e.location}</p></div><span class="status status-active">${t.statusActive}</span></div>`;
             });
         }
 
@@ -580,28 +556,14 @@
             container.innerHTML = '';
             if (tickets.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noTickets}</p>`; return; }
             tickets.forEach(tk => {
-                container.innerHTML += `<div class="ticket-card">
-                    <div class="ticket-info">
-                        <h4>${t.ticketPrefix} ${tk.id}</h4>
-                        <p>${t.ticketEquip} ${tk.equipment}</p>
-                        <p>${t.ticketIssue} ${tk.issue}</p>
-                        <p>${t.ticketDate} ${tk.date}</p>
-                    </div>
-                    <span class="status status-processing">${t.statusInProgress}</span>
-                </div>`;
+                container.innerHTML += `<div class="ticket-card"><div class="ticket-info"><h4>${t.ticketPrefix} ${tk.id}</h4><p>${t.ticketEquip} ${tk.equipment}</p><p>${t.ticketIssue} ${tk.issue}</p><p>${t.ticketDate} ${tk.date}</p></div><span class="status status-processing">${t.statusInProgress}</span></div>`;
             });
         }
 
         function renderProfile() {
             const user = DB.get('currentUser');
             const t = translations[currentLang];
-            document.getElementById('profile-content').innerHTML = `
-                <div class="profile-info">
-                    <p><strong>${t.profileName}:</strong> ${user.name}</p>
-                    <p><strong>${t.profileType}:</strong> ${user.type}</p>
-                    <p><strong>${t.profileEmail}:</strong> ${user.email}</p>
-                    <p><strong>${t.profileStatus}:</strong> ${user.status === 'validated' ? '✅ Validé' : (user.status === 'pending' ? '⏳ En attente' : 'Administrateur')}</p>
-                </div>`;
+            document.getElementById('profile-content').innerHTML = `<div class="profile-info"><p><strong>${t.profileName}:</strong> ${user.name}</p><p><strong>${t.profileType}:</strong> ${user.type}</p><p><strong>${t.profileEmail}:</strong> ${user.email}</p><p><strong>${t.profileStatus}:</strong> ${user.status === 'validated' ? '✅ Validé' : (user.status === 'pending' ? '⏳ En attente' : 'Administrateur')}</p></div>`;
         }
 
         function renderMyProducts() {
@@ -630,11 +592,10 @@
             }
         }
 
-        // --- TRADUCTIONS ---
         const translations = {
             fr: {
-                welcome: "Bienvenue sur MEDIFLOW", subtitle: "La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.",
-                btnRegister: "Inscrire mon établissement", btnLogin: "Se connecter", formTitle: "Inscription de l'établissement",
+                welcome: "Bienvenue sur MEDIFLOW", subtitle: "La plateforme médicale indépendante.",
+                btnRegister: "Inscrire mon établissement", btnLogin: "Se connecter", formTitle: "Inscription",
                 infoBox: "⚠️ Votre inscription sera examinée avant validation.",
                 labelName: "Nom de l'établissement *", labelType: "Type d'établissement *", labelEmail: "Email *", labelPassword: "Mot de passe *",
                 btnSubmit: "Soumettre", backLink: "← Retour", langButton: "EN",
@@ -766,7 +727,6 @@
             document.getElementById('notif-title').textContent = t.notifTitle;
             document.getElementById('btn-clear-notif').textContent = t.btnClearNotif;
             document.getElementById('stats-title').textContent = t.statsTitle;
-            
             updateDashboardUI();
             document.documentElement.lang = currentLang;
         }
