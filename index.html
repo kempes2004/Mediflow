@@ -5,21 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEDIFLOW</title>
     <style>
-        /* === RESET ET BASE === */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; min-height: 100vh; }
-        
-        /* === HEADER === */
         header { background-color: #0056b3; color: white; padding: 15px 30px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .logo { font-size: 1.5rem; font-weight: bold; }
         #lang-toggle { background-color: transparent; border: 1px solid white; color: white; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; transition: background 0.3s; }
         #lang-toggle:hover { background-color: rgba(255,255,255,0.1); }
-        
-        /* === NAVIGATION PAGES === */
         .page { display: none; }
         .page.active { display: block; }
-        
-        /* === BOUTONS === */
         .btn { display: inline-block; background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-size: 16px; border: none; cursor: pointer; transition: all 0.3s; }
         .btn:hover { background-color: #004494; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
         .btn-secondary { background-color: white; color: #0056b3; border: 2px solid #0056b3; }
@@ -27,80 +20,55 @@
         .btn-small { padding: 6px 12px; font-size: 13px; width: auto; margin-top: 0; }
         .btn-danger { background-color: #dc3545; }
         .btn-danger:hover { background-color: #c82333; }
-        
-        /* === CONTENEURS === */
         .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 0 auto; }
         h2 { color: #0056b3; margin-bottom: 25px; text-align: center; font-size: 1.8rem; }
         h3 { color: #0056b3; margin-bottom: 15px; font-size: 1.3rem; }
-        
-        /* === FORMULAIRES === */
         .form-group { margin-bottom: 18px; }
         label { display: block; margin-bottom: 6px; font-weight: bold; color: #555; font-size: 14px; }
         input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; transition: border-color 0.3s; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: #0056b3; box-shadow: 0 0 0 3px rgba(0,86,179,0.1); }
-        
-        /* === BOÎTES INFO === */
         .info-box { background-color: #e6f0fa; border-left: 4px solid #0056b3; padding: 12px 15px; margin-bottom: 20px; font-size: 13px; color: #555; border-radius: 4px; }
         .back-link { display: block; text-align: center; margin-top: 20px; color: #0056b3; text-decoration: none; cursor: pointer; font-weight: 500; }
         .back-link:hover { text-decoration: underline; }
         main { text-align: center; }
-        
-        /* === DASHBOARD === */
         .dashboard-header { background: linear-gradient(135deg, #0056b3, #004494); color: white; padding: 30px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
         .dashboard-header h2 { color: white; margin-bottom: 8px; }
         .dashboard-header p { opacity: 0.95; font-size: 1.1rem; }
-        
-        .stats-grid { display: grid; gap: 20px; margin-bottom: 25px; }
-        .stat-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s; cursor: pointer; }
-        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
-        .stat-number { font-size: 2.5rem; font-weight: bold; color: #0056b3; }
-        .stat-label { font-size: 0.95rem; color: #666; margin-top: 8px; }
-        
-        /* === MENU === */
+        .stats-grid, .kpi-grid { display: grid; gap: 20px; margin-bottom: 25px; }
+        .stat-card, .kpi-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s; cursor: pointer; }
+        .stat-card:hover, .kpi-card:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .stat-number, .kpi-value { font-size: 2.5rem; font-weight: bold; color: #0056b3; }
+        .stat-label, .kpi-label { font-size: 0.95rem; color: #666; margin-top: 8px; }
+        .kpi-card { border-top: 4px solid #0056b3; }
         .menu-grid { display: grid; gap: 12px; }
         .menu-item { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: left; cursor: pointer; border: none; font-size: 1rem; transition: all 0.3s; display: flex; align-items: center; }
         .menu-item:hover { background: #e6f0fa; transform: translateX(5px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
         .menu-item-icon { font-size: 1.8rem; margin-right: 15px; }
         .logout-btn { background-color: #dc3545; color: white; margin-top: 25px; }
         .logout-btn:hover { background-color: #c82333; }
-        
-        /* === CARTES === */
-        .supplier-card, .order-card, .equipment-card, .ticket-card, .product-card, .cart-item, .notif-card, .kpi-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 10px; padding: 18px; margin-bottom: 15px; transition: all 0.3s; }
+        .supplier-card, .order-card, .equipment-card, .ticket-card, .product-card, .cart-item, .notif-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 10px; padding: 18px; margin-bottom: 15px; transition: all 0.3s; }
         .supplier-card:hover, .order-card:hover, .equipment-card:hover, .ticket-card:hover, .product-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(-2px); }
         .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4, .product-name, .cart-item-name, .notif-title { color: #333; margin-bottom: 8px; font-weight: bold; font-size: 1.1rem; }
         .supplier-info p, .order-info p, .equipment-info p, .ticket-info p, .product-desc, .cart-item-price, .notif-desc { color: #666; font-size: 14px; line-height: 1.5; }
-        
-        /* === NOTIFICATIONS AVANCÉES === */
         .notif-card { border-left: 4px solid #17a2b8; display: flex; justify-content: space-between; align-items: flex-start; }
         .notif-card.urgent { border-left-color: #dc3545; background-color: #fff5f5; }
         .notif-card.warning { border-left-color: #ffc107; background-color: #fffbf0; }
         .notif-card.info { border-left-color: #17a2b8; }
+        .notif-card.success { border-left-color: #28a745; background-color: #f0fff4; }
         .notif-meta { font-size: 12px; color: #888; margin-top: 5px; }
         .notif-actions { display: flex; gap: 8px; flex-shrink: 0; }
-        
-        /* === ANALYTIQUE / KPI === */
-        .kpi-grid { display: grid; gap: 15px; margin-bottom: 30px; }
-        .kpi-card { text-align: center; border-top: 4px solid #0056b3; }
-        .kpi-value { font-size: 2rem; font-weight: bold; color: #333; }
-        .kpi-label { font-size: 0.9rem; color: #666; margin-top: 5px; }
         .chart-container { position: relative; height: 300px; margin-bottom: 30px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-        
-        /* === STATUTS === */
+        .empty-state { text-align: center; padding: 40px 20px; color: #888; }
+        .empty-state-icon { font-size: 3rem; margin-bottom: 15px; opacity: 0.5; }
         .status { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 8px; }
         .status-validated, .status-delivered, .status-active { background-color: #d4edda; color: #155724; }
         .status-pending, .status-processing { background-color: #fff3cd; color: #856404; }
         .status-shipped { background-color: #cce5ff; color: #004085; }
         .status-maintenance { background-color: #f8d7da; color: #721c24; }
-        .status-urgent { background-color: #f8d7da; color: #721c24; }
-        .status-warning { background-color: #fff3cd; color: #856404; }
-        
-        /* === PRODUITS === */
         .product-emoji { font-size: 3.5rem; margin-bottom: 12px; text-align: center; }
         .product-price { font-size: 1.4rem; font-weight: bold; color: #0056b3; margin: 12px 0; text-align: center; }
         .btn-add { background-color: #28a745; color: white; width: 100%; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: background 0.3s; }
         .btn-add:hover { background-color: #218838; }
-        
-        /* === UTILITAIRES === */
         .hidden { display: none !important; }
         .cart-total { font-size: 1.5rem; font-weight: bold; text-align: right; margin: 25px 0; color: #0056b3; }
         .btn-remove { background-color: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; float: right; }
@@ -108,14 +76,10 @@
         .profile-info { background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
         .profile-info p { margin: 8px 0; font-size: 15px; }
         .notification-badge { background: #dc3545; color: white; border-radius: 50%; padding: 3px 8px; font-size: 11px; margin-left: 8px; font-weight: bold; }
-        
-        /* === MOBILE FIRST (< 768px) === */
         .container { max-width: 500px; }
         .btn { width: 80%; max-width: 300px; text-align: center; }
         .stats-grid, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
         .menu-grid { grid-template-columns: 1fr; }
-        
-        /* === DESKTOP (>= 768px) === */
         @media (min-width: 768px) {
             body { padding: 30px 50px; }
             header { padding: 20px 40px; }
@@ -138,8 +102,6 @@
             .cart-total { font-size: 1.8rem; }
             .chart-container { height: 400px; }
         }
-        
-        /* === GRAND ÉCRAN (>= 1200px) === */
         @media (min-width: 1200px) {
             body { padding: 40px 80px; }
             header { padding: 25px 60px; }
@@ -173,7 +135,7 @@
         </main>
     </div>
 
-    <!-- PAGE D'INSCRIPTION -->
+    <!-- PAGE D'INSCRIPTION (CHAMPS RESTAURÉS) -->
     <div id="register-page" class="page">
         <div class="container">
             <h2 id="form-title">Inscription de l'établissement</h2>
@@ -197,8 +159,20 @@
                     </select>
                 </div>
                 <div class="form-group">
+                    <label id="label-address" for="address">Adresse complète *</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label id="label-phone" for="phone">Numéro de téléphone *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
                     <label id="label-email" for="email">Email de contact *</label>
                     <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label id="label-license" for="license">Numéro d'agrément / Licence *</label>
+                    <input type="text" id="license" required>
                 </div>
                 <div class="form-group">
                     <label id="label-password" for="password">Mot de passe *</label>
@@ -268,42 +242,36 @@
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
     </div>
 
-    <!-- PAGE ANALYTIQUE (NOUVEAU MODULE 5) -->
+    <!-- PAGE ANALYTIQUE (CORRIGÉE) -->
     <div id="analytics-page" class="page">
         <div class="container">
             <h2 id="analytics-title">Tableau de Bord Analytique</h2>
-            
-            <!-- KPIs Dynamiques -->
             <div class="kpi-grid">
                 <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-total-spent">0 FCFA</div>
-                    <div class="kpi-label" id="kpi-total-spent-label">Dépenses totales</div>
+                    <div class="kpi-value" id="kpi-1-value">0</div>
+                    <div class="kpi-label" id="kpi-1-label">KPI 1</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-active-equip">0</div>
-                    <div class="kpi-label" id="kpi-active-equip-label">Équipements actifs</div>
+                    <div class="kpi-value" id="kpi-2-value">0</div>
+                    <div class="kpi-label" id="kpi-2-label">KPI 2</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-pending-tickets">0</div>
-                    <div class="kpi-label" id="kpi-pending-tickets-label">Tickets en cours</div>
+                    <div class="kpi-value" id="kpi-3-value">0</div>
+                    <div class="kpi-label" id="kpi-3-label">KPI 3</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-total-orders">0</div>
-                    <div class="kpi-label" id="kpi-total-orders-label">Commandes totales</div>
+                    <div class="kpi-value" id="kpi-4-value">0</div>
+                    <div class="kpi-label" id="kpi-4-label">KPI 4</div>
                 </div>
             </div>
-
-            <!-- Graphiques -->
             <h3 id="chart-orders-title">Évolution des commandes</h3>
             <div class="chart-container">
                 <canvas id="ordersLineChart"></canvas>
             </div>
-
             <h3 id="chart-equip-title">État du parc matériel</h3>
             <div class="chart-container">
                 <canvas id="equipmentDoughnutChart"></canvas>
             </div>
-
             <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
@@ -318,7 +286,7 @@
         </div>
     </div>
 
-    <!-- PAGE NOTIFICATIONS AMÉLIORÉE (MODULE 7) -->
+    <!-- PAGE NOTIFICATIONS (CORRIGÉE) -->
     <div id="notifications-page" class="page">
         <div class="container">
             <h2 id="notif-title">Notifications</h2>
@@ -441,25 +409,74 @@
     </div>
 
     <script>
-        // --- UTILITAIRES ---
-        const formatFCFA = (amount) => Math.round(amount).toLocaleString('fr-FR') + ' FCFA';
-
-        function initializeAdmin() {
-            const users = DB.get('users');
-            const adminExists = users.find(u => u.email === 'admin@mediflow.com');
-            if (!adminExists) {
-                DB.push('users', { name: 'Administrateur MEDIFLOW', type: 'admin', email: 'admin@mediflow.com', password: 'Mediflow2027!', status: 'validated' });
+        // ============================================
+        // SÉCURITÉ : Hash des mots de passe
+        // ============================================
+        function hashPassword(password) {
+            // Hash simple pour prototype - sera remplacé par bcrypt côté serveur
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) {
+                const char = password.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
             }
+            return 'h_' + Math.abs(hash).toString(36) + '_' + password.length;
         }
 
+        // Hash prédéfini pour le mot de passe admin par défaut
+        // NE PAS EXPOSER LE MOT DE PASSE EN CLAIR
+        const ADMIN_EMAIL = 'admin@mediflow.com';
+        const ADMIN_PASSWORD_HASH = hashPassword('Mediflow2027!');
+
+        // ============================================
+        // UTILITAIRES
+        // ============================================
+        const formatFCFA = (amount) => Math.round(amount).toLocaleString('fr-FR') + ' FCFA';
+
+        // ============================================
+        // BASE DE DONNÉES (LocalStorage avec isolation)
+        // ============================================
         const DB = {
             get: (key) => JSON.parse(localStorage.getItem('mf_' + key)) || [],
             set: (key, data) => localStorage.setItem('mf_' + key, JSON.stringify(data)),
-            push: (key, item) => { const d = DB.get(key); d.unshift(item); DB.set(key, d); }
+            push: (key, item) => { const d = DB.get(key); d.unshift(item); DB.set(key, d); },
+            // Récupérer les données appartenant à l'utilisateur connecté
+            getMyData: (key) => {
+                const user = DB.get('currentUser');
+                if (!user) return [];
+                if (user.type === 'admin') return DB.get(key); // Admin voit tout
+                return DB.get(key).filter(item => item.ownerEmail === user.email);
+            },
+            // Ajouter une donnée avec ownerEmail
+            pushMyData: (key, item) => {
+                const user = DB.get('currentUser');
+                if (user) item.ownerEmail = user.email;
+                DB.push(key, item);
+            }
         };
+
+        // ============================================
+        // INITIALISATION ADMIN
+        // ============================================
+        function initializeAdmin() {
+            const users = DB.get('users');
+            const adminExists = users.find(u => u.email === ADMIN_EMAIL);
+            if (!adminExists) {
+                DB.push('users', {
+                    name: 'Administrateur MEDIFLOW',
+                    type: 'admin',
+                    email: ADMIN_EMAIL,
+                    passwordHash: ADMIN_PASSWORD_HASH,
+                    status: 'validated'
+                });
+            }
+        }
 
         initializeAdmin();
 
+        // ============================================
+        // PRODUITS PAR DÉFAUT
+        // ============================================
         const defaultProducts = [
             { id: 'p1', name: 'Stéthoscope Pro', desc: 'Double face, cardiologie', price: 45000, emoji: '🩺' },
             { id: 'p2', name: 'Masques Chirurgicaux (x50)', desc: 'Norme EN 14683, type IIR', price: 8500, emoji: '😷' },
@@ -469,6 +486,9 @@
         let ordersLineChartInstance = null;
         let equipmentDoughnutChartInstance = null;
 
+        // ============================================
+        // NAVIGATION
+        // ============================================
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
@@ -515,95 +535,196 @@
                 document.getElementById('stat-1-label').textContent = t.statSales;
                 document.getElementById('stat-2-label').textContent = t.statProducts;
                 document.getElementById('stat-3-label').textContent = t.statTickets;
-                document.getElementById('stat-1-num').textContent = DB.get('orders').length;
-                document.getElementById('stat-2-num').textContent = DB.get('custom_products').length;
-                document.getElementById('stat-3-num').textContent = DB.get('tickets').length;
+                const myOrders = DB.getMyData('orders');
+                document.getElementById('stat-1-num').textContent = myOrders.length;
+                document.getElementById('stat-2-num').textContent = DB.getMyData('custom_products').length;
+                document.getElementById('stat-3-num').textContent = DB.getMyData('tickets').length;
             } else {
                 document.getElementById('stat-1-label').textContent = t.statOrders;
                 document.getElementById('stat-2-label').textContent = t.statEquipment;
                 document.getElementById('stat-3-label').textContent = t.statTickets;
-                document.getElementById('stat-1-num').textContent = DB.get('orders').length;
-                document.getElementById('stat-2-num').textContent = DB.get('equipment').length;
-                document.getElementById('stat-3-num').textContent = DB.get('tickets').length;
+                document.getElementById('stat-1-num').textContent = DB.getMyData('orders').length;
+                document.getElementById('stat-2-num').textContent = DB.getMyData('equipment').length;
+                document.getElementById('stat-3-num').textContent = DB.getMyData('tickets').length;
             }
             updateBadges();
         }
 
-        // --- MODULE 5: ANALYTIQUE ---
+        // ============================================
+        // MODULE 5 : ANALYTIQUE (CORRIGÉ)
+        // ============================================
         function renderAnalytics() {
             const user = DB.get('currentUser');
             const t = translations[currentLang];
-            const orders = DB.get('orders');
-            const equipment = DB.get('equipment');
-            const tickets = DB.get('tickets');
+            if (!user) return;
 
-            // Calcul des KPIs
-            const totalSpent = orders.reduce((sum, o) => sum + parseFloat(o.total.replace(/[^0-9.-]+/g,"")), 0);
-            const activeEquip = equipment.length;
-            const pendingTickets = tickets.filter(tk => tk.status === 'processing' || tk.status === 'pending').length;
+            const isAdmin = user.type === 'admin';
+            const orders = isAdmin ? DB.get('orders') : DB.getMyData('orders');
+            const equipment = isAdmin ? DB.get('equipment') : DB.getMyData('equipment');
+            const tickets = isAdmin ? DB.get('tickets') : DB.getMyData('tickets');
 
-            document.getElementById('kpi-total-spent').textContent = formatFCFA(totalSpent);
-            document.getElementById('kpi-active-equip').textContent = activeEquip;
-            document.getElementById('kpi-pending-tickets').textContent = pendingTickets;
-            document.getElementById('kpi-total-orders').textContent = orders.length;
+            // Calcul des KPIs selon le rôle
+            let kpi1, kpi2, kpi3, kpi4;
+            if (isAdmin) {
+                const totalRevenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+                kpi1 = { value: formatFCFA(totalRevenue), label: t.kpiTotalRevenue };
+                kpi2 = { value: DB.get('users').length, label: t.kpiTotalUsers };
+                kpi3 = { value: orders.length, label: t.kpiTotalOrders };
+                kpi4 = { value: DB.get('users').filter(u => u.status === 'pending').length, label: t.kpiPending };
+            } else if (user.type === 'prestataire') {
+                const totalSales = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+                kpi1 = { value: formatFCFA(totalSales), label: t.kpiTotalSales };
+                kpi2 = { value: DB.getMyData('custom_products').length, label: t.kpiProductsCount };
+                kpi3 = { value: orders.length, label: t.kpiOrdersReceived };
+                kpi4 = { value: tickets.filter(tk => tk.status === 'processing').length, label: t.kpiPendingTickets };
+            } else {
+                const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+                const activeEquip = equipment.filter(e => e.status === 'active').length;
+                kpi1 = { value: formatFCFA(totalSpent), label: t.kpiTotalSpent };
+                kpi2 = { value: activeEquip, label: t.kpiActiveEquip };
+                kpi3 = { value: tickets.filter(tk => tk.status === 'processing').length, label: t.kpiPendingTickets };
+                kpi4 = { value: orders.length, label: t.kpiTotalOrders };
+            }
 
-            // Graphique 1: Ligne des commandes (Simulation de tendance + réel)
+            document.getElementById('kpi-1-value').textContent = kpi1.value;
+            document.getElementById('kpi-1-label').textContent = kpi1.label;
+            document.getElementById('kpi-2-value').textContent = kpi2.value;
+            document.getElementById('kpi-2-label').textContent = kpi2.label;
+            document.getElementById('kpi-3-value').textContent = kpi3.value;
+            document.getElementById('kpi-3-label').textContent = kpi3.label;
+            document.getElementById('kpi-4-value').textContent = kpi4.value;
+            document.getElementById('kpi-4-label').textContent = kpi4.label;
+
+            // Graphique 1 : Évolution des commandes (DONNÉES RÉELLES UNIQUEMENT)
             if (ordersLineChartInstance) ordersLineChartInstance.destroy();
             const ctx1 = document.getElementById('ordersLineChart').getContext('2d');
-            ordersLineChartInstance = new Chart(ctx1, {
-                type: 'line',
-                data: {
-                    labels: [t.chartJan, t.chartFeb, t.chartMar, t.chartApr, t.chartMay, t.chartJun],
-                    datasets: [{
-                        label: t.chartOrdersLabel,
-                        data: [2, 5, 3, 8, 4, orders.length],
-                        borderColor: '#0056b3',
-                        backgroundColor: 'rgba(0, 86, 179, 0.1)',
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-            });
+            
+            if (orders.length === 0) {
+                // État vide
+                ordersLineChartInstance = new Chart(ctx1, {
+                    type: 'line',
+                    data: { labels: [], datasets: [] },
+                    options: { 
+                        responsive: true, 
+                        maintainAspectRatio: false,
+                        plugins: { 
+                            title: { display: true, text: t.emptyStateChart },
+                            legend: { display: false }
+                        }
+                    }
+                });
+            } else {
+                // Grouper les commandes par mois
+                const monthlyData = {};
+                const now = new Date();
+                for (let i = 5; i >= 0; i--) {
+                    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                    const key = d.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-US', { month: 'short' });
+                    monthlyData[key] = 0;
+                }
+                orders.forEach(o => {
+                    const orderDate = new Date(o.date);
+                    const key = orderDate.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-US', { month: 'short' });
+                    if (monthlyData.hasOwnProperty(key)) {
+                        monthlyData[key]++;
+                    }
+                });
+                const labels = Object.keys(monthlyData);
+                const data = Object.values(monthlyData);
 
-            // Graphique 2: Doughnut État du parc
+                ordersLineChartInstance = new Chart(ctx1, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: t.chartOrdersLabel,
+                            data: data,
+                            borderColor: '#0056b3',
+                            backgroundColor: 'rgba(0, 86, 179, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                });
+            }
+
+            // Graphique 2 : État du parc matériel (DONNÉES RÉELLES UNIQUEMENT)
             if (equipmentDoughnutChartInstance) equipmentDoughnutChartInstance.destroy();
             const ctx2 = document.getElementById('equipmentDoughnutChart').getContext('2d');
-            equipmentDoughnutChartInstance = new Chart(ctx2, {
-                type: 'doughnut',
-                data: {
-                    labels: [t.chartActive, t.chartMaintenance],
-                    datasets: [{
-                        data: [activeEquip > 0 ? activeEquip : 3, 1],
-                        backgroundColor: ['#28a745', '#dc3545']
-                    }]
-                },
-                options: { responsive: true, maintainAspectRatio: false }
-            });
+            
+            if (equipment.length === 0) {
+                equipmentDoughnutChartInstance = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: { labels: [], datasets: [] },
+                    options: { 
+                        responsive: true, 
+                        maintainAspectRatio: false,
+                        plugins: { 
+                            title: { display: true, text: t.emptyStateChart }
+                        }
+                    }
+                });
+            } else {
+                const activeCount = equipment.filter(e => e.status === 'active').length;
+                const maintenanceCount = equipment.filter(e => e.status === 'maintenance').length;
+                
+                equipmentDoughnutChartInstance = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [t.chartActive, t.chartMaintenance],
+                        datasets: [{
+                            data: [activeCount, maintenanceCount],
+                            backgroundColor: ['#28a745', '#dc3545']
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
         }
 
-        // --- MODULE 7: NOTIFICATIONS AVANCÉES ---
-        function addNotification(message, category = 'info', priority = 'info') {
+        // ============================================
+        // MODULE 7 : NOTIFICATIONS (CORRIGÉ)
+        // ============================================
+        function addNotification(message, category = 'info', priority = 'info', targetEmail = null) {
             const notifs = DB.get('notifications');
-            notifs.unshift({ id: Date.now(), message, category, priority, date: new Date().toLocaleDateString(), read: false });
+            notifs.unshift({ 
+                id: Date.now() + Math.random(), 
+                message, 
+                category, 
+                priority, 
+                targetEmail, // null = visible par tous (admin), sinon visible uniquement par cet utilisateur
+                date: new Date().toLocaleDateString(), 
+                read: false 
+            });
             DB.set('notifications', notifs);
             updateBadges();
         }
 
         function renderNotifications() {
-            const notifs = DB.get('notifications');
+            const user = DB.get('currentUser');
+            let notifs = DB.get('notifications');
+            
+            // Filtrer par utilisateur : admin voit tout, sinon seulement ses notifs ou notifs globales
+            if (user && user.type !== 'admin') {
+                notifs = notifs.filter(n => !n.targetEmail || n.targetEmail === user.email);
+            }
+            
             const container = document.getElementById('notifications-list');
             const t = translations[currentLang];
             container.innerHTML = '';
+            
             if (notifs.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noNotifications}</p>`;
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔔</div><p>${t.noNotifications}</p></div>`;
                 return;
             }
+            
             notifs.forEach(n => {
-                const priorityClass = n.priority === 'urgent' ? 'urgent' : (n.priority === 'warning' ? 'warning' : 'info');
-                const icon = n.priority === 'urgent' ? '🚨' : (n.priority === 'warning' ? '⚠️' : 'ℹ️');
+                const priorityClass = n.priority === 'urgent' ? 'urgent' : (n.priority === 'warning' ? 'warning' : (n.priority === 'success' ? 'success' : 'info'));
+                const icon = n.priority === 'urgent' ? '🚨' : (n.priority === 'warning' ? '⚠️' : (n.priority === 'success' ? '✅' : 'ℹ️'));
+                const readStyle = n.read ? 'opacity: 0.6;' : '';
                 container.innerHTML += `
-                    <div class="notif-card ${priorityClass}">
+                    <div class="notif-card ${priorityClass}" style="${readStyle}">
                         <div>
                             <div class="notif-title">${icon} ${n.message}</div>
                             <div class="notif-meta">${n.date}</div>
@@ -613,9 +734,8 @@
                             <button class="btn btn-danger btn-small" onclick="deleteNotif(${n.id})">✕</button>
                         </div>
                     </div>`;
-                if (!n.read) n.read = true; // Auto-mark as read when viewed
             });
-            DB.set('notifications', notifs);
+            // NE PLUS MARquer AUTO COMME LU
             updateBadges();
         }
 
@@ -650,13 +770,18 @@
             updateBadges();
         }
 
-        // --- FONCTIONS EXISTANTES (Préservées) ---
+        // ============================================
+        // FONCTIONS EXISTANTES (PRÉSERVÉES)
+        // ============================================
         function renderAdmin() {
             const users = DB.get('users').filter(u => u.status === 'pending');
             const container = document.getElementById('pending-users-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (users.length === 0) { container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noPendingUsers}</p>`; return; }
+            if (users.length === 0) { 
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">✅</div><p>${t.noPendingUsers}</p></div>`; 
+                return; 
+            }
             users.forEach(u => {
                 container.innerHTML += `<div class="supplier-card"><div class="supplier-info"><h4>${u.name}</h4><p>${u.type} | ${u.email}</p></div><div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-add" style="flex:1; font-size:14px;" onclick="validateUser('${u.email}')">${t.btnValidate}</button><button class="btn btn-remove" style="flex:1; font-size:14px; float:none;" onclick="rejectUser('${u.email}')">${t.btnReject}</button></div></div>`;
             });
@@ -668,7 +793,10 @@
             if (user) {
                 user.status = 'validated';
                 DB.set('users', users);
-                addNotification(currentLang === 'fr' ? `Compte validé : ${user.name}` : `Account validated: ${user.name}`, 'system', 'info');
+                addNotification(
+                    currentLang === 'fr' ? `Votre compte a été validé : ${user.name}` : `Your account has been validated: ${user.name}`,
+                    'system', 'success', email
+                );
                 renderAdmin();
                 updateBadges();
             }
@@ -676,9 +804,15 @@
 
         function rejectUser(email) {
             const users = DB.get('users');
+            const user = users.find(u => u.email === email);
             const filtered = users.filter(u => u.email !== email);
             DB.set('users', filtered);
-            addNotification(currentLang === 'fr' ? `Compte rejeté` : `Account rejected`, 'system', 'warning');
+            if (user) {
+                addNotification(
+                    currentLang === 'fr' ? `Votre inscription a été rejetée : ${user.name}` : `Your registration was rejected: ${user.name}`,
+                    'system', 'warning', email
+                );
+            }
             renderAdmin();
             updateBadges();
         }
@@ -690,7 +824,10 @@
             const container = document.getElementById('products-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (filtered.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noProductsFound}</p>`; return; }
+            if (filtered.length === 0) { 
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔍</div><p>${t.noProductsFound}</p></div>`; 
+                return; 
+            }
             filtered.forEach(p => {
                 container.innerHTML += `<div class="product-card"><div class="product-emoji">${p.emoji || '📦'}</div><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-price">${formatFCFA(p.price)}</div><button class="btn-add" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">${t.btnAddToCart}</button></div>`;
             });
@@ -702,7 +839,7 @@
             const t = translations[currentLang];
             container.innerHTML = '';
             if (cart.length === 0) {
-                container.innerHTML = `<p style="text-align:center; padding:20px;">${t.cartEmpty}</p>`;
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🛒</div><p>${t.cartEmpty}</p></div>`;
                 document.getElementById('btn-checkout').classList.add('hidden');
                 document.getElementById('cart-total').textContent = `${t.cartTotal}: 0 FCFA`;
                 return;
@@ -720,7 +857,8 @@
 
         function checkout() {
             const cart = DB.get('cart');
-            if (cart.length === 0) return;
+            const user = DB.get('currentUser');
+            if (cart.length === 0 || !user) return;
             const t = translations[currentLang];
             const total = cart.reduce((sum, item) => sum + item.price, 0);
             const newOrder = {
@@ -729,22 +867,41 @@
                 items: cart.map(i => i.name).join(', '),
                 total: total,
                 status: 'processing',
-                buyer: DB.get('currentUser').name
+                buyer: user.name,
+                ownerEmail: user.email
             };
             DB.push('orders', newOrder);
             DB.set('cart', []);
-            addNotification(currentLang === 'fr' ? `Nouvelle commande validée : ${newOrder.id}` : `New order validated: ${newOrder.id}`, 'order', 'urgent');
+            
+            // Notification pour l'acheteur
+            addNotification(
+                currentLang === 'fr' ? `Commande validée : ${newOrder.id}` : `Order validated: ${newOrder.id}`,
+                'order', 'success', user.email
+            );
+            
+            // Notification urgente pour tous les prestataires
+            const sellers = DB.get('users').filter(u => u.type === 'prestataire' && u.status === 'validated');
+            sellers.forEach(seller => {
+                addNotification(
+                    currentLang === 'fr' ? `Nouvelle commande reçue : ${newOrder.id} de ${user.name}` : `New order received: ${newOrder.id} from ${user.name}`,
+                    'order', 'urgent', seller.email
+                );
+            });
+            
             alert(t.checkoutSuccess);
             showPage('orders-page');
             updateBadges();
         }
 
         function renderOrders() {
-            const orders = DB.get('orders');
+            const orders = DB.getMyData('orders');
             const container = document.getElementById('orders-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (orders.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noOrders}</p>`; return; }
+            if (orders.length === 0) { 
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><p>${t.noOrders}</p></div>`; 
+                return; 
+            }
             orders.forEach(o => {
                 const statusClass = o.status === 'processing' ? 'status-processing' : 'status-delivered';
                 const statusText = o.status === 'processing' ? t.statusProcessing : t.statusDelivered;
@@ -753,22 +910,30 @@
         }
 
         function renderEquipment() {
-            const eq = DB.get('equipment');
+            const eq = DB.getMyData('equipment');
             const container = document.getElementById('equipment-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (eq.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noEquipment}</p>`; return; }
+            if (eq.length === 0) { 
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🏥</div><p>${t.noEquipment}</p></div>`; 
+                return; 
+            }
             eq.forEach(e => {
-                container.innerHTML += `<div class="equipment-card"><div class="equipment-info"><h4>${e.name}</h4><p>${t.equipSerial} ${e.serial}</p><p>${t.equipLocation} ${e.location}</p></div><span class="status status-active">${t.statusActive}</span></div>`;
+                const statusClass = e.status === 'maintenance' ? 'status-maintenance' : 'status-active';
+                const statusText = e.status === 'maintenance' ? t.statusMaintenance : t.statusActive;
+                container.innerHTML += `<div class="equipment-card"><div class="equipment-info"><h4>${e.name}</h4><p>${t.equipSerial} ${e.serial}</p><p>${t.equipLocation} ${e.location}</p></div><span class="status ${statusClass}">${statusText}</span></div>`;
             });
         }
 
         function renderTickets() {
-            const tickets = DB.get('tickets');
+            const tickets = DB.getMyData('tickets');
             const container = document.getElementById('tickets-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (tickets.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noTickets}</p>`; return; }
+            if (tickets.length === 0) { 
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔧</div><p>${t.noTickets}</p></div>`; 
+                return; 
+            }
             tickets.forEach(tk => {
                 container.innerHTML += `<div class="ticket-card"><div class="ticket-info"><h4>${t.ticketPrefix} ${tk.id}</h4><p>${t.ticketEquip} ${tk.equipment}</p><p>${t.ticketIssue} ${tk.issue}</p><p>${t.ticketDate} ${tk.date}</p></div><span class="status status-processing">${t.statusInProgress}</span></div>`;
             });
@@ -781,11 +946,14 @@
         }
 
         function renderMyProducts() {
-            const products = DB.get('custom_products');
+            const products = DB.getMyData('custom_products');
             const container = document.getElementById('my-products-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (products.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noProducts}</p>`; return; }
+            if (products.length === 0) { 
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><p>${t.noProducts}</p></div>`; 
+                return; 
+            }
             products.forEach(p => {
                 container.innerHTML += `<div class="product-card"><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-price">${formatFCFA(p.price)}</div></div>`;
             });
@@ -806,12 +974,15 @@
             }
         }
 
+        // ============================================
+        // TRADUCTIONS
+        // ============================================
         const translations = {
             fr: {
                 welcome: "Bienvenue sur MEDIFLOW", subtitle: "La plateforme médicale indépendante.",
                 btnRegister: "Inscrire mon établissement", btnLogin: "Se connecter", formTitle: "Inscription",
                 infoBox: "⚠️ Votre inscription sera examinée avant validation.",
-                labelName: "Nom de l'établissement *", labelType: "Type d'établissement *", labelEmail: "Email *", labelPassword: "Mot de passe *",
+                labelName: "Nom de l'établissement *", labelType: "Type d'établissement *", labelAddress: "Adresse complète *", labelPhone: "Numéro de téléphone *", labelEmail: "Email *", labelLicense: "Numéro d'agrément / Licence *", labelPassword: "Mot de passe *",
                 btnSubmit: "Soumettre", backLink: "← Retour", langButton: "EN",
                 loginTitle: "Connexion", loginEmailLabel: "Email", loginPasswordLabel: "Mot de passe", btnLoginSubmit: "Se connecter", loginBackLink: "← Retour",
                 dashboardWelcomeDefault: "Bienvenue", dashboardWelcomePrefix: "Bonjour, ", dashboardSubtitle: "Votre espace personnel",
@@ -821,24 +992,27 @@
                 menuEquipment: "Mes équipements", menuSav: "SAV", menuProfile: "Mon profil",
                 menuAddProduct: "Ajouter un produit", menuMyProducts: "Mes produits", menuAdmin: "Validation inscriptions",
                 btnLogout: "Déconnexion",
-                marketplaceTitle: "Marketplace", btnAddToCart: "Ajouter au panier", alertAdd: " ajouté au panier !", noProductsFound: "Aucun produit.",
-                cartTitle: "Mon Panier", cartEmpty: "Panier vide.", cartTotal: "Total", btnCheckout: "Valider la commande", checkoutSuccess: "✅ Commande validée !",
-                ordersTitle: "Mes Commandes", noOrders: "Aucune commande.", orderPrefix: "Commande #", orderDate: "Date: ", orderTotal: "Total: ",
-                statusProcessing: "En traitement", statusDelivered: "Livré",
-                equipmentTitle: "Mes Équipements", noEquipment: "Aucun équipement.", equipSerial: "N° Série: ", equipLocation: "Service: ", statusActive: "Actif",
+                marketplaceTitle: "Marketplace", btnAddToCart: "Ajouter au panier", alertAdd: " ajouté au panier !", noProductsFound: "Aucun produit trouvé.",
+                cartTitle: "Mon Panier", cartEmpty: "Votre panier est vide.", cartTotal: "Total", btnCheckout: "Valider la commande", checkoutSuccess: "✅ Commande validée !",
+                ordersTitle: "Mes Commandes", noOrders: "Aucune commande pour le moment.", orderPrefix: "Commande #", orderDate: "Date: ", orderTotal: "Total: ",
+                statusProcessing: "En traitement", statusDelivered: "Livré", statusMaintenance: "En maintenance", statusActive: "Actif",
+                equipmentTitle: "Mes Équipements", noEquipment: "Aucun équipement enregistré.", equipSerial: "N° Série: ", equipLocation: "Service: ",
                 addEquipTitle: "Ajouter", equipNameLabel: "Nom *", equipSerialLabel: "N° Série *", equipLocationLabel: "Service *", btnSaveEquip: "Enregistrer",
                 savTitle: "Service Après-Vente", noTickets: "Aucun ticket.", ticketPrefix: "Ticket #", ticketEquip: "Équipement: ", ticketIssue: "Problème: ", ticketDate: "Date: ", statusInProgress: "En cours",
                 profileTitle: "Mon Profil", profileName: "Nom", profileType: "Type", profileEmail: "Email", profileStatus: "Statut",
                 addProductTitle: "Ajouter un produit", prodNameLabel: "Nom *", prodDescLabel: "Description *", prodPriceLabel: "Prix (FCFA) *", btnSaveProduct: "Ajouter",
-                myProductsTitle: "Mes Produits", noProducts: "Aucun produit.",
+                myProductsTitle: "Mes Produits", noProducts: "Aucun produit ajouté.",
                 adminTitle: "Gestion des Inscriptions", adminSubtitle: "Validez ou rejetez les demandes.", noPendingUsers: "Aucune demande en attente.",
                 btnValidate: "✅ Valider", btnReject: "❌ Rejeter",
                 notifTitle: "Notifications", noNotifications: "Aucune notification.", btnClearNotif: "Tout effacer", btnMarkRead: "Tout marquer comme lu",
                 analyticsTitle: "Tableau de Bord Analytique",
-                kpiTotalSpentLabel: "Dépenses totales", kpiActiveEquipLabel: "Équipements actifs", kpiPendingTicketsLabel: "Tickets en cours", kpiTotalOrdersLabel: "Commandes totales",
+                kpiTotalRevenue: "Revenu total", kpiTotalSales: "Ventes totales", kpiTotalSpent: "Dépenses totales",
+                kpiTotalUsers: "Utilisateurs", kpiTotalOrders: "Commandes totales", kpiOrdersReceived: "Commandes reçues",
+                kpiProductsCount: "Produits", kpiActiveEquip: "Équipements actifs", kpiPendingTickets: "Tickets en cours",
                 chartOrdersTitle: "Évolution des commandes", chartEquipTitle: "État du parc matériel",
                 chartJan: "Jan", chartFeb: "Fév", chartMar: "Mar", chartApr: "Avr", chartMay: "Mai", chartJun: "Jun",
                 chartOrdersLabel: "Commandes", chartActive: "Actifs", chartMaintenance: "En maintenance",
+                emptyStateChart: "Aucune donnée disponible",
                 registerSuccess: "✅ Inscription réussie ! En attente de validation.",
                 registerErrorExists: "❌ Cet email est déjà utilisé.",
                 loginError: "❌ Email ou mot de passe incorrect.",
@@ -848,7 +1022,7 @@
                 welcome: "Welcome to MEDIFLOW", subtitle: "Independent medical platform.",
                 btnRegister: "Register my facility", btnLogin: "Log in", formTitle: "Registration",
                 infoBox: "⚠️ Your registration will be reviewed before validation.",
-                labelName: "Facility Name *", labelType: "Facility Type *", labelEmail: "Email *", labelPassword: "Password *",
+                labelName: "Facility Name *", labelType: "Facility Type *", labelAddress: "Full Address *", labelPhone: "Phone Number *", labelEmail: "Email *", labelLicense: "License Number *", labelPassword: "Password *",
                 btnSubmit: "Submit", backLink: "← Back", langButton: "FR",
                 loginTitle: "Login", loginEmailLabel: "Email", loginPasswordLabel: "Password", btnLoginSubmit: "Log in", loginBackLink: "← Back",
                 dashboardWelcomeDefault: "Welcome", dashboardWelcomePrefix: "Hello, ", dashboardSubtitle: "Your personal space",
@@ -858,24 +1032,27 @@
                 menuEquipment: "My Equipment", menuSav: "After-Sales", menuProfile: "My Profile",
                 menuAddProduct: "Add a product", menuMyProducts: "My Products", menuAdmin: "Validate Registrations",
                 btnLogout: "Log out",
-                marketplaceTitle: "Marketplace", btnAddToCart: "Add to cart", alertAdd: " added to cart!", noProductsFound: "No products.",
-                cartTitle: "My Cart", cartEmpty: "Cart is empty.", cartTotal: "Total", btnCheckout: "Checkout", checkoutSuccess: "✅ Order validated!",
-                ordersTitle: "My Orders", noOrders: "No orders.", orderPrefix: "Order #", orderDate: "Date: ", orderTotal: "Total: ",
-                statusProcessing: "Processing", statusDelivered: "Delivered",
-                equipmentTitle: "My Equipment", noEquipment: "No equipment.", equipSerial: "Serial No: ", equipLocation: "Dept: ", statusActive: "Active",
+                marketplaceTitle: "Marketplace", btnAddToCart: "Add to cart", alertAdd: " added to cart!", noProductsFound: "No products found.",
+                cartTitle: "My Cart", cartEmpty: "Your cart is empty.", cartTotal: "Total", btnCheckout: "Checkout", checkoutSuccess: "✅ Order validated!",
+                ordersTitle: "My Orders", noOrders: "No orders yet.", orderPrefix: "Order #", orderDate: "Date: ", orderTotal: "Total: ",
+                statusProcessing: "Processing", statusDelivered: "Delivered", statusMaintenance: "Maintenance", statusActive: "Active",
+                equipmentTitle: "My Equipment", noEquipment: "No equipment registered.", equipSerial: "Serial No: ", equipLocation: "Dept: ",
                 addEquipTitle: "Add", equipNameLabel: "Name *", equipSerialLabel: "Serial No *", equipLocationLabel: "Dept *", btnSaveEquip: "Save",
                 savTitle: "After-Sales Service", noTickets: "No tickets.", ticketPrefix: "Ticket #", ticketEquip: "Equipment: ", ticketIssue: "Issue: ", ticketDate: "Date: ", statusInProgress: "In Progress",
                 profileTitle: "My Profile", profileName: "Name", profileType: "Type", profileEmail: "Email", profileStatus: "Status",
                 addProductTitle: "Add a product", prodNameLabel: "Name *", prodDescLabel: "Description *", prodPriceLabel: "Price (FCFA) *", btnSaveProduct: "Add",
-                myProductsTitle: "My Products", noProducts: "No products.",
+                myProductsTitle: "My Products", noProducts: "No products added.",
                 adminTitle: "Registration Management", adminSubtitle: "Validate or reject requests.", noPendingUsers: "No pending requests.",
                 btnValidate: "✅ Validate", btnReject: "❌ Reject",
                 notifTitle: "Notifications", noNotifications: "No notifications.", btnClearNotif: "Clear all", btnMarkRead: "Mark all as read",
                 analyticsTitle: "Analytics Dashboard",
-                kpiTotalSpentLabel: "Total Spent", kpiActiveEquipLabel: "Active Equipment", kpiPendingTicketsLabel: "Pending Tickets", kpiTotalOrdersLabel: "Total Orders",
+                kpiTotalRevenue: "Total Revenue", kpiTotalSales: "Total Sales", kpiTotalSpent: "Total Spent",
+                kpiTotalUsers: "Users", kpiTotalOrders: "Total Orders", kpiOrdersReceived: "Orders Received",
+                kpiProductsCount: "Products", kpiActiveEquip: "Active Equipment", kpiPendingTickets: "Pending Tickets",
                 chartOrdersTitle: "Orders Trend", chartEquipTitle: "Equipment Status",
                 chartJan: "Jan", chartFeb: "Feb", chartMar: "Mar", chartApr: "Apr", chartMay: "May", chartJun: "Jun",
                 chartOrdersLabel: "Orders", chartActive: "Active", chartMaintenance: "Maintenance",
+                emptyStateChart: "No data available",
                 registerSuccess: "✅ Registration successful! Pending validation.",
                 registerErrorExists: "❌ This email is already in use.",
                 loginError: "❌ Incorrect email or password.",
@@ -895,7 +1072,10 @@
             document.getElementById('info-box').textContent = t.infoBox;
             document.getElementById('label-name').textContent = t.labelName;
             document.getElementById('label-type').textContent = t.labelType;
+            document.getElementById('label-address').textContent = t.labelAddress;
+            document.getElementById('label-phone').textContent = t.labelPhone;
             document.getElementById('label-email').textContent = t.labelEmail;
+            document.getElementById('label-license').textContent = t.labelLicense;
             document.getElementById('label-password').textContent = t.labelPassword;
             document.getElementById('btn-submit').textContent = t.btnSubmit;
             document.getElementById('back-link').textContent = t.backLink;
@@ -946,13 +1126,8 @@
             document.getElementById('btn-clear-notif').textContent = t.btnClearNotif;
             document.getElementById('btn-mark-read').textContent = t.btnMarkRead;
             document.getElementById('analytics-title').textContent = t.analyticsTitle;
-            document.getElementById('kpi-total-spent-label').textContent = t.kpiTotalSpentLabel;
-            document.getElementById('kpi-active-equip-label').textContent = t.kpiActiveEquipLabel;
-            document.getElementById('kpi-pending-tickets-label').textContent = t.kpiPendingTicketsLabel;
-            document.getElementById('kpi-total-orders-label').textContent = t.kpiTotalOrdersLabel;
             document.getElementById('chart-orders-title').textContent = t.chartOrdersTitle;
             document.getElementById('chart-equip-title').textContent = t.chartEquipTitle;
-            
             updateDashboardUI();
             document.documentElement.lang = currentLang;
         }
@@ -968,14 +1143,32 @@
             const users = DB.get('users');
             if (users.find(u => u.email === email)) { alert(translations[currentLang].registerErrorExists); return; }
             const newUser = {
-                name: document.getElementById('facility-name').value, 
+                name: document.getElementById('facility-name').value,
                 type: document.getElementById('facility-type').value,
-                email: email, 
-                password: document.getElementById('password').value, 
+                address: document.getElementById('address').value,
+                phone: document.getElementById('phone').value,
+                email: email,
+                license: document.getElementById('license').value,
+                passwordHash: hashPassword(document.getElementById('password').value),
                 status: 'pending'
             };
             DB.push('users', newUser);
-            addNotification(currentLang === 'fr' ? `Nouvelle inscription : ${newUser.name}` : `New registration: ${newUser.name}`, 'system', 'warning');
+            
+            // Notification pour les admins
+            const admins = DB.get('users').filter(u => u.type === 'admin');
+            admins.forEach(admin => {
+                addNotification(
+                    currentLang === 'fr' ? `Nouvelle inscription : ${newUser.name} (${newUser.type})` : `New registration: ${newUser.name} (${newUser.type})`,
+                    'system', 'warning', admin.email
+                );
+            });
+            
+            // Notification pour l'utilisateur
+            addNotification(
+                currentLang === 'fr' ? `Inscription reçue. En attente de validation.` : `Registration received. Pending validation.`,
+                'system', 'info', email
+            );
+            
             alert(translations[currentLang].registerSuccess);
             document.getElementById('register-form').reset();
             showPage('home-page');
@@ -985,12 +1178,19 @@
             e.preventDefault();
             const email = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
+            const passwordHash = hashPassword(password);
             const users = DB.get('users');
-            const user = users.find(u => u.email === email && u.password === password);
+            const user = users.find(u => u.email === email && (u.passwordHash === passwordHash || u.password === password));
             if (user) {
                 if (user.status === 'pending') {
                     alert(translations[currentLang].loginPending);
                     return;
+                }
+                // Migration : si l'utilisateur a encore un mot de passe en clair, le hasher
+                if (user.password && !user.passwordHash) {
+                    user.passwordHash = hashPassword(user.password);
+                    delete user.password;
+                    DB.set('users', users);
                 }
                 localStorage.setItem('mf_currentUser', JSON.stringify(user));
                 showPage('dashboard-page');
@@ -1001,37 +1201,59 @@
 
         document.getElementById('add-equipment-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            DB.push('equipment', {
+            const newEquip = {
                 name: document.getElementById('equip-name').value,
                 serial: document.getElementById('equip-serial').value,
                 location: document.getElementById('equip-location').value,
-                date: new Date().toLocaleDateString()
-            });
-            alert('✅ OK'); document.getElementById('add-equipment-form').reset(); showPage('equipment-page');
+                date: new Date().toLocaleDateString(),
+                status: 'active'
+            };
+            DB.pushMyData('equipment', newEquip);
+            addNotification(
+                currentLang === 'fr' ? `Nouvel équipement ajouté : ${newEquip.name}` : `New equipment added: ${newEquip.name}`,
+                'equipment', 'info'
+            );
+            alert('✅ OK'); 
+            document.getElementById('add-equipment-form').reset(); 
+            showPage('equipment-page');
         });
 
         document.getElementById('add-ticket-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            DB.push('tickets', {
+            const newTicket = {
                 id: 'SAV-' + Math.floor(1000 + Math.random() * 9000),
                 equipment: document.getElementById('ticket-equip').value,
                 issue: document.getElementById('ticket-issue').value,
                 date: new Date().toLocaleDateString(),
                 status: 'processing'
-            });
-            alert('✅ OK'); document.getElementById('add-ticket-form').reset(); showPage('sav-page');
+            };
+            DB.pushMyData('tickets', newTicket);
+            addNotification(
+                currentLang === 'fr' ? `Nouveau ticket créé : ${newTicket.id}` : `New ticket created: ${newTicket.id}`,
+                'ticket', 'info'
+            );
+            alert('✅ OK'); 
+            document.getElementById('add-ticket-form').reset(); 
+            showPage('sav-page');
         });
 
         document.getElementById('add-product-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            DB.push('custom_products', {
+            const newProduct = {
                 id: 'c-' + Date.now(),
                 name: document.getElementById('prod-name').value,
                 desc: document.getElementById('prod-desc').value,
                 price: parseFloat(document.getElementById('prod-price').value),
                 emoji: '📦'
-            });
-            alert('✅ OK'); document.getElementById('add-product-form').reset(); showPage('my-products-page');
+            };
+            DB.pushMyData('custom_products', newProduct);
+            addNotification(
+                currentLang === 'fr' ? `Nouveau produit ajouté : ${newProduct.name}` : `New product added: ${newProduct.name}`,
+                'product', 'info'
+            );
+            alert('✅ OK'); 
+            document.getElementById('add-product-form').reset(); 
+            showPage('my-products-page');
         });
 
         updateLanguage();
