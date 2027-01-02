@@ -35,6 +35,7 @@
         .menu-item:hover { background: #e6f0fa; }
         .menu-item-icon { font-size: 1.5rem; margin-right: 10px; }
         .logout-btn { background-color: #dc3545; color: white; margin-top: 20px; }
+        .logout-btn:hover { background-color: #c82333; }
         .supplier-card, .order-card, .equipment-card, .ticket-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
         .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4 { color: #333; margin-bottom: 5px; }
         .supplier-info p, .order-info p, .equipment-info p, .ticket-info p { color: #666; font-size: 13px; }
@@ -145,7 +146,7 @@
     <!-- TABLEAU DE BORD -->
     <div id="dashboard-page" class="page">
         <div class="dashboard-header">
-            <h2 id="dashboard-welcome">Bonjour, Hôpital Central</h2>
+            <h2 id="dashboard-welcome">Bonjour</h2>
             <p id="dashboard-subtitle">Bienvenue dans votre espace personnel</p>
         </div>
         <div class="stats-grid">
@@ -256,7 +257,7 @@
         </div>
     </div>
 
-    <!-- PAGE COMMANDES (NOUVEAU) -->
+    <!-- PAGE COMMANDES -->
     <div id="orders-page" class="page">
         <div class="container">
             <h2 id="orders-title">Mes Commandes</h2>
@@ -296,7 +297,7 @@
         </div>
     </div>
 
-    <!-- PAGE ÉQUIPEMENTS (NOUVEAU) -->
+    <!-- PAGE ÉQUIPEMENTS -->
     <div id="equipment-page" class="page">
         <div class="container">
             <h2 id="equipment-title">Mes Équipements</h2>
@@ -337,7 +338,7 @@
         </div>
     </div>
 
-    <!-- PAGE SAV (NOUVEAU) -->
+    <!-- PAGE SAV -->
     <div id="sav-page" class="page">
         <div class="container">
             <h2 id="sav-title">Service Après-Vente</h2>
@@ -379,6 +380,66 @@
     </div>
 
     <script>
+        // --- GESTION DES DONNÉES (LocalStorage) ---
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('mediflow_users')) || [];
+        }
+
+        function saveUser(user) {
+            const users = getUsers();
+            users.push(user);
+            localStorage.setItem('mediflow_users', JSON.stringify(users));
+        }
+
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem('mediflow_current_user'));
+        }
+
+        function setCurrentUser(user) {
+            localStorage.setItem('mediflow_current_user', JSON.stringify(user));
+        }
+
+        function clearCurrentUser() {
+            localStorage.removeItem('mediflow_current_user');
+        }
+
+        // --- NAVIGATION ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+            
+            // Si on va sur le dashboard, on met à jour le nom
+            if (pageId === 'dashboard-page') {
+                updateDashboardUI();
+            }
+        }
+
+        function updateDashboardUI() {
+            const user = getCurrentUser();
+            const t = translations[currentLang];
+            if (user) {
+                document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomePrefix + user.name;
+            } else {
+                document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomeDefault;
+            }
+        }
+
+        function logout() {
+            if (confirm(currentLang === 'fr' ? 'Êtes-vous sûr de vouloir vous déconnecter ?' : 'Are you sure you want to log out?')) {
+                clearCurrentUser();
+                showPage('home-page');
+            }
+        }
+
+        function addToCart(productNameFr) {
+            const name = currentLang === 'fr' ? productNameFr : 
+                         (productNameFr === 'Stéthoscope Professionnel' ? 'Professional Stethoscope' : 
+                          productNameFr === 'Masques Chirurgicaux' ? 'Surgical Masks' : 'Electronic Blood Pressure Monitor');
+            alert(name + translations[currentLang].alertAdd);
+        }
+
+        // --- TRADUCTIONS ---
         const translations = {
             fr: {
                 welcome: "Bienvenue sur MEDIFLOW",
@@ -402,7 +463,8 @@
                 loginPasswordLabel: "Mot de passe",
                 btnLoginSubmit: "Se connecter",
                 loginBackLink: "← Retour à l'accueil",
-                dashboardWelcome: "Bonjour, Hôpital Central",
+                dashboardWelcomeDefault: "Bienvenue",
+                dashboardWelcomePrefix: "Bonjour, ",
                 dashboardSubtitle: "Bienvenue dans votre espace personnel",
                 statOrders: "Commandes en cours",
                 statSuppliers: "Fournisseurs",
@@ -495,7 +557,10 @@
                 ticket3Date: "Ouvert le: 15/11/2026",
                 ticket3Status: "Résolu",
                 btnNewTicket: "+ Nouveau ticket SAV",
-                savBackLink: "← Retour au tableau de bord"
+                savBackLink: "← Retour au tableau de bord",
+                registerSuccess: "✅ Inscription réussie ! Vous pouvez maintenant vous connecter.",
+                registerErrorExists: "❌ Cet email est déjà utilisé par un autre établissement.",
+                loginError: "❌ Email ou mot de passe incorrect."
             },
             en: {
                 welcome: "Welcome to MEDIFLOW",
@@ -519,7 +584,8 @@
                 loginPasswordLabel: "Password",
                 btnLoginSubmit: "Log in",
                 loginBackLink: "← Back to Home",
-                dashboardWelcome: "Hello, Central Hospital",
+                dashboardWelcomeDefault: "Welcome",
+                dashboardWelcomePrefix: "Hello, ",
                 dashboardSubtitle: "Welcome to your personal space",
                 statOrders: "Active Orders",
                 statSuppliers: "Suppliers",
@@ -612,30 +678,14 @@
                 ticket3Date: "Opened on: 11/15/2026",
                 ticket3Status: "Resolved",
                 btnNewTicket: "+ New support ticket",
-                savBackLink: "← Back to Dashboard"
+                savBackLink: "← Back to Dashboard",
+                registerSuccess: "✅ Registration successful! You can now log in.",
+                registerErrorExists: "❌ This email is already in use by another facility.",
+                loginError: "❌ Incorrect email or password."
             }
         };
 
         let currentLang = 'fr';
-
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            window.scrollTo(0, 0);
-        }
-
-        function logout() {
-            if (confirm(currentLang === 'fr' ? 'Êtes-vous sûr de vouloir vous déconnecter ?' : 'Are you sure you want to log out?')) {
-                showPage('home-page');
-            }
-        }
-
-        function addToCart(productNameFr) {
-            const name = currentLang === 'fr' ? productNameFr : 
-                         (productNameFr === 'Stéthoscope Professionnel' ? 'Professional Stethoscope' : 
-                          productNameFr === 'Masques Chirurgicaux' ? 'Surgical Masks' : 'Electronic Blood Pressure Monitor');
-            alert(name + translations[currentLang].alertAdd);
-        }
 
         function updateLanguage() {
             const t = translations[currentLang];
@@ -661,7 +711,6 @@
             document.getElementById('login-password-label').textContent = t.loginPasswordLabel;
             document.getElementById('btn-login-submit').textContent = t.btnLoginSubmit;
             document.getElementById('login-back-link').textContent = t.loginBackLink;
-            document.getElementById('dashboard-welcome').textContent = t.dashboardWelcome;
             document.getElementById('dashboard-subtitle').textContent = t.dashboardSubtitle;
             document.getElementById('stat-orders').textContent = t.statOrders;
             document.getElementById('stat-suppliers').textContent = t.statSuppliers;
@@ -761,6 +810,7 @@
             document.getElementById('btn-new-ticket').textContent = t.btnNewTicket;
             document.getElementById('sav-back-link').textContent = t.savBackLink;
             
+            updateDashboardUI();
             document.documentElement.lang = currentLang;
         }
 
@@ -769,22 +819,52 @@
             updateLanguage();
         });
 
+        // --- GESTION INSCRIPTION ---
         document.getElementById('register-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            alert(currentLang === 'fr' ? 
-                '✅ Inscription soumise avec succès ! Vous recevrez un email de confirmation sous 48h.' : 
-                '✅ Registration submitted successfully! You will receive a confirmation email within 48h.');
+            const email = document.getElementById('email').value;
+            const users = getUsers();
+            
+            if (users.find(u => u.email === email)) {
+                alert(translations[currentLang].registerErrorExists);
+                return;
+            }
+
+            const newUser = {
+                name: document.getElementById('facility-name').value,
+                type: document.getElementById('facility-type').value,
+                address: document.getElementById('address').value,
+                phone: document.getElementById('phone').value,
+                email: email,
+                license: document.getElementById('license').value,
+                password: document.getElementById('password').value,
+                status: 'pending'
+            };
+
+            saveUser(newUser);
+            alert(translations[currentLang].registerSuccess);
+            document.getElementById('register-form').reset();
             showPage('home-page');
         });
 
+        // --- GESTION CONNEXION ---
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            alert(currentLang === 'fr' ? 
-                '✅ Connexion réussie ! Bienvenue sur votre tableau de bord.' : 
-                '✅ Login successful! Welcome to your dashboard.');
-            showPage('dashboard-page');
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const users = getUsers();
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                setCurrentUser(user);
+                showPage('dashboard-page');
+            } else {
+                alert(translations[currentLang].loginError);
+            }
         });
 
+        // Initialisation
         updateLanguage();
     </script>
 
