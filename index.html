@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
-DP<head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEDIFLOW</title>
+    <!-- CSS externe -->
+    <link rel="stylesheet" href="css/style.css">
     <!-- Chart.js pour les graphiques -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -35,7 +37,7 @@ DP<head>
     <div id="register-page" class="page">
         <div class="container">
             <h2 id="form-title">Inscription de l'établissement</h2>
-            <div class="info-box" id="info-box">⚠️ Votre inscription sera examinée par l'équipe MEDIFLOW avant validation.</div>
+            <div class="info-box" id="info-box">⚠️ Votre inscription sera examinée avant validation.</div>
             <form id="register-form">
                 <div class="form-group">
                     <label id="label-name" for="facility-name">Nom de l'établissement *</label>
@@ -130,17 +132,17 @@ DP<head>
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
     </div>
 
-    <!-- PAGE ADMINISTRATEUR (NOUVEAU) -->
+    <!-- PAGE ADMINISTRATEUR -->
     <div id="admin-page" class="page">
         <div class="container">
             <h2 id="admin-title">Gestion des Inscriptions</h2>
-            <p id="admin-subtitle" style="text-align:center; color:#666; margin-bottom:15px; font-size:14px;">Validez ou rejetez les nouvelles demandes d'établissements.</p>
+            <p id="admin-subtitle" style="text-align:center; color:#666; margin-bottom:15px; font-size:14px;">Validez ou rejetez les nouvelles demandes.</p>
             <div id="pending-users-list"></div>
             <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
 
-    <!-- PAGE STATISTIQUES (NOUVEAU) -->
+    <!-- PAGE STATISTIQUES -->
     <div id="stats-page" class="page">
         <div class="container">
             <h2 id="stats-title">Statistiques Globales</h2>
@@ -154,7 +156,7 @@ DP<head>
         </div>
     </div>
 
-    <!-- PAGE NOTIFICATIONS (NOUVEAU) -->
+    <!-- PAGE NOTIFICATIONS -->
     <div id="notifications-page" class="page">
         <div class="container">
             <h2 id="notif-title">Notifications</h2>
@@ -250,7 +252,7 @@ DP<head>
         </div>
     </div>
 
-    <!-- PAGE AJOUT PRODUIT (PRESTATAIRE) -->
+    <!-- PAGE AJOUT PRODUIT -->
     <div id="add-product-page" class="page">
         <div class="container">
             <h2 id="add-product-title">Ajouter un produit</h2>
@@ -273,6 +275,7 @@ DP<head>
         </div>
     </div>
 
+    <!-- SCRIPTS -->
     <script>
         // --- GESTION DES DONNÉES ---
         const DB = {
@@ -354,7 +357,6 @@ DP<head>
             updateBadges();
         }
 
-        // --- FONCTIONNALITÉS MÉTIER ---
         function renderAdmin() {
             const users = DB.get('users').filter(u => u.status === 'pending');
             const container = document.getElementById('pending-users-list');
@@ -374,7 +376,7 @@ DP<head>
                         <div style="display:flex; gap:10px; margin-top:10px;">
                             <button class="btn btn-add" style="flex:1; font-size:14px;" onclick="validateUser('${u.email}')">${t.btnValidate}</button>
                             <button class="btn btn-remove" style="flex:1; font-size:14px; float:none;" onclick="rejectUser('${u.email}')">${t.btnReject}</button>
-                        </div
+                        </div>
                     </div>`;
             });
         }
@@ -439,11 +441,9 @@ DP<head>
             const orders = DB.get('orders');
             const equipment = DB.get('equipment');
             
-            // Détruire les anciens graphiques pour éviter les bugs d'affichage
             if (ordersChartInstance) ordersChartInstance.destroy();
             if (equipmentChartInstance) equipmentChartInstance.destroy();
 
-            // Graphique 1 : Commandes (Simulation de données mensuelles + réelles)
             const ctx1 = document.getElementById('ordersChart').getContext('2d');
             ordersChartInstance = new Chart(ctx1, {
                 type: 'bar',
@@ -458,7 +458,6 @@ DP<head>
                 options: { responsive: true, plugins: { legend: { display: false } } }
             });
 
-            // Graphique 2 : Répartition des équipements
             const ctx2 = document.getElementById('equipmentChart').getContext('2d');
             equipmentChartInstance = new Chart(ctx2, {
                 type: 'doughnut',
@@ -634,8 +633,8 @@ DP<head>
         // --- TRADUCTIONS ---
         const translations = {
             fr: {
-                welcome: "Bienvenue sur MEDIFLOW", subtitle: "Plateforme médicale indépendante.",
-                btnRegister: "Inscrire mon établissement", btnLogin: "Se connecter", formTitle: "Inscription",
+                welcome: "Bienvenue sur MEDIFLOW", subtitle: "La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.",
+                btnRegister: "Inscrire mon établissement", btnLogin: "Se connecter", formTitle: "Inscription de l'établissement",
                 infoBox: "⚠️ Votre inscription sera examinée avant validation.",
                 labelName: "Nom de l'établissement *", labelType: "Type d'établissement *", labelEmail: "Email *", labelPassword: "Mot de passe *",
                 btnSubmit: "Soumettre", backLink: "← Retour", langButton: "EN",
@@ -648,7 +647,7 @@ DP<head>
                 menuAddProduct: "Ajouter un produit", menuMyProducts: "Mes produits", menuAdmin: "Validation inscriptions",
                 btnLogout: "Déconnexion",
                 marketplaceTitle: "Marketplace", btnAddToCart: "Ajouter au panier", alertAdd: " ajouté au panier !", noProductsFound: "Aucun produit.",
-                cartTitle: "Mon Panier", cartEmpty: "Panier vide.", cartTotal: "Total", btnCheckout: "Valider la commande", checkoutSuccess: "✅ Commande validée ! Un email de confirmation a été simulé.",
+                cartTitle: "Mon Panier", cartEmpty: "Panier vide.", cartTotal: "Total", btnCheckout: "Valider la commande", checkoutSuccess: "✅ Commande validée !",
                 ordersTitle: "Mes Commandes", noOrders: "Aucune commande.", orderPrefix: "Commande #", orderDate: "Date: ", orderTotal: "Total: ",
                 statusProcessing: "En traitement", statusDelivered: "Livré",
                 equipmentTitle: "Mes Équipements", noEquipment: "Aucun équipement.", equipSerial: "N° Série: ", equipLocation: "Service: ", statusActive: "Actif",
@@ -663,10 +662,10 @@ DP<head>
                 statsTitle: "Statistiques Globales",
                 chartJan: "Jan", chartFeb: "Fév", chartMar: "Mar", chartApr: "Avr", chartMay: "Mai", chartJun: "Jun",
                 chartOrdersLabel: "Commandes", chartActive: "Actifs", chartMaintenance: "En maintenance",
-                registerSuccess: "✅ Inscription réussie ! En attente de validation par l'administrateur.",
+                registerSuccess: "✅ Inscription réussie ! En attente de validation.",
                 registerErrorExists: "❌ Cet email est déjà utilisé.",
                 loginError: "❌ Email ou mot de passe incorrect.",
-                loginPending: "⏳ Votre compte est en attente de validation par l'administrateur MEDIFLOW."
+                loginPending: "⏳ Votre compte est en attente de validation."
             },
             en: {
                 welcome: "Welcome to MEDIFLOW", subtitle: "Independent medical platform.",
@@ -683,7 +682,7 @@ DP<head>
                 menuAddProduct: "Add a product", menuMyProducts: "My Products", menuAdmin: "Validate Registrations",
                 btnLogout: "Log out",
                 marketplaceTitle: "Marketplace", btnAddToCart: "Add to cart", alertAdd: " added to cart!", noProductsFound: "No products.",
-                cartTitle: "My Cart", cartEmpty: "Cart is empty.", cartTotal: "Total", btnCheckout: "Checkout", checkoutSuccess: "✅ Order validated! A confirmation email was simulated.",
+                cartTitle: "My Cart", cartEmpty: "Cart is empty.", cartTotal: "Total", btnCheckout: "Checkout", checkoutSuccess: "✅ Order validated!",
                 ordersTitle: "My Orders", noOrders: "No orders.", orderPrefix: "Order #", orderDate: "Date: ", orderTotal: "Total: ",
                 statusProcessing: "Processing", statusDelivered: "Delivered",
                 equipmentTitle: "My Equipment", noEquipment: "No equipment.", equipSerial: "Serial No: ", equipLocation: "Dept: ", statusActive: "Active",
@@ -698,10 +697,10 @@ DP<head>
                 statsTitle: "Global Statistics",
                 chartJan: "Jan", chartFeb: "Feb", chartMar: "Mar", chartApr: "Apr", chartMay: "May", chartJun: "Jun",
                 chartOrdersLabel: "Orders", chartActive: "Active", chartMaintenance: "Maintenance",
-                registerSuccess: "✅ Registration successful! Pending admin validation.",
+                registerSuccess: "✅ Registration successful! Pending validation.",
                 registerErrorExists: "❌ This email is already in use.",
                 loginError: "❌ Incorrect email or password.",
-                loginPending: "⏳ Your account is pending validation by the MEDIFLOW administrator."
+                loginPending: "⏳ Your account is pending validation."
             }
         };
 
