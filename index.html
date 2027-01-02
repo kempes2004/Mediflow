@@ -1,67 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+DP<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEDIFLOW</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
-        header { background-color: #0056b3; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.2rem; font-weight: bold; }
-        #lang-toggle { background-color: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
-        .page { display: none; }
-        .page.active { display: block; }
-        .btn { display: inline-block; background-color: #0056b3; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-size: 16px; border: none; cursor: pointer; width: 80%; max-width: 300px; text-align: center; }
-        .btn-secondary { background-color: white; color: #0056b3; border: 2px solid #0056b3; }
-        .container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
-        h2 { color: #0056b3; margin-bottom: 20px; text-align: center; }
-        h3 { color: #0056b3; margin-bottom: 15px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; font-size: 14px; }
-        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
-        .info-box { background-color: #e6f0fa; border-left: 4px solid #0056b3; padding: 10px; margin-bottom: 20px; font-size: 13px; color: #555; }
-        .back-link { display: block; text-align: center; margin-top: 15px; color: #0056b3; text-decoration: none; cursor: pointer; }
-        main { text-align: center; }
-        .dashboard-header { background: linear-gradient(135deg, #0056b3, #004494); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
-        .dashboard-header h2 { color: white; margin-bottom: 5px; }
-        .dashboard-header p { opacity: 0.9; }
-        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
-        .stat-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
-        .stat-number { font-size: 2rem; font-weight: bold; color: #0056b3; }
-        .stat-label { font-size: 0.9rem; color: #666; margin-top: 5px; }
-        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-        .menu-item { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; cursor: pointer; border: none; font-size: 1rem; transition: background 0.3s; width: 100%; }
-        .menu-item:hover { background: #e6f0fa; }
-        .menu-item-icon { font-size: 1.5rem; margin-right: 10px; }
-        .logout-btn { background-color: #dc3545; color: white; margin-top: 20px; }
-        .logout-btn:hover { background-color: #c82333; }
-        .supplier-card, .order-card, .equipment-card, .ticket-card, .product-card, .cart-item { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
-        .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4, .product-name, .cart-item-name { color: #333; margin-bottom: 5px; font-weight: bold; }
-        .supplier-info p, .order-info p, .equipment-info p, .ticket-info p, .product-desc, .cart-item-price { color: #666; font-size: 13px; }
-        .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 5px; }
-        .status-validated, .status-delivered, .status-active { background-color: #d4edda; color: #155724; }
-        .status-pending, .status-processing { background-color: #fff3cd; color: #856404; }
-        .status-shipped { background-color: #cce5ff; color: #004085; }
-        .status-maintenance { background-color: #f8d7da; color: #721c24; }
-        .product-emoji { font-size: 3rem; margin-bottom: 10px; text-align: center; }
-        .product-price { font-size: 1.2rem; font-weight: bold; color: #0056b3; margin: 10px 0; text-align: center; }
-        .btn-add { background-color: #28a745; color: white; width: 100%; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
-        .btn-add:hover { background-color: #218838; }
-        .hidden { display: none !important; }
-        .cart-total { font-size: 1.3rem; font-weight: bold; text-align: right; margin: 20px 0; color: #0056b3; }
-        .btn-remove { background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; float: right; }
-        .search-box { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 20px; font-size: 14px; }
-        .profile-info { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
-        .profile-info p { margin: 5px 0; }
-        .notification-badge { background: #dc3545; color: white; border-radius: 50%; padding: 2px 6px; font-size: 11px; margin-left: 5px; }
-    </style>
+    <!-- Chart.js pour les graphiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></style>
 </head>
 <body>
 
     <header>
         <div class="logo">🏥 MEDIFLOW</div>
-        <button id="lang-toggle">EN</button>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div style="position:relative; cursor:pointer;" onclick="showPage('notifications-page')">
+                🔔 <span id="notif-badge" class="notification-badge">0</span>
+            </div>
+            <button id="lang-toggle">EN</button>
+        </div>
     </header>
 
     <!-- PAGE D'ACCUEIL -->
@@ -96,24 +51,13 @@
                         <option value="cabinet">Cabinet médical</option>
                         <option value="laboratoire">Laboratoire</option>
                         <option value="pharmacie">Pharmacie</option>
-                        <option value="prestataire">Prestataire (Commercialisation d'appareils et consommables médicaux)</option>
+                        <option value="prestataire">Prestataire (Commercialisation d'appareils)</option>
+                        <option value="admin">Administrateur MEDIFLOW</option>
                     </select>
-                </div>
-                <div class="form-group">
-                    <label id="label-address" for="address">Adresse complète *</label>
-                    <textarea id="address" rows="3" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label id="label-phone" for="phone">Numéro de téléphone *</label>
-                    <input type="tel" id="phone" required>
                 </div>
                 <div class="form-group">
                     <label id="label-email" for="email">Email de contact *</label>
                     <input type="email" id="email" required>
-                </div>
-                <div class="form-group">
-                    <label id="label-license" for="license">Numéro d'agrément / Licence *</label>
-                    <input type="text" id="license" required>
                 </div>
                 <div class="form-group">
                     <label id="label-password" for="password">Mot de passe *</label>
@@ -153,66 +97,80 @@
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-number" id="stat-1-num">0</div>
-                <div class="stat-label" id="stat-1-label">Commandes en cours</div>
+                <div class="stat-label" id="stat-1-label">Commandes</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number" id="stat-2-num">0</div>
-                <div class="stat-label" id="stat-2-label">Fournisseurs</div>
+                <div class="stat-label" id="stat-2-label">Équipements</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number" id="stat-3-num">0</div>
-                <div class="stat-label" id="stat-3-label">Équipements</div>
+                <div class="stat-label" id="stat-3-label">Tickets SAV</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number" id="stat-4-num">0</div>
-                <div class="stat-label" id="stat-4-label">Tickets SAV</div>
+            <div class="stat-card" style="cursor:pointer;" onclick="showPage('stats-page')">
+                <div class="stat-number">📊</div>
+                <div class="stat-label" id="stat-4-label">Voir Statistiques</div>
             </div>
         </div>
         <h3 id="menu-title">Accès rapide</h3>
         <div class="menu-grid">
-            <!-- Menus Acheteur -->
-            <button class="menu-item buyer-menu" onclick="showPage('marketplace-page')">
-                <span class="menu-item-icon">🛒</span> <span id="menu-marketplace">Marketplace</span>
-            </button>
-            <button class="menu-item buyer-menu" onclick="showPage('cart-page')">
-                <span class="menu-item-icon">🛍️</span> <span id="menu-cart">Mon Panier</span> <span id="cart-count" class="notification-badge">0</span>
-            </button>
-            <button class="menu-item buyer-menu" onclick="showPage('orders-page')">
-                <span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span>
-            </button>
-            <button class="menu-item buyer-menu" onclick="showPage('equipment-page')">
-                <span class="menu-item-icon">🏥</span> <span id="menu-equipment">Mes équipements</span>
-            </button>
-
-            <!-- Menus Vendeur -->
-            <button class="menu-item seller-menu hidden" onclick="showPage('add-product-page')">
-                <span class="menu-item-icon">➕</span> <span id="menu-add-product">Ajouter un produit</span>
-            </button>
-            <button class="menu-item seller-menu hidden" onclick="showPage('my-products-page')">
-                <span class="menu-item-icon">📈</span> <span id="menu-my-products">Mes produits</span>
-            </button>
-            <button class="menu-item seller-menu hidden" onclick="showPage('seller-orders-page')">
-                <span class="menu-item-icon">📦</span> <span id="menu-seller-orders">Commandes reçues</span>
-            </button>
-
-            <!-- Menu Commun -->
-            <button class="menu-item" onclick="showPage('sav-page')">
-                <span class="menu-item-icon">🔧</span> <span id="menu-sav">Service après-vente</span>
-            </button>
-            <button class="menu-item" onclick="showPage('profile-page')">
-                <span class="menu-item-icon">👤</span> <span id="menu-profile">Mon profil</span>
-            </button>
+            <button class="menu-item buyer-menu" onclick="showPage('marketplace-page')"><span class="menu-item-icon">🛒</span> <span id="menu-marketplace">Marketplace</span></button>
+            <button class="menu-item buyer-menu" onclick="showPage('cart-page')"><span class="menu-item-icon">🛍️</span> <span id="menu-cart">Mon Panier</span> <span id="cart-count" class="notification-badge">0</span></button>
+            <button class="menu-item buyer-menu" onclick="showPage('orders-page')"><span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span></button>
+            <button class="menu-item buyer-menu" onclick="showPage('equipment-page')"><span class="menu-item-icon">🏥</span> <span id="menu-equipment">Mes équipements</span></button>
+            
+            <button class="menu-item seller-menu hidden" onclick="showPage('add-product-page')"><span class="menu-item-icon">➕</span> <span id="menu-add-product">Ajouter un produit</span></button>
+            <button class="menu-item seller-menu hidden" onclick="showPage('my-products-page')"><span class="menu-item-icon">📈</span> <span id="menu-my-products">Mes produits</span></button>
+            
+            <button class="menu-item admin-menu hidden" onclick="showPage('admin-page')"><span class="menu-item-icon">🛡️</span> <span id="menu-admin">Validation inscriptions</span> <span id="admin-pending-count" class="notification-badge">0</span></button>
+            
+            <button class="menu-item" onclick="showPage('sav-page')"><span class="menu-item-icon">🔧</span> <span id="menu-sav">Service après-vente</span></button>
+            <button class="menu-item" onclick="showPage('profile-page')"><span class="menu-item-icon">👤</span> <span id="menu-profile">Mon profil</span></button>
         </div>
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
+    </div>
+
+    <!-- PAGE ADMINISTRATEUR (NOUVEAU) -->
+    <div id="admin-page" class="page">
+        <div class="container">
+            <h2 id="admin-title">Gestion des Inscriptions</h2>
+            <p id="admin-subtitle" style="text-align:center; color:#666; margin-bottom:15px; font-size:14px;">Validez ou rejetez les nouvelles demandes d'établissements.</p>
+            <div id="pending-users-list"></div>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div>
+    </div>
+
+    <!-- PAGE STATISTIQUES (NOUVEAU) -->
+    <div id="stats-page" class="page">
+        <div class="container">
+            <h2 id="stats-title">Statistiques Globales</h2>
+            <div style="margin-bottom: 30px;">
+                <canvas id="ordersChart"></canvas>
+            </div>
+            <div>
+                <canvas id="equipmentChart"></canvas>
+            </div>
+            <a class="back-link" style="margin-top:20px;" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div>
+    </div>
+
+    <!-- PAGE NOTIFICATIONS (NOUVEAU) -->
+    <div id="notifications-page" class="page">
+        <div class="container">
+            <h2 id="notif-title">Notifications</h2>
+            <div id="notifications-list"></div>
+            <button class="btn btn-secondary" style="width:100%; margin-top:15px;" onclick="clearNotifications()" id="btn-clear-notif">Tout marquer comme lu</button>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
+        </div>
     </div>
 
     <!-- PAGE MARKETPLACE -->
     <div id="marketplace-page" class="page">
         <div class="container">
             <h2 id="marketplace-title">Marketplace Médicale</h2>
-            <input type="text" class="search-box" id="search-products" placeholder="Rechercher un produit..." oninput="filterProducts()">
+            <input type="text" class="search-box" id="search-products" placeholder="Rechercher..." oninput="renderProducts()">
             <div id="products-list"></div>
-            <a class="back-link" id="marketplace-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
         </div>
     </div>
 
@@ -223,7 +181,7 @@
             <div id="cart-items-container"></div>
             <div class="cart-total" id="cart-total">Total: 0.00 €</div>
             <button class="btn" id="btn-checkout" onclick="checkout()" style="width: 100%;">Valider la commande</button>
-            <a class="back-link" id="cart-back-link" onclick="showPage('marketplace-page')">← Continuer mes achats</a>
+            <a class="back-link" onclick="showPage('marketplace-page')">← Continuer mes achats</a>
         </div>
     </div>
 
@@ -232,7 +190,7 @@
         <div class="container">
             <h2 id="orders-title">Mes Commandes</h2>
             <div id="orders-list"></div>
-            <a class="back-link" id="orders-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
         </div>
     </div>
 
@@ -241,8 +199,8 @@
         <div class="container">
             <h2 id="equipment-title">Mes Équipements</h2>
             <div id="equipment-list"></div>
-            <button class="btn" id="btn-add-equipment" style="width: 100%; margin-top: 10px;" onclick="showPage('add-equipment-page')">+ Ajouter un équipement</button>
-            <a class="back-link" id="equipment-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+            <button class="btn" style="width: 100%; margin-top: 10px;" onclick="showPage('add-equipment-page')">+ Ajouter</button>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
         </div>
     </div>
 
@@ -251,21 +209,12 @@
         <div class="container">
             <h2 id="add-equip-title">Ajouter un équipement</h2>
             <form id="add-equipment-form">
-                <div class="form-group">
-                    <label id="equip-name-label">Nom de l'équipement *</label>
-                    <input type="text" id="equip-name" required>
-                </div>
-                <div class="form-group">
-                    <label id="equip-serial-label">Numéro de série *</label>
-                    <input type="text" id="equip-serial" required>
-                </div>
-                <div class="form-group">
-                    <label id="equip-location-label">Service / Localisation *</label>
-                    <input type="text" id="equip-location" required>
-                </div>
+                <div class="form-group"><label id="equip-name-label">Nom *</label><input type="text" id="equip-name" required></div>
+                <div class="form-group"><label id="equip-serial-label">N° Série *</label><input type="text" id="equip-serial" required></div>
+                <div class="form-group"><label id="equip-location-label">Service *</label><input type="text" id="equip-location" required></div>
                 <button type="submit" class="btn" id="btn-save-equip">Enregistrer</button>
             </form>
-            <a class="back-link" onclick="showPage('equipment-page')">← Retour aux équipements</a>
+            <a class="back-link" onclick="showPage('equipment-page')">← Retour</a>
         </div>
     </div>
 
@@ -274,8 +223,8 @@
         <div class="container">
             <h2 id="sav-title">Service Après-Vente</h2>
             <div id="tickets-list"></div>
-            <button class="btn" id="btn-new-ticket" style="width: 100%; margin-top: 10px;" onclick="showPage('add-ticket-page')">+ Nouveau ticket SAV</button>
-            <a class="back-link" id="sav-back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+            <button class="btn" style="width: 100%; margin-top: 10px;" onclick="showPage('add-ticket-page')">+ Nouveau ticket</button>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
         </div>
     </div>
 
@@ -284,17 +233,11 @@
         <div class="container">
             <h2 id="add-ticket-title">Créer un ticket SAV</h2>
             <form id="add-ticket-form">
-                <div class="form-group">
-                    <label id="ticket-equip-label">Équipement concerné *</label>
-                    <input type="text" id="ticket-equip" required>
-                </div>
-                <div class="form-group">
-                    <label id="ticket-issue-label">Description du problème *</label>
-                    <textarea id="ticket-issue" rows="3" required></textarea>
-                </div>
-                <button type="submit" class="btn" id="btn-save-ticket">Créer le ticket</button>
+                <div class="form-group"><label id="ticket-equip-label">Équipement *</label><input type="text" id="ticket-equip" required></div>
+                <div class="form-group"><label id="ticket-issue-label">Problème *</label><textarea id="ticket-issue" rows="3" required></textarea></div>
+                <button type="submit" class="btn" id="btn-save-ticket">Créer</button>
             </form>
-            <a class="back-link" onclick="showPage('sav-page')">← Retour au SAV</a>
+            <a class="back-link" onclick="showPage('sav-page')">← Retour</a>
         </div>
     </div>
 
@@ -303,7 +246,7 @@
         <div class="container">
             <h2 id="profile-title">Mon Profil</h2>
             <div id="profile-content"></div>
-            <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
         </div>
     </div>
 
@@ -312,77 +255,47 @@
         <div class="container">
             <h2 id="add-product-title">Ajouter un produit</h2>
             <form id="add-product-form">
-                <div class="form-group">
-                    <label id="prod-name-label">Nom du produit *</label>
-                    <input type="text" id="prod-name" required>
-                </div>
-                <div class="form-group">
-                    <label id="prod-desc-label">Description *</label>
-                    <textarea id="prod-desc" rows="3" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label id="prod-price-label">Prix (€) *</label>
-                    <input type="number" id="prod-price" step="0.01" required>
-                </div>
-                <button type="submit" class="btn" id="btn-save-product">Ajouter au catalogue</button>
+                <div class="form-group"><label id="prod-name-label">Nom *</label><input type="text" id="prod-name" required></div>
+                <div class="form-group"><label id="prod-desc-label">Description *</label><textarea id="prod-desc" rows="3" required></textarea></div>
+                <div class="form-group"><label id="prod-price-label">Prix (€) *</label><input type="number" id="prod-price" step="0.01" required></div>
+                <button type="submit" class="btn" id="btn-save-product">Ajouter</button>
             </form>
-            <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
         </div>
     </div>
 
-    <!-- PAGE MES PRODUITS (PRESTATAIRE) -->
+    <!-- PAGE MES PRODUITS -->
     <div id="my-products-page" class="page">
         <div class="container">
             <h2 id="my-products-title">Mes Produits</h2>
             <div id="my-products-list"></div>
-            <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
-        </div>
-    </div>
-
-    <!-- PAGE COMMANDES REÇUES (PRESTATAIRE) -->
-    <div id="seller-orders-page" class="page">
-        <div class="container">
-            <h2 id="seller-orders-title">Commandes reçues</h2>
-            <div id="seller-orders-list"></div>
-            <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
         </div>
     </div>
 
     <script>
-        // --- GESTION DES DONNÉES (LocalStorage) ---
-        function getUsers() { return JSON.parse(localStorage.getItem('mediflow_users')) || []; }
-        function saveUser(user) { const users = getUsers(); users.push(user); localStorage.setItem('mediflow_users', JSON.stringify(users)); }
-        function getCurrentUser() { return JSON.parse(localStorage.getItem('mediflow_current_user')); }
-        function setCurrentUser(user) { localStorage.setItem('mediflow_current_user', JSON.stringify(user)); }
-        function clearCurrentUser() { localStorage.removeItem('mediflow_current_user'); }
-        
-        function getCart() { return JSON.parse(localStorage.getItem('mediflow_cart')) || []; }
-        function saveCart(cart) { localStorage.setItem('mediflow_cart', JSON.stringify(cart)); updateCartCount(); }
-        
-        function getOrders() { return JSON.parse(localStorage.getItem('mediflow_orders')) || []; }
-        function saveOrder(order) { const orders = getOrders(); orders.unshift(order); localStorage.setItem('mediflow_orders', JSON.stringify(orders)); }
-        
-        function getEquipment() { return JSON.parse(localStorage.getItem('mediflow_equipment')) || []; }
-        function saveEquipment(equip) { const equipment = getEquipment(); equipment.unshift(equip); localStorage.setItem('mediflow_equipment', JSON.stringify(equipment)); }
-        
-        function getTickets() { return JSON.parse(localStorage.getItem('mediflow_tickets')) || []; }
-        function saveTicket(ticket) { const tickets = getTickets(); tickets.unshift(ticket); localStorage.setItem('mediflow_tickets', JSON.stringify(tickets)); }
-        
-        function getCustomProducts() { return JSON.parse(localStorage.getItem('mediflow_custom_products')) || []; }
-        function saveCustomProduct(product) { const products = getCustomProducts(); products.unshift(product); localStorage.setItem('mediflow_custom_products', JSON.stringify(products)); }
+        // --- GESTION DES DONNÉES ---
+        const DB = {
+            get: (key) => JSON.parse(localStorage.getItem('mf_' + key)) || [],
+            set: (key, data) => localStorage.setItem('mf_' + key, JSON.stringify(data)),
+            push: (key, item) => { const d = DB.get(key); d.unshift(item); DB.set(key, d); }
+        };
 
-        // --- PRODUITS PAR DÉFAUT ---
         const defaultProducts = [
-            { id: 'prod1', name: 'Stéthoscope Professionnel', desc: 'Haute qualité, double face, idéal pour la cardiologie.', price: 45, emoji: '🩺' },
-            { id: 'prod2', name: 'Masques Chirurgicaux (Boîte de 50)', desc: 'Masques à 3 plis, norme EN 14683, type IIR.', price: 8.5, emoji: '😷' },
-            { id: 'prod3', name: 'Tensiomètre Électronique', desc: 'Bras, écran LCD rétroéclairé, mémoire de 2 utilisateurs.', price: 32, emoji: '🩸' }
+            { id: 'p1', name: 'Stéthoscope Pro', desc: 'Double face, cardiologie', price: 45, emoji: '🩺' },
+            { id: 'p2', name: 'Masques Chirurgicaux (x50)', desc: 'Norme EN 14683, type IIR', price: 8.5, emoji: '😷' },
+            { id: 'p3', name: 'Tensiomètre Électronique', desc: 'Bras, écran LCD, 2 utilisateurs', price: 32, emoji: '🩸' }
         ];
+
+        let ordersChartInstance = null;
+        let equipmentChartInstance = null;
 
         // --- NAVIGATION ---
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0, 0);
+            
             if (pageId === 'dashboard-page') updateDashboardUI();
             if (pageId === 'cart-page') renderCart();
             if (pageId === 'orders-page') renderOrders();
@@ -391,85 +304,201 @@
             if (pageId === 'marketplace-page') renderProducts();
             if (pageId === 'profile-page') renderProfile();
             if (pageId === 'my-products-page') renderMyProducts();
-            if (pageId === 'seller-orders-page') renderSellerOrders();
+            if (pageId === 'admin-page') renderAdmin();
+            if (pageId === 'notifications-page') renderNotifications();
+            if (pageId === 'stats-page') initCharts();
         }
 
-        function updateCartCount() {
-            const cart = getCart();
-            document.getElementById('cart-count').textContent = cart.length;
+        function updateBadges() {
+            document.getElementById('cart-count').textContent = DB.get('cart').length;
+            document.getElementById('notif-badge').textContent = DB.get('notifications').filter(n => !n.read).length;
+            const pending = DB.get('users').filter(u => u.status === 'pending').length;
+            document.getElementById('admin-pending-count').textContent = pending;
         }
 
         function updateDashboardUI() {
-            const user = getCurrentUser();
+            const user = DB.get('currentUser');
             const t = translations[currentLang];
-            if (user) {
-                document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomePrefix + user.name;
-                const isSeller = user.type === 'prestataire';
-                document.querySelectorAll('.buyer-menu').forEach(el => el.classList.toggle('hidden', isSeller));
-                document.querySelectorAll('.seller-menu').forEach(el => el.classList.toggle('hidden', !isSeller));
-                
-                if (isSeller) {
-                    document.getElementById('stat-1-label').textContent = t.statSales;
-                    document.getElementById('stat-2-label').textContent = t.statProducts;
-                    document.getElementById('stat-3-label').textContent = t.statClients;
-                    document.getElementById('stat-4-label').textContent = t.statTickets;
-                    document.getElementById('stat-1-num').textContent = getOrders().length;
-                    document.getElementById('stat-2-num').textContent = getCustomProducts().length;
-                    document.getElementById('stat-3-num').textContent = getUsers().filter(u => u.type !== 'prestataire').length;
-                    document.getElementById('stat-4-num').textContent = getTickets().length;
-                } else {
-                    document.getElementById('stat-1-label').textContent = t.statOrders;
-                    document.getElementById('stat-2-label').textContent = t.statSuppliers;
-                    document.getElementById('stat-3-label').textContent = t.statEquipment;
-                    document.getElementById('stat-4-label').textContent = t.statTickets;
-                    document.getElementById('stat-1-num').textContent = getOrders().length;
-                    document.getElementById('stat-2-num').textContent = 8;
-                    document.getElementById('stat-3-num').textContent = getEquipment().length;
-                    document.getElementById('stat-4-num').textContent = getTickets().length;
-                }
+            if (!user) { document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomeDefault; return; }
+            
+            document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomePrefix + user.name;
+            const isSeller = user.type === 'prestataire';
+            const isAdmin = user.type === 'admin';
+            
+            document.querySelectorAll('.buyer-menu').forEach(el => el.classList.toggle('hidden', isSeller || isAdmin));
+            document.querySelectorAll('.seller-menu').forEach(el => el.classList.toggle('hidden', !isSeller));
+            document.querySelectorAll('.admin-menu').forEach(el => el.classList.toggle('hidden', !isAdmin));
+
+            if (isAdmin) {
+                document.getElementById('stat-1-label').textContent = t.statTotalUsers;
+                document.getElementById('stat-2-label').textContent = t.statPending;
+                document.getElementById('stat-3-label').textContent = t.statTotalOrders;
+                document.getElementById('stat-1-num').textContent = DB.get('users').length;
+                document.getElementById('stat-2-num').textContent = DB.get('users').filter(u => u.status === 'pending').length;
+                document.getElementById('stat-3-num').textContent = DB.get('orders').length;
+            } else if (isSeller) {
+                document.getElementById('stat-1-label').textContent = t.statSales;
+                document.getElementById('stat-2-label').textContent = t.statProducts;
+                document.getElementById('stat-3-label').textContent = t.statTickets;
+                document.getElementById('stat-1-num').textContent = DB.get('orders').length;
+                document.getElementById('stat-2-num').textContent = DB.get('custom_products').length;
+                document.getElementById('stat-3-num').textContent = DB.get('tickets').length;
             } else {
-                document.getElementById('dashboard-welcome').textContent = t.dashboardWelcomeDefault;
+                document.getElementById('stat-1-label').textContent = t.statOrders;
+                document.getElementById('stat-2-label').textContent = t.statEquipment;
+                document.getElementById('stat-3-label').textContent = t.statTickets;
+                document.getElementById('stat-1-num').textContent = DB.get('orders').length;
+                document.getElementById('stat-2-num').textContent = DB.get('equipment').length;
+                document.getElementById('stat-3-num').textContent = DB.get('tickets').length;
             }
+            updateBadges();
         }
 
-        function renderProducts() {
-            const searchTerm = document.getElementById('search-products').value.toLowerCase();
-            const customProducts = getCustomProducts();
-            const allProducts = [...defaultProducts, ...customProducts];
-            const filtered = allProducts.filter(p => p.name.toLowerCase().includes(searchTerm) || p.desc.toLowerCase().includes(searchTerm));
-            
-            const container = document.getElementById('products-list');
+        // --- FONCTIONNALITÉS MÉTIER ---
+        function renderAdmin() {
+            const users = DB.get('users').filter(u => u.status === 'pending');
+            const container = document.getElementById('pending-users-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            
-            if (filtered.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noProductsFound}</p>`;
+            if (users.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noPendingUsers}</p>`;
                 return;
             }
-            
-            filtered.forEach(product => {
+            users.forEach(u => {
                 container.innerHTML += `
-                    <div class="product-card">
-                        <div class="product-emoji">${product.emoji || '📦'}</div>
-                        <div class="product-name">${product.name}</div>
-                        <div class="product-desc">${product.desc}</div>
-                        <div class="product-price">${product.price.toFixed(2)} €</div>
-                        <button class="btn-add" onclick="addToCart('${product.name.replace(/'/g, "\\'")}', ${product.price})">${t.btnAddToCart}</button>
+                    <div class="supplier-card">
+                        <div class="supplier-info">
+                            <h4>${u.name}</h4>
+                            <p>${u.type} | ${u.email}</p>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:10px;">
+                            <button class="btn btn-add" style="flex:1; font-size:14px;" onclick="validateUser('${u.email}')">${t.btnValidate}</button>
+                            <button class="btn btn-remove" style="flex:1; font-size:14px; float:none;" onclick="rejectUser('${u.email}')">${t.btnReject}</button>
+                        </div
                     </div>`;
             });
         }
 
-        function filterProducts() {
-            renderProducts();
+        function validateUser(email) {
+            const users = DB.get('users');
+            const user = users.find(u => u.email === email);
+            if (user) {
+                user.status = 'validated';
+                DB.set('users', users);
+                addNotification(currentLang === 'fr' ? `Compte validé : ${user.name}` : `Account validated: ${user.name}`);
+                renderAdmin();
+                updateBadges();
+            }
+        }
+
+        function rejectUser(email) {
+            const users = DB.get('users');
+            const filtered = users.filter(u => u.email !== email);
+            DB.set('users', filtered);
+            addNotification(currentLang === 'fr' ? `Compte rejeté et supprimé` : `Account rejected and deleted`);
+            renderAdmin();
+            updateBadges();
+        }
+
+        function addNotification(message) {
+            const notifs = DB.get('notifications');
+            notifs.unshift({ id: Date.now(), message, date: new Date().toLocaleDateString(), read: false });
+            DB.set('notifications', notifs);
+            updateBadges();
+        }
+
+        function renderNotifications() {
+            const notifs = DB.get('notifications');
+            const container = document.getElementById('notifications-list');
+            const t = translations[currentLang];
+            container.innerHTML = '';
+            if (notifs.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noNotifications}</p>`;
+                return;
+            }
+            notifs.forEach(n => {
+                container.innerHTML += `
+                    <div class="ticket-card" style="border-left: 4px solid ${n.read ? '#ddd' : '#0056b3'};">
+                        <p style="font-weight:bold; font-size:14px;">${n.message}</p>
+                        <p style="font-size:12px; color:#666; margin-top:5px;">${n.date}</p>
+                    </div>`;
+                if (!n.read) n.read = true;
+            });
+            DB.set('notifications', notifs);
+            updateBadges();
+        }
+
+        function clearNotifications() {
+            DB.set('notifications', []);
+            renderNotifications();
+            updateBadges();
+        }
+
+        function initCharts() {
+            const t = translations[currentLang];
+            const orders = DB.get('orders');
+            const equipment = DB.get('equipment');
+            
+            // Détruire les anciens graphiques pour éviter les bugs d'affichage
+            if (ordersChartInstance) ordersChartInstance.destroy();
+            if (equipmentChartInstance) equipmentChartInstance.destroy();
+
+            // Graphique 1 : Commandes (Simulation de données mensuelles + réelles)
+            const ctx1 = document.getElementById('ordersChart').getContext('2d');
+            ordersChartInstance = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: [t.chartJan, t.chartFeb, t.chartMar, t.chartApr, t.chartMay, t.chartJun],
+                    datasets: [{
+                        label: t.chartOrdersLabel,
+                        data: [2, 5, 3, 8, 4, orders.length],
+                        backgroundColor: '#0056b3'
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+
+            // Graphique 2 : Répartition des équipements
+            const ctx2 = document.getElementById('equipmentChart').getContext('2d');
+            equipmentChartInstance = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: [t.chartActive, t.chartMaintenance],
+                    datasets: [{
+                        data: [equipment.length > 0 ? equipment.length : 3, 1],
+                        backgroundColor: ['#28a745', '#dc3545']
+                    }]
+                },
+                options: { responsive: true }
+            });
+        }
+
+        function renderProducts() {
+            const searchTerm = document.getElementById('search-products').value.toLowerCase();
+            const allProducts = [...defaultProducts, ...DB.get('custom_products')];
+            const filtered = allProducts.filter(p => p.name.toLowerCase().includes(searchTerm));
+            const container = document.getElementById('products-list');
+            const t = translations[currentLang];
+            container.innerHTML = '';
+            if (filtered.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noProductsFound}</p>`; return; }
+            filtered.forEach(p => {
+                container.innerHTML += `<div class="product-card">
+                    <div class="product-emoji">${p.emoji || '📦'}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-desc">${p.desc}</div>
+                    <div class="product-price">${p.price.toFixed(2)} €</div>
+                    <button class="btn-add" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">${t.btnAddToCart}</button>
+                </div>`;
+            });
         }
 
         function renderCart() {
-            const cart = getCart();
+            const cart = DB.get('cart');
             const container = document.getElementById('cart-items-container');
             const t = translations[currentLang];
             container.innerHTML = '';
             if (cart.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.cartEmpty}</p>`;
+                container.innerHTML = `<p style="text-align:center; padding:20px;">${t.cartEmpty}</p>`;
                 document.getElementById('btn-checkout').classList.add('hidden');
                 document.getElementById('cart-total').textContent = `${t.cartTotal}: 0.00 €`;
                 return;
@@ -478,183 +507,126 @@
             let total = 0;
             cart.forEach((item, index) => {
                 total += item.price;
-                container.innerHTML += `
-                    <div class="cart-item">
-                        <span class="btn-remove" onclick="removeFromCart(${index})">✕</span>
-                        <div class="cart-item-name">${item.name}</div>
-                        <div class="cart-item-price">${item.price.toFixed(2)} €</div>
-                    </div>`;
+                container.innerHTML += `<div class="cart-item">
+                    <span class="btn-remove" onclick="removeFromCart(${index})">✕</span>
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">${item.price.toFixed(2)} €</div>
+                </div>`;
             });
             document.getElementById('cart-total').textContent = `${t.cartTotal}: ${total.toFixed(2)} €`;
         }
 
-        function removeFromCart(index) {
-            const cart = getCart();
-            cart.splice(index, 1);
-            saveCart(cart);
-            renderCart();
-        }
+        function removeFromCart(index) { const c = DB.get('cart'); c.splice(index, 1); DB.set('cart', c); renderCart(); updateBadges(); }
 
         function checkout() {
-            const cart = getCart();
+            const cart = DB.get('cart');
             if (cart.length === 0) return;
             const t = translations[currentLang];
             const total = cart.reduce((sum, item) => sum + item.price, 0);
-            const itemsList = cart.map(i => i.name).join(', ');
-            
             const newOrder = {
                 id: 'CMD-' + Math.floor(1000 + Math.random() * 9000),
                 date: new Date().toLocaleDateString(),
-                items: itemsList,
+                items: cart.map(i => i.name).join(', '),
                 total: total.toFixed(2) + ' €',
                 status: 'processing',
-                buyer: getCurrentUser().name
+                buyer: DB.get('currentUser').name
             };
-            
-            saveOrder(newOrder);
-            saveCart([]);
+            DB.push('orders', newOrder);
+            DB.set('cart', []);
+            addNotification(currentLang === 'fr' ? `Nouvelle commande validée : ${newOrder.id}` : `New order validated: ${newOrder.id}`);
             alert(t.checkoutSuccess);
             showPage('orders-page');
+            updateBadges();
         }
 
         function renderOrders() {
-            const orders = getOrders();
+            const orders = DB.get('orders');
             const container = document.getElementById('orders-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (orders.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noOrders}</p>`;
-                return;
-            }
-            orders.forEach(order => {
-                const statusClass = order.status === 'processing' ? 'status-processing' : (order.status === 'shipped' ? 'status-shipped' : 'status-delivered');
-                const statusText = order.status === 'processing' ? t.statusProcessing : (order.status === 'shipped' ? t.statusShipped : t.statusDelivered);
-                container.innerHTML += `
-                    <div class="order-card">
-                        <div class="order-info">
-                            <h4>${t.orderPrefix} ${order.id}</h4>
-                            <p>${t.orderDate} ${order.date}</p>
-                            <p>${order.items}</p>
-                            <p><strong>${t.orderTotal} ${order.total}</strong></p>
-                        </div>
-                        <span class="status ${statusClass}">${statusText}</span>
-                    </div>`;
+            if (orders.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noOrders}</p>`; return; }
+            orders.forEach(o => {
+                const statusClass = o.status === 'processing' ? 'status-processing' : 'status-delivered';
+                const statusText = o.status === 'processing' ? t.statusProcessing : t.statusDelivered;
+                container.innerHTML += `<div class="order-card">
+                    <div class="order-info">
+                        <h4>${t.orderPrefix} ${o.id}</h4>
+                        <p>${t.orderDate} ${o.date}</p>
+                        <p>${o.items}</p>
+                        <p><strong>${t.orderTotal} ${o.total}</strong></p>
+                    </div>
+                    <span class="status ${statusClass}">${statusText}</span>
+                </div>`;
             });
         }
 
         function renderEquipment() {
-            const equipment = getEquipment();
+            const eq = DB.get('equipment');
             const container = document.getElementById('equipment-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (equipment.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noEquipment}</p>`;
-                return;
-            }
-            equipment.forEach((equip, index) => {
-                container.innerHTML += `
-                    <div class="equipment-card">
-                        <div class="equipment-info">
-                            <h4>${equip.name}</h4>
-                            <p>${t.equipSerial} ${equip.serial}</p>
-                            <p>${t.equipLocation} ${equip.location}</p>
-                        </div>
-                        <span class="status status-active">${t.statusActive}</span>
-                    </div>`;
+            if (eq.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noEquipment}</p>`; return; }
+            eq.forEach(e => {
+                container.innerHTML += `<div class="equipment-card">
+                    <div class="equipment-info"><h4>${e.name}</h4><p>${t.equipSerial} ${e.serial}</p><p>${t.equipLocation} ${e.location}</p></div>
+                    <span class="status status-active">${t.statusActive}</span>
+                </div>`;
             });
         }
 
         function renderTickets() {
-            const tickets = getTickets();
+            const tickets = DB.get('tickets');
             const container = document.getElementById('tickets-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (tickets.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noTickets}</p>`;
-                return;
-            }
-            tickets.forEach(ticket => {
-                container.innerHTML += `
-                    <div class="ticket-card">
-                        <div class="ticket-info">
-                            <h4>${t.ticketPrefix} ${ticket.id}</h4>
-                            <p>${t.ticketEquip} ${ticket.equipment}</p>
-                            <p>${t.ticketIssue} ${ticket.issue}</p>
-                            <p>${t.ticketDate} ${ticket.date}</p>
-                        </div>
-                        <span class="status status-processing">${t.statusInProgress}</span>
-                    </div>`;
+            if (tickets.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noTickets}</p>`; return; }
+            tickets.forEach(tk => {
+                container.innerHTML += `<div class="ticket-card">
+                    <div class="ticket-info">
+                        <h4>${t.ticketPrefix} ${tk.id}</h4>
+                        <p>${t.ticketEquip} ${tk.equipment}</p>
+                        <p>${t.ticketIssue} ${tk.issue}</p>
+                        <p>${t.ticketDate} ${tk.date}</p>
+                    </div>
+                    <span class="status status-processing">${t.statusInProgress}</span>
+                </div>`;
             });
         }
 
         function renderProfile() {
-            const user = getCurrentUser();
+            const user = DB.get('currentUser');
             const t = translations[currentLang];
-            const container = document.getElementById('profile-content');
-            container.innerHTML = `
+            document.getElementById('profile-content').innerHTML = `
                 <div class="profile-info">
                     <p><strong>${t.profileName}:</strong> ${user.name}</p>
                     <p><strong>${t.profileType}:</strong> ${user.type}</p>
                     <p><strong>${t.profileEmail}:</strong> ${user.email}</p>
-                    <p><strong>${t.profilePhone}:</strong> ${user.phone}</p>
-                    <p><strong>${t.profileAddress}:</strong> ${user.address}</p>
-                    <p><strong>${t.profileLicense}:</strong> ${user.license}</p>
+                    <p><strong>${t.profileStatus}:</strong> ${user.status === 'validated' ? '✅ Validé' : (user.status === 'pending' ? '⏳ En attente' : 'Administrateur')}</p>
                 </div>`;
         }
 
         function renderMyProducts() {
-            const products = getCustomProducts();
+            const products = DB.get('custom_products');
             const container = document.getElementById('my-products-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (products.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noProducts}</p>`;
-                return;
-            }
-            products.forEach(product => {
-                container.innerHTML += `
-                    <div class="product-card">
-                        <div class="product-name">${product.name}</div>
-                        <div class="product-desc">${product.desc}</div>
-                        <div class="product-price">${product.price.toFixed(2)} €</div>
-                    </div>`;
-            });
-        }
-
-        function renderSellerOrders() {
-            const orders = getOrders();
-            const container = document.getElementById('seller-orders-list');
-            const t = translations[currentLang];
-            container.innerHTML = '';
-            if (orders.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#666; padding:20px;">${t.noOrders}</p>`;
-                return;
-            }
-            orders.forEach(order => {
-                container.innerHTML += `
-                    <div class="order-card">
-                        <div class="order-info">
-                            <h4>${t.orderPrefix} ${order.id}</h4>
-                            <p>${t.orderBuyer} ${order.buyer}</p>
-                            <p>${t.orderDate} ${order.date}</p>
-                            <p>${order.items}</p>
-                            <p><strong>${t.orderTotal} ${order.total}</strong></p>
-                        </div>
-                        <span class="status status-processing">${t.statusProcessing}</span>
-                    </div>`;
+            if (products.length === 0) { container.innerHTML = `<p style="text-align:center; padding:20px;">${t.noProducts}</p>`; return; }
+            products.forEach(p => {
+                container.innerHTML += `<div class="product-card"><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-price">${p.price.toFixed(2)} €</div></div>`;
             });
         }
 
         function addToCart(name, price) {
-            const cart = getCart();
+            const cart = DB.get('cart');
             cart.push({ name, price });
-            saveCart(cart);
+            DB.set('cart', cart);
+            updateBadges();
             alert(translations[currentLang].alertAdd);
         }
 
         function logout() {
-            if (confirm(currentLang === 'fr' ? 'Êtes-vous sûr de vouloir vous déconnecter ?' : 'Are you sure you want to log out?')) {
-                clearCurrentUser();
+            if (confirm(currentLang === 'fr' ? 'Déconnexion ?' : 'Log out?')) {
+                localStorage.removeItem('mf_currentUser');
                 showPage('home-page');
             }
         }
@@ -662,76 +634,74 @@
         // --- TRADUCTIONS ---
         const translations = {
             fr: {
-                welcome: "Bienvenue sur MEDIFLOW", subtitle: "La plateforme médicale indépendante pour hôpitaux, cliniques et fournisseurs agréés.",
-                btnRegister: "Inscrire mon établissement", btnLogin: "Se connecter", formTitle: "Inscription de l'établissement",
-                infoBox: "⚠️ Votre inscription sera examinée par l'équipe MEDIFLOW avant validation.",
-                labelName: "Nom de l'établissement *", labelType: "Type d'établissement *", labelAddress: "Adresse complète *",
-                labelPhone: "Numéro de téléphone *", labelEmail: "Email de contact *", labelLicense: "Numéro d'agrément / Licence *", labelPassword: "Mot de passe *",
-                btnSubmit: "Soumettre l'inscription", backLink: "← Retour à l'accueil", langButton: "EN",
-                loginTitle: "Connexion", loginEmailLabel: "Email", loginPasswordLabel: "Mot de passe", btnLoginSubmit: "Se connecter", loginBackLink: "← Retour à l'accueil",
-                dashboardWelcomeDefault: "Bienvenue", dashboardWelcomePrefix: "Bonjour, ", dashboardSubtitle: "Bienvenue dans votre espace personnel",
-                statOrders: "Commandes en cours", statSuppliers: "Fournisseurs", statEquipment: "Équipements", statTickets: "Tickets SAV",
-                statSales: "Ventes ce mois", statProducts: "Produits en ligne", statClients: "Clients actifs",
+                welcome: "Bienvenue sur MEDIFLOW", subtitle: "Plateforme médicale indépendante.",
+                btnRegister: "Inscrire mon établissement", btnLogin: "Se connecter", formTitle: "Inscription",
+                infoBox: "⚠️ Votre inscription sera examinée avant validation.",
+                labelName: "Nom de l'établissement *", labelType: "Type d'établissement *", labelEmail: "Email *", labelPassword: "Mot de passe *",
+                btnSubmit: "Soumettre", backLink: "← Retour", langButton: "EN",
+                loginTitle: "Connexion", loginEmailLabel: "Email", loginPasswordLabel: "Mot de passe", btnLoginSubmit: "Se connecter", loginBackLink: "← Retour",
+                dashboardWelcomeDefault: "Bienvenue", dashboardWelcomePrefix: "Bonjour, ", dashboardSubtitle: "Votre espace personnel",
+                statOrders: "Commandes", statEquipment: "Équipements", statTickets: "Tickets SAV",
+                statSales: "Ventes", statProducts: "Produits", statTotalUsers: "Utilisateurs", statPending: "En attente", statTotalOrders: "Commandes totales",
                 menuTitle: "Accès rapide", menuMarketplace: "Marketplace", menuCart: "Mon Panier", menuOrders: "Mes commandes",
-                menuEquipment: "Mes équipements", menuSav: "Service après-vente", menuProfile: "Mon profil",
-                menuAddProduct: "Ajouter un produit", menuMyProducts: "Mes produits", menuSellerOrders: "Commandes reçues",
+                menuEquipment: "Mes équipements", menuSav: "SAV", menuProfile: "Mon profil",
+                menuAddProduct: "Ajouter un produit", menuMyProducts: "Mes produits", menuAdmin: "Validation inscriptions",
                 btnLogout: "Déconnexion",
-                marketplaceTitle: "Marketplace Médicale", searchPlaceholder: "Rechercher un produit...", noProductsFound: "Aucun produit trouvé.",
-                btnAddToCart: "Ajouter au panier", marketplaceBackLink: "← Retour au tableau de bord", alertAdd: " a été ajouté à votre panier !",
-                cartTitle: "Mon Panier", cartEmpty: "Votre panier est vide.", cartTotal: "Total", btnCheckout: "Valider la commande", cartBackLink: "← Continuer mes achats",
-                checkoutSuccess: "✅ Commande validée avec succès !",
-                ordersTitle: "Mes Commandes", noOrders: "Aucune commande pour le moment.",
-                orderPrefix: "Commande #", orderDate: "Date: ", orderTotal: "Total: ", orderBuyer: "Client: ", ordersBackLink: "← Retour au tableau de bord",
-                statusProcessing: "En traitement", statusShipped: "Expédié", statusDelivered: "Livré",
-                equipmentTitle: "Mes Équipements", noEquipment: "Aucun équipement enregistré.",
-                equipSerial: "N° Série: ", equipLocation: "Service: ", statusActive: "Actif", equipmentBackLink: "← Retour au tableau de bord",
-                addEquipTitle: "Ajouter un équipement", equipNameLabel: "Nom de l'équipement *", equipSerialLabel: "Numéro de série *", equipLocationLabel: "Service / Localisation *",
-                btnSaveEquip: "Enregistrer",
-                savTitle: "Service Après-Vente", noTickets: "Aucun ticket SAV.",
-                ticketPrefix: "Ticket #", ticketEquip: "Équipement: ", ticketIssue: "Problème: ", ticketDate: "Ouvert le: ", statusInProgress: "En cours",
-                btnNewTicket: "+ Nouveau ticket SAV", savBackLink: "← Retour au tableau de bord",
-                addTicketTitle: "Créer un ticket SAV", ticketEquipLabel: "Équipement concerné *", ticketIssueLabel: "Description du problème *", btnSaveTicket: "Créer le ticket",
-                profileTitle: "Mon Profil", profileName: "Nom", profileType: "Type", profileEmail: "Email", profilePhone: "Téléphone", profileAddress: "Adresse", profileLicense: "Licence",
-                addProductTitle: "Ajouter un produit", prodNameLabel: "Nom du produit *", prodDescLabel: "Description *", prodPriceLabel: "Prix (€) *", btnSaveProduct: "Ajouter au catalogue",
-                myProductsTitle: "Mes Produits", noProducts: "Aucun produit ajouté.",
-                sellerOrdersTitle: "Commandes reçues",
-                registerSuccess: "✅ Inscription réussie ! Vous pouvez maintenant vous connecter.", registerErrorExists: "❌ Cet email est déjà utilisé.", loginError: "❌ Email ou mot de passe incorrect."
+                marketplaceTitle: "Marketplace", btnAddToCart: "Ajouter au panier", alertAdd: " ajouté au panier !", noProductsFound: "Aucun produit.",
+                cartTitle: "Mon Panier", cartEmpty: "Panier vide.", cartTotal: "Total", btnCheckout: "Valider la commande", checkoutSuccess: "✅ Commande validée ! Un email de confirmation a été simulé.",
+                ordersTitle: "Mes Commandes", noOrders: "Aucune commande.", orderPrefix: "Commande #", orderDate: "Date: ", orderTotal: "Total: ",
+                statusProcessing: "En traitement", statusDelivered: "Livré",
+                equipmentTitle: "Mes Équipements", noEquipment: "Aucun équipement.", equipSerial: "N° Série: ", equipLocation: "Service: ", statusActive: "Actif",
+                addEquipTitle: "Ajouter", equipNameLabel: "Nom *", equipSerialLabel: "N° Série *", equipLocationLabel: "Service *", btnSaveEquip: "Enregistrer",
+                savTitle: "Service Après-Vente", noTickets: "Aucun ticket.", ticketPrefix: "Ticket #", ticketEquip: "Équipement: ", ticketIssue: "Problème: ", ticketDate: "Date: ", statusInProgress: "En cours",
+                profileTitle: "Mon Profil", profileName: "Nom", profileType: "Type", profileEmail: "Email", profileStatus: "Statut",
+                addProductTitle: "Ajouter un produit", prodNameLabel: "Nom *", prodDescLabel: "Description *", prodPriceLabel: "Prix (€) *", btnSaveProduct: "Ajouter",
+                myProductsTitle: "Mes Produits", noProducts: "Aucun produit.",
+                adminTitle: "Gestion des Inscriptions", adminSubtitle: "Validez ou rejetez les demandes.", noPendingUsers: "Aucune demande en attente.",
+                btnValidate: "✅ Valider", btnReject: "❌ Rejeter",
+                notifTitle: "Notifications", noNotifications: "Aucune notification.", btnClearNotif: "Tout marquer comme lu",
+                statsTitle: "Statistiques Globales",
+                chartJan: "Jan", chartFeb: "Fév", chartMar: "Mar", chartApr: "Avr", chartMay: "Mai", chartJun: "Jun",
+                chartOrdersLabel: "Commandes", chartActive: "Actifs", chartMaintenance: "En maintenance",
+                registerSuccess: "✅ Inscription réussie ! En attente de validation par l'administrateur.",
+                registerErrorExists: "❌ Cet email est déjà utilisé.",
+                loginError: "❌ Email ou mot de passe incorrect.",
+                loginPending: "⏳ Votre compte est en attente de validation par l'administrateur MEDIFLOW."
             },
             en: {
-                welcome: "Welcome to MEDIFLOW", subtitle: "The independent medical platform for hospitals, clinics, and approved suppliers.",
-                btnRegister: "Register my facility", btnLogin: "Log in", formTitle: "Facility Registration",
-                infoBox: "⚠️ Your registration will be reviewed by the MEDIFLOW team before validation.",
-                labelName: "Facility Name *", labelType: "Facility Type *", labelAddress: "Full Address *",
-                labelPhone: "Phone Number *", labelEmail: "Contact Email *", labelLicense: "License / Registration Number *", labelPassword: "Password *",
-                btnSubmit: "Submit Registration", backLink: "← Back to Home", langButton: "FR",
-                loginTitle: "Login", loginEmailLabel: "Email", loginPasswordLabel: "Password", btnLoginSubmit: "Log in", loginBackLink: "← Back to Home",
-                dashboardWelcomeDefault: "Welcome", dashboardWelcomePrefix: "Hello, ", dashboardSubtitle: "Welcome to your personal space",
-                statOrders: "Active Orders", statSuppliers: "Suppliers", statEquipment: "Equipment", statTickets: "Support Tickets",
-                statSales: "Sales this month", statProducts: "Products online", statClients: "Active clients",
+                welcome: "Welcome to MEDIFLOW", subtitle: "Independent medical platform.",
+                btnRegister: "Register my facility", btnLogin: "Log in", formTitle: "Registration",
+                infoBox: "⚠️ Your registration will be reviewed before validation.",
+                labelName: "Facility Name *", labelType: "Facility Type *", labelEmail: "Email *", labelPassword: "Password *",
+                btnSubmit: "Submit", backLink: "← Back", langButton: "FR",
+                loginTitle: "Login", loginEmailLabel: "Email", loginPasswordLabel: "Password", btnLoginSubmit: "Log in", loginBackLink: "← Back",
+                dashboardWelcomeDefault: "Welcome", dashboardWelcomePrefix: "Hello, ", dashboardSubtitle: "Your personal space",
+                statOrders: "Orders", statEquipment: "Equipment", statTickets: "Tickets",
+                statSales: "Sales", statProducts: "Products", statTotalUsers: "Users", statPending: "Pending", statTotalOrders: "Total Orders",
                 menuTitle: "Quick Access", menuMarketplace: "Marketplace", menuCart: "My Cart", menuOrders: "My Orders",
-                menuEquipment: "My Equipment", menuSav: "After-Sales Service", menuProfile: "My Profile",
-                menuAddProduct: "Add a product", menuMyProducts: "My Products", menuSellerOrders: "Received Orders",
+                menuEquipment: "My Equipment", menuSav: "After-Sales", menuProfile: "My Profile",
+                menuAddProduct: "Add a product", menuMyProducts: "My Products", menuAdmin: "Validate Registrations",
                 btnLogout: "Log out",
-                marketplaceTitle: "Medical Marketplace", searchPlaceholder: "Search for a product...", noProductsFound: "No products found.",
-                btnAddToCart: "Add to cart", marketplaceBackLink: "← Back to Dashboard", alertAdd: " has been added to your cart!",
-                cartTitle: "My Cart", cartEmpty: "Your cart is empty.", cartTotal: "Total", btnCheckout: "Checkout", cartBackLink: "← Continue shopping",
-                checkoutSuccess: "✅ Order placed successfully!",
-                ordersTitle: "My Orders", noOrders: "No orders yet.",
-                orderPrefix: "Order #", orderDate: "Date: ", orderTotal: "Total: ", orderBuyer: "Client: ", ordersBackLink: "← Back to Dashboard",
-                statusProcessing: "Processing", statusShipped: "Shipped", statusDelivered: "Delivered",
-                equipmentTitle: "My Equipment", noEquipment: "No equipment registered.",
-                equipSerial: "Serial No: ", equipLocation: "Department: ", statusActive: "Active", equipmentBackLink: "← Back to Dashboard",
-                addEquipTitle: "Add equipment", equipNameLabel: "Equipment name *", equipSerialLabel: "Serial number *", equipLocationLabel: "Department / Location *",
-                btnSaveEquip: "Save",
-                savTitle: "After-Sales Service", noTickets: "No support tickets.",
-                ticketPrefix: "Ticket #", ticketEquip: "Equipment: ", ticketIssue: "Issue: ", ticketDate: "Opened on: ", statusInProgress: "In Progress",
-                btnNewTicket: "+ New support ticket", savBackLink: "← Back to Dashboard",
-                addTicketTitle: "Create support ticket", ticketEquipLabel: "Equipment concerned *", ticketIssueLabel: "Problem description *", btnSaveTicket: "Create ticket",
-                profileTitle: "My Profile", profileName: "Name", profileType: "Type", profileEmail: "Email", profilePhone: "Phone", profileAddress: "Address", profileLicense: "License",
-                addProductTitle: "Add a product", prodNameLabel: "Product name *", prodDescLabel: "Description *", prodPriceLabel: "Price (€) *", btnSaveProduct: "Add to catalog",
-                myProductsTitle: "My Products", noProducts: "No products added.",
-                sellerOrdersTitle: "Received Orders",
-                registerSuccess: "✅ Registration successful! You can now log in.", registerErrorExists: "❌ This email is already in use.", loginError: "❌ Incorrect email or password."
+                marketplaceTitle: "Marketplace", btnAddToCart: "Add to cart", alertAdd: " added to cart!", noProductsFound: "No products.",
+                cartTitle: "My Cart", cartEmpty: "Cart is empty.", cartTotal: "Total", btnCheckout: "Checkout", checkoutSuccess: "✅ Order validated! A confirmation email was simulated.",
+                ordersTitle: "My Orders", noOrders: "No orders.", orderPrefix: "Order #", orderDate: "Date: ", orderTotal: "Total: ",
+                statusProcessing: "Processing", statusDelivered: "Delivered",
+                equipmentTitle: "My Equipment", noEquipment: "No equipment.", equipSerial: "Serial No: ", equipLocation: "Dept: ", statusActive: "Active",
+                addEquipTitle: "Add", equipNameLabel: "Name *", equipSerialLabel: "Serial No *", equipLocationLabel: "Dept *", btnSaveEquip: "Save",
+                savTitle: "After-Sales Service", noTickets: "No tickets.", ticketPrefix: "Ticket #", ticketEquip: "Equipment: ", ticketIssue: "Issue: ", ticketDate: "Date: ", statusInProgress: "In Progress",
+                profileTitle: "My Profile", profileName: "Name", profileType: "Type", profileEmail: "Email", profileStatus: "Status",
+                addProductTitle: "Add a product", prodNameLabel: "Name *", prodDescLabel: "Description *", prodPriceLabel: "Price (€) *", btnSaveProduct: "Add",
+                myProductsTitle: "My Products", noProducts: "No products.",
+                adminTitle: "Registration Management", adminSubtitle: "Validate or reject requests.", noPendingUsers: "No pending requests.",
+                btnValidate: "✅ Validate", btnReject: "❌ Reject",
+                notifTitle: "Notifications", noNotifications: "No notifications.", btnClearNotif: "Mark all as read",
+                statsTitle: "Global Statistics",
+                chartJan: "Jan", chartFeb: "Feb", chartMar: "Mar", chartApr: "Apr", chartMay: "May", chartJun: "Jun",
+                chartOrdersLabel: "Orders", chartActive: "Active", chartMaintenance: "Maintenance",
+                registerSuccess: "✅ Registration successful! Pending admin validation.",
+                registerErrorExists: "❌ This email is already in use.",
+                loginError: "❌ Incorrect email or password.",
+                loginPending: "⏳ Your account is pending validation by the MEDIFLOW administrator."
             }
         };
 
@@ -747,10 +717,7 @@
             document.getElementById('info-box').textContent = t.infoBox;
             document.getElementById('label-name').textContent = t.labelName;
             document.getElementById('label-type').textContent = t.labelType;
-            document.getElementById('label-address').textContent = t.labelAddress;
-            document.getElementById('label-phone').textContent = t.labelPhone;
             document.getElementById('label-email').textContent = t.labelEmail;
-            document.getElementById('label-license').textContent = t.labelLicense;
             document.getElementById('label-password').textContent = t.labelPassword;
             document.getElementById('btn-submit').textContent = t.btnSubmit;
             document.getElementById('back-link').textContent = t.backLink;
@@ -770,31 +737,24 @@
             document.getElementById('menu-profile').textContent = t.menuProfile;
             document.getElementById('menu-add-product').textContent = t.menuAddProduct;
             document.getElementById('menu-my-products').textContent = t.menuMyProducts;
-            document.getElementById('menu-seller-orders').textContent = t.menuSellerOrders;
+            document.getElementById('menu-admin').textContent = t.menuAdmin;
             document.getElementById('btn-logout').textContent = t.btnLogout;
             document.getElementById('marketplace-title').textContent = t.marketplaceTitle;
-            document.getElementById('search-products').placeholder = t.searchPlaceholder;
-            document.getElementById('marketplace-back-link').textContent = t.marketplaceBackLink;
+            document.getElementById('search-products').placeholder = t.marketplaceTitle;
             document.getElementById('cart-title').textContent = t.cartTitle;
             document.getElementById('btn-checkout').textContent = t.btnCheckout;
-            document.getElementById('cart-back-link').textContent = t.cartBackLink;
             document.getElementById('orders-title').textContent = t.ordersTitle;
-            document.getElementById('orders-back-link').textContent = t.ordersBackLink;
             document.getElementById('equipment-title').textContent = t.equipmentTitle;
-            document.getElementById('btn-add-equipment').textContent = t.btnAddEquipment || '+ Ajouter un équipement';
-            document.getElementById('equipment-back-link').textContent = t.equipmentBackLink;
             document.getElementById('add-equip-title').textContent = t.addEquipTitle;
             document.getElementById('equip-name-label').textContent = t.equipNameLabel;
             document.getElementById('equip-serial-label').textContent = t.equipSerialLabel;
             document.getElementById('equip-location-label').textContent = t.equipLocationLabel;
             document.getElementById('btn-save-equip').textContent = t.btnSaveEquip;
             document.getElementById('sav-title').textContent = t.savTitle;
-            document.getElementById('btn-new-ticket').textContent = t.btnNewTicket;
-            document.getElementById('sav-back-link').textContent = t.savBackLink;
-            document.getElementById('add-ticket-title').textContent = t.addTicketTitle;
-            document.getElementById('ticket-equip-label').textContent = t.ticketEquipLabel;
-            document.getElementById('ticket-issue-label').textContent = t.ticketIssueLabel;
-            document.getElementById('btn-save-ticket').textContent = t.btnSaveTicket;
+            document.getElementById('add-ticket-title').textContent = t.savTitle;
+            document.getElementById('ticket-equip-label').textContent = t.ticketEquip;
+            document.getElementById('ticket-issue-label').textContent = t.ticketIssue;
+            document.getElementById('btn-save-ticket').textContent = "Créer";
             document.getElementById('profile-title').textContent = t.profileTitle;
             document.getElementById('add-product-title').textContent = t.addProductTitle;
             document.getElementById('prod-name-label').textContent = t.prodNameLabel;
@@ -802,7 +762,11 @@
             document.getElementById('prod-price-label').textContent = t.prodPriceLabel;
             document.getElementById('btn-save-product').textContent = t.btnSaveProduct;
             document.getElementById('my-products-title').textContent = t.myProductsTitle;
-            document.getElementById('seller-orders-title').textContent = t.sellerOrdersTitle;
+            document.getElementById('admin-title').textContent = t.adminTitle;
+            document.getElementById('admin-subtitle').textContent = t.adminSubtitle;
+            document.getElementById('notif-title').textContent = t.notifTitle;
+            document.getElementById('btn-clear-notif').textContent = t.btnClearNotif;
+            document.getElementById('stats-title').textContent = t.statsTitle;
             
             updateDashboardUI();
             document.documentElement.lang = currentLang;
@@ -816,14 +780,17 @@
         document.getElementById('register-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = document.getElementById('email').value;
-            const users = getUsers();
+            const users = DB.get('users');
             if (users.find(u => u.email === email)) { alert(translations[currentLang].registerErrorExists); return; }
             const newUser = {
-                name: document.getElementById('facility-name').value, type: document.getElementById('facility-type').value,
-                address: document.getElementById('address').value, phone: document.getElementById('phone').value,
-                email: email, license: document.getElementById('license').value, password: document.getElementById('password').value, status: 'pending'
+                name: document.getElementById('facility-name').value, 
+                type: document.getElementById('facility-type').value,
+                email: email, 
+                password: document.getElementById('password').value, 
+                status: document.getElementById('facility-type').value === 'admin' ? 'validated' : 'pending'
             };
-            saveUser(newUser);
+            DB.push('users', newUser);
+            addNotification(currentLang === 'fr' ? `Nouvelle inscription : ${newUser.name}` : `New registration: ${newUser.name}`);
             alert(translations[currentLang].registerSuccess);
             document.getElementById('register-form').reset();
             showPage('home-page');
@@ -833,58 +800,56 @@
             e.preventDefault();
             const email = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
-            const users = getUsers();
+            const users = DB.get('users');
             const user = users.find(u => u.email === email && u.password === password);
-            if (user) { setCurrentUser(user); showPage('dashboard-page'); } 
-            else { alert(translations[currentLang].loginError); }
+            if (user) {
+                if (user.status === 'pending') {
+                    alert(translations[currentLang].loginPending);
+                    return;
+                }
+                localStorage.setItem('mf_currentUser', JSON.stringify(user));
+                showPage('dashboard-page');
+            } else {
+                alert(translations[currentLang].loginError);
+            }
         });
 
         document.getElementById('add-equipment-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const newEquip = {
+            DB.push('equipment', {
                 name: document.getElementById('equip-name').value,
                 serial: document.getElementById('equip-serial').value,
                 location: document.getElementById('equip-location').value,
                 date: new Date().toLocaleDateString()
-            };
-            saveEquipment(newEquip);
-            alert(currentLang === 'fr' ? '✅ Équipement ajouté avec succès !' : '✅ Equipment added successfully!');
-            document.getElementById('add-equipment-form').reset();
-            showPage('equipment-page');
+            });
+            alert('✅ OK'); document.getElementById('add-equipment-form').reset(); showPage('equipment-page');
         });
 
         document.getElementById('add-ticket-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const newTicket = {
+            DB.push('tickets', {
                 id: 'SAV-' + Math.floor(1000 + Math.random() * 9000),
                 equipment: document.getElementById('ticket-equip').value,
                 issue: document.getElementById('ticket-issue').value,
-                date: new Date().toLocaleDateString(),
-                status: 'in_progress'
-            };
-            saveTicket(newTicket);
-            alert(currentLang === 'fr' ? '✅ Ticket créé avec succès !' : '✅ Ticket created successfully!');
-            document.getElementById('add-ticket-form').reset();
-            showPage('sav-page');
+                date: new Date().toLocaleDateString()
+            });
+            alert('✅ OK'); document.getElementById('add-ticket-form').reset(); showPage('sav-page');
         });
 
         document.getElementById('add-product-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const newProduct = {
-                id: 'custom-' + Date.now(),
+            DB.push('custom_products', {
+                id: 'c-' + Date.now(),
                 name: document.getElementById('prod-name').value,
                 desc: document.getElementById('prod-desc').value,
                 price: parseFloat(document.getElementById('prod-price').value),
                 emoji: '📦'
-            };
-            saveCustomProduct(newProduct);
-            alert(currentLang === 'fr' ? '✅ Produit ajouté au catalogue !' : '✅ Product added to catalog!');
-            document.getElementById('add-product-form').reset();
-            showPage('my-products-page');
+            });
+            alert('✅ OK'); document.getElementById('add-product-form').reset(); showPage('my-products-page');
         });
 
         updateLanguage();
-        updateCartCount();
+        updateBadges();
     </script>
 </body>
 </html>
