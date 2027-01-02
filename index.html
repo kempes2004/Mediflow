@@ -100,7 +100,6 @@
                         <option value="laboratoire">Laboratoire</option>
                         <option value="pharmacie">Pharmacie</option>
                         <option value="prestataire">Prestataire (Commercialisation d'appareils)</option>
-                        <option value="admin">Administrateur MEDIFLOW</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -304,11 +303,31 @@
     </div>
 
     <script>
+        // --- INITIALISATION DU COMPTE ADMIN PAR DÉFAUT ---
+        function initializeAdmin() {
+            const users = DB.get('users');
+            const adminExists = users.find(u => u.email === 'admin@mediflow.com');
+            if (!adminExists) {
+                const defaultAdmin = {
+                    name: 'Administrateur MEDIFLOW',
+                    type: 'admin',
+                    email: 'admin@mediflow.com',
+                    password: 'Mediflow2027!',
+                    status: 'validated'
+                };
+                DB.push('users', defaultAdmin);
+                console.log('✅ Compte administrateur par défaut créé');
+            }
+        }
+
         const DB = {
             get: (key) => JSON.parse(localStorage.getItem('mf_' + key)) || [],
             set: (key, data) => localStorage.setItem('mf_' + key, JSON.stringify(data)),
             push: (key, item) => { const d = DB.get(key); d.unshift(item); DB.set(key, d); }
         };
+
+        // Initialiser le compte admin au chargement
+        initializeAdmin();
 
         const defaultProducts = [
             { id: 'p1', name: 'Stéthoscope Pro', desc: 'Double face, cardiologie', price: 45, emoji: '🩺' },
@@ -746,7 +765,7 @@
                 type: document.getElementById('facility-type').value,
                 email: email, 
                 password: document.getElementById('password').value, 
-                status: document.getElementById('facility-type').value === 'admin' ? 'validated' : 'pending'
+                status: 'pending'
             };
             DB.push('users', newUser);
             addNotification(currentLang === 'fr' ? `Nouvelle inscription : ${newUser.name}` : `New registration: ${newUser.name}`);
