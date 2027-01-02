@@ -20,14 +20,19 @@
         .btn-small { padding: 6px 12px; font-size: 13px; width: auto; margin-top: 0; }
         .btn-danger { background-color: #dc3545; }
         .btn-danger:hover { background-color: #c82333; }
+        .btn-success { background-color: #28a745; }
+        .btn-success:hover { background-color: #218838; }
+        .btn-warning { background-color: #ffc107; color: #333; }
         .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: 0 auto; }
         h2 { color: #0056b3; margin-bottom: 25px; text-align: center; font-size: 1.8rem; }
         h3 { color: #0056b3; margin-bottom: 15px; font-size: 1.3rem; }
+        h4 { color: #333; margin-bottom: 10px; }
         .form-group { margin-bottom: 18px; }
         label { display: block; margin-bottom: 6px; font-weight: bold; color: #555; font-size: 14px; }
-        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; transition: border-color 0.3s; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; transition: border-color 0.3s; font-family: inherit; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: #0056b3; box-shadow: 0 0 0 3px rgba(0,86,179,0.1); }
         .info-box { background-color: #e6f0fa; border-left: 4px solid #0056b3; padding: 12px 15px; margin-bottom: 20px; font-size: 13px; color: #555; border-radius: 4px; }
+        .warning-box { background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 15px; margin-bottom: 20px; font-size: 13px; color: #856404; border-radius: 4px; }
         .back-link { display: block; text-align: center; margin-top: 20px; color: #0056b3; text-decoration: none; cursor: pointer; font-weight: 500; }
         .back-link:hover { text-decoration: underline; }
         main { text-align: center; }
@@ -46,10 +51,15 @@
         .menu-item-icon { font-size: 1.8rem; margin-right: 15px; }
         .logout-btn { background-color: #dc3545; color: white; margin-top: 25px; }
         .logout-btn:hover { background-color: #c82333; }
-        .supplier-card, .order-card, .equipment-card, .ticket-card, .product-card, .cart-item, .notif-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 10px; padding: 18px; margin-bottom: 15px; transition: all 0.3s; }
-        .supplier-card:hover, .order-card:hover, .equipment-card:hover, .ticket-card:hover, .product-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(-2px); }
-        .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4, .product-name, .cart-item-name, .notif-title { color: #333; margin-bottom: 8px; font-weight: bold; font-size: 1.1rem; }
-        .supplier-info p, .order-info p, .equipment-info p, .ticket-info p, .product-desc, .cart-item-price, .notif-desc { color: #666; font-size: 14px; line-height: 1.5; }
+        .supplier-card, .order-card, .equipment-card, .ticket-card, .product-card, .cart-item, .notif-card, .intervention-card, .technician-card, .maintenance-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 10px; padding: 18px; margin-bottom: 15px; transition: all 0.3s; }
+        .supplier-card:hover, .order-card:hover, .equipment-card:hover, .ticket-card:hover, .product-card:hover, .intervention-card:hover, .technician-card:hover, .maintenance-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(-2px); }
+        .equipment-card { cursor: pointer; border-left: 4px solid #0056b3; }
+        .equipment-card.status-operational { border-left-color: #28a745; }
+        .equipment-card.status-broken { border-left-color: #dc3545; }
+        .equipment-card.status-maintenance { border-left-color: #ffc107; }
+        .equipment-card.status-decommissioned { border-left-color: #6c757d; }
+        .supplier-info h4, .order-info h4, .equipment-info h4, .ticket-info h4, .product-name, .cart-item-name, .notif-title, .intervention-title, .technician-name, .maintenance-title { color: #333; margin-bottom: 8px; font-weight: bold; font-size: 1.1rem; }
+        .supplier-info p, .order-info p, .equipment-info p, .ticket-info p, .product-desc, .cart-item-price, .notif-desc, .intervention-desc, .technician-info p, .maintenance-info p { color: #666; font-size: 14px; line-height: 1.5; }
         .notif-card { border-left: 4px solid #17a2b8; display: flex; justify-content: space-between; align-items: flex-start; }
         .notif-card.urgent { border-left-color: #dc3545; background-color: #fff5f5; }
         .notif-card.warning { border-left-color: #ffc107; background-color: #fffbf0; }
@@ -61,10 +71,13 @@
         .empty-state { text-align: center; padding: 40px 20px; color: #888; }
         .empty-state-icon { font-size: 3rem; margin-bottom: 15px; opacity: 0.5; }
         .status { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 8px; }
-        .status-validated, .status-delivered, .status-active { background-color: #d4edda; color: #155724; }
+        .status-validated, .status-delivered, .status-active, .status-operational { background-color: #d4edda; color: #155724; }
         .status-pending, .status-processing { background-color: #fff3cd; color: #856404; }
         .status-shipped { background-color: #cce5ff; color: #004085; }
-        .status-maintenance { background-color: #f8d7da; color: #721c24; }
+        .status-maintenance, .status-broken { background-color: #f8d7da; color: #721c24; }
+        .status-decommissioned { background-color: #e2e3e5; color: #383d41; }
+        .status-scheduled { background-color: #cce5ff; color: #004085; }
+        .status-completed { background-color: #d4edda; color: #155724; }
         .product-emoji { font-size: 3.5rem; margin-bottom: 12px; text-align: center; }
         .product-price { font-size: 1.4rem; font-weight: bold; color: #0056b3; margin: 12px 0; text-align: center; }
         .btn-add { background-color: #28a745; color: white; width: 100%; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: background 0.3s; }
@@ -73,9 +86,16 @@
         .cart-total { font-size: 1.5rem; font-weight: bold; text-align: right; margin: 25px 0; color: #0056b3; }
         .btn-remove { background-color: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; float: right; }
         .search-box { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 20px; font-size: 14px; }
-        .profile-info { background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
-        .profile-info p { margin: 8px 0; font-size: 15px; }
+        .profile-info, .detail-info { background: #f9f9f9; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .profile-info p, .detail-info p { margin: 8px 0; font-size: 15px; }
+        .detail-info p strong { color: #0056b3; display: inline-block; min-width: 140px; }
         .notification-badge { background: #dc3545; color: white; border-radius: 50%; padding: 3px 8px; font-size: 11px; margin-left: 8px; font-weight: bold; }
+        .alert-banner { padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .alert-banner.warning { background-color: #fff3cd; color: #856404; border-left: 4px solid #ffc107; }
+        .alert-banner.danger { background-color: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; overflow-x: auto; }
+        .tab { padding: 10px 15px; cursor: pointer; border: none; background: transparent; color: #666; font-size: 14px; font-weight: 500; border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+        .tab.active { color: #0056b3; border-bottom-color: #0056b3; }
         .container { max-width: 500px; }
         .btn { width: 80%; max-width: 300px; text-align: center; }
         .stats-grid, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -135,16 +155,13 @@
         </main>
     </div>
 
-    <!-- PAGE D'INSCRIPTION (CHAMPS RESTAURÉS) -->
+    <!-- PAGE D'INSCRIPTION -->
     <div id="register-page" class="page">
         <div class="container">
             <h2 id="form-title">Inscription de l'établissement</h2>
             <div class="info-box" id="info-box">⚠️ Votre inscription sera examinée avant validation.</div>
             <form id="register-form">
-                <div class="form-group">
-                    <label id="label-name" for="facility-name">Nom de l'établissement *</label>
-                    <input type="text" id="facility-name" required>
-                </div>
+                <div class="form-group"><label id="label-name" for="facility-name">Nom de l'établissement *</label><input type="text" id="facility-name" required></div>
                 <div class="form-group">
                     <label id="label-type" for="facility-type">Type d'établissement *</label>
                     <select id="facility-type" required>
@@ -158,26 +175,11 @@
                         <option value="prestataire">Prestataire (Commercialisation d'appareils)</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label id="label-address" for="address">Adresse complète *</label>
-                    <textarea id="address" rows="3" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label id="label-phone" for="phone">Numéro de téléphone *</label>
-                    <input type="tel" id="phone" required>
-                </div>
-                <div class="form-group">
-                    <label id="label-email" for="email">Email de contact *</label>
-                    <input type="email" id="email" required>
-                </div>
-                <div class="form-group">
-                    <label id="label-license" for="license">Numéro d'agrément / Licence *</label>
-                    <input type="text" id="license" required>
-                </div>
-                <div class="form-group">
-                    <label id="label-password" for="password">Mot de passe *</label>
-                    <input type="password" id="password" required minlength="6">
-                </div>
+                <div class="form-group"><label id="label-address" for="address">Adresse complète *</label><textarea id="address" rows="3" required></textarea></div>
+                <div class="form-group"><label id="label-phone" for="phone">Numéro de téléphone *</label><input type="tel" id="phone" required></div>
+                <div class="form-group"><label id="label-email" for="email">Email de contact *</label><input type="email" id="email" required></div>
+                <div class="form-group"><label id="label-license" for="license">Numéro d'agrément / Licence *</label><input type="text" id="license" required></div>
+                <div class="form-group"><label id="label-password" for="password">Mot de passe *</label><input type="password" id="password" required minlength="6"></div>
                 <button type="submit" class="btn" id="btn-submit">Soumettre l'inscription</button>
             </form>
             <a class="back-link" id="back-link" onclick="showPage('home-page')">← Retour à l'accueil</a>
@@ -189,14 +191,8 @@
         <div class="container">
             <h2 id="login-title">Connexion</h2>
             <form id="login-form">
-                <div class="form-group">
-                    <label id="login-email-label" for="login-email">Email</label>
-                    <input type="email" id="login-email" required>
-                </div>
-                <div class="form-group">
-                    <label id="login-password-label" for="login-password">Mot de passe</label>
-                    <input type="password" id="login-password" required>
-                </div>
+                <div class="form-group"><label id="login-email-label" for="login-email">Email</label><input type="email" id="login-email" required></div>
+                <div class="form-group"><label id="login-password-label" for="login-password">Mot de passe</label><input type="password" id="login-password" required></div>
                 <button type="submit" class="btn" id="btn-login-submit">Se connecter</button>
             </form>
             <a class="back-link" id="login-back-link" onclick="showPage('home-page')">← Retour à l'accueil</a>
@@ -210,22 +206,10 @@
             <p id="dashboard-subtitle">Bienvenue dans votre espace personnel</p>
         </div>
         <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-number" id="stat-1-num">0</div>
-                <div class="stat-label" id="stat-1-label">Commandes</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="stat-2-num">0</div>
-                <div class="stat-label" id="stat-2-label">Équipements</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number" id="stat-3-num">0</div>
-                <div class="stat-label" id="stat-3-label">Tickets SAV</div>
-            </div>
-            <div class="stat-card" onclick="showPage('analytics-page')">
-                <div class="stat-number">📊</div>
-                <div class="stat-label" id="stat-4-label">Analytique</div>
-            </div>
+            <div class="stat-card"><div class="stat-number" id="stat-1-num">0</div><div class="stat-label" id="stat-1-label">Commandes</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-2-num">0</div><div class="stat-label" id="stat-2-label">Équipements</div></div>
+            <div class="stat-card"><div class="stat-number" id="stat-3-num">0</div><div class="stat-label" id="stat-3-label">Tickets SAV</div></div>
+            <div class="stat-card" onclick="showPage('analytics-page')"><div class="stat-number">📊</div><div class="stat-label" id="stat-4-label">Analytique</div></div>
         </div>
         <h3 id="menu-title">Accès rapide</h3>
         <div class="menu-grid">
@@ -233,6 +217,7 @@
             <button class="menu-item buyer-menu" onclick="showPage('cart-page')"><span class="menu-item-icon">🛍️</span> <span id="menu-cart">Mon Panier</span> <span id="cart-count" class="notification-badge">0</span></button>
             <button class="menu-item buyer-menu" onclick="showPage('orders-page')"><span class="menu-item-icon">📦</span> <span id="menu-orders">Mes commandes</span></button>
             <button class="menu-item buyer-menu" onclick="showPage('equipment-page')"><span class="menu-item-icon">🏥</span> <span id="menu-equipment">Mes équipements</span></button>
+            <button class="menu-item buyer-menu" onclick="showPage('biomedical-dashboard-page')"><span class="menu-item-icon">📋</span> <span id="menu-biomedical">Parc biomédical</span></button>
             <button class="menu-item seller-menu hidden" onclick="showPage('add-product-page')"><span class="menu-item-icon">➕</span> <span id="menu-add-product">Ajouter un produit</span></button>
             <button class="menu-item seller-menu hidden" onclick="showPage('my-products-page')"><span class="menu-item-icon">📈</span> <span id="menu-my-products">Mes produits</span></button>
             <button class="menu-item admin-menu hidden" onclick="showPage('admin-page')"><span class="menu-item-icon">🛡️</span> <span id="menu-admin">Validation inscriptions</span> <span id="admin-pending-count" class="notification-badge">0</span></button>
@@ -242,41 +227,240 @@
         <button class="btn logout-btn" id="btn-logout" onclick="logout()">Déconnexion</button>
     </div>
 
-    <!-- PAGE ANALYTIQUE (CORRIGÉE) -->
-    <div id="analytics-page" class="page">
+    <!-- ============================================ -->
+    <!-- NOUVEAU MODULE : GESTION BIOMÉDICALE -->
+    <!-- ============================================ -->
+
+    <!-- TABLEAU DE BORD BIOMÉDICAL -->
+    <div id="biomedical-dashboard-page" class="page">
         <div class="container">
-            <h2 id="analytics-title">Tableau de Bord Analytique</h2>
+            <h2 id="biomedical-dashboard-title">Parc Biomédical</h2>
+            
+            <!-- Alertes de maintenance -->
+            <div id="maintenance-alerts"></div>
+            
+            <!-- KPIs du parc -->
             <div class="kpi-grid">
                 <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-1-value">0</div>
-                    <div class="kpi-label" id="kpi-1-label">KPI 1</div>
+                    <div class="kpi-value" id="kpi-total-equip">0</div>
+                    <div class="kpi-label" id="kpi-total-equip-label">Total équipements</div>
                 </div>
-                <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-2-value">0</div>
-                    <div class="kpi-label" id="kpi-2-label">KPI 2</div>
+                <div class="kpi-card" style="border-top-color: #28a745;">
+                    <div class="kpi-value" id="kpi-operational">0</div>
+                    <div class="kpi-label" id="kpi-operational-label">Opérationnels</div>
                 </div>
-                <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-3-value">0</div>
-                    <div class="kpi-label" id="kpi-3-label">KPI 3</div>
+                <div class="kpi-card" style="border-top-color: #dc3545;">
+                    <div class="kpi-value" id="kpi-broken">0</div>
+                    <div class="kpi-label" id="kpi-broken-label">En panne</div>
                 </div>
-                <div class="kpi-card">
-                    <div class="kpi-value" id="kpi-4-value">0</div>
-                    <div class="kpi-label" id="kpi-4-label">KPI 4</div>
+                <div class="kpi-card" style="border-top-color: #ffc107;">
+                    <div class="kpi-value" id="kpi-maintenance">0</div>
+                    <div class="kpi-label" id="kpi-maintenance-label">En maintenance</div>
                 </div>
             </div>
-            <h3 id="chart-orders-title">Évolution des commandes</h3>
-            <div class="chart-container">
-                <canvas id="ordersLineChart"></canvas>
-            </div>
-            <h3 id="chart-equip-title">État du parc matériel</h3>
-            <div class="chart-container">
-                <canvas id="equipmentDoughnutChart"></canvas>
+
+            <h3 id="biomedical-menu-title">Gestion du parc</h3>
+            <div class="menu-grid">
+                <button class="menu-item" onclick="showPage('equipment-page')"><span class="menu-item-icon">🏥</span> <span id="menu-equip-list">Liste des équipements</span></button>
+                <button class="menu-item" onclick="showPage('add-equipment-page')"><span class="menu-item-icon">➕</span> <span id="menu-equip-add">Enregistrer un équipement</span></button>
+                <button class="menu-item" onclick="showPage('interventions-page')"><span class="menu-item-icon">🔧</span> <span id="menu-interventions">Interventions & Pannes</span></button>
+                <button class="menu-item" onclick="showPage('maintenance-page')"><span class="menu-item-icon">📅</span> <span id="menu-maintenance">Maintenances préventives</span></button>
+                <button class="menu-item" onclick="showPage('technicians-page')"><span class="menu-item-icon">👨‍🔧</span> <span id="menu-technicians">Techniciens</span></button>
             </div>
             <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
         </div>
     </div>
 
-    <!-- PAGE ADMINISTRATEUR -->
+    <!-- LISTE DES ÉQUIPEMENTS (ENRICHI) -->
+    <div id="equipment-page" class="page">
+        <div class="container">
+            <h2 id="equipment-title">Mes Équipements</h2>
+            <input type="text" class="search-box" id="search-equipment" placeholder="Rechercher..." oninput="renderEquipment()">
+            <div id="equipment-list"></div>
+            <button class="btn" style="width: 100%; margin-top: 15px;" onclick="showPage('add-equipment-page')">+ <span id="btn-add-equip-text">Enregistrer un équipement</span></button>
+            <a class="back-link" onclick="showPage('biomedical-dashboard-page')">← Retour au parc biomédical</a>
+        </div>
+    </div>
+
+    <!-- FICHE DÉTAIL D'UN ÉQUIPEMENT -->
+    <div id="equipment-detail-page" class="page">
+        <div class="container">
+            <h2 id="equip-detail-title">Détail de l'équipement</h2>
+            <div id="equip-detail-content"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+                <button class="btn btn-warning btn-small" style="flex:1;" onclick="showPage('add-intervention-page')" id="btn-declare-breakdown">🚨 Déclarer une panne</button>
+                <button class="btn btn-success btn-small" style="flex:1;" onclick="showPage('add-maintenance-page')" id="btn-schedule-maintenance">📅 Planifier maintenance</button>
+            </div>
+            <h3 id="equip-history-title" style="margin-top:30px;">Historique des interventions</h3>
+            <div id="equip-interventions-list"></div>
+            <a class="back-link" onclick="showPage('equipment-page')">← Retour à la liste</a>
+        </div>
+    </div>
+
+    <!-- AJOUT D'UN ÉQUIPEMENT (ENRICHI) -->
+    <div id="add-equipment-page" class="page">
+        <div class="container">
+            <h2 id="add-equip-title">Enregistrer un équipement</h2>
+            <div class="info-box" id="add-equip-info">Un identifiant unique sera généré automatiquement.</div>
+            <form id="add-equipment-form">
+                <div class="form-group"><label id="equip-name-label">Nom de l'équipement *</label><input type="text" id="equip-name" required></div>
+                <div class="form-group"><label id="equip-category-label">Catégorie *</label>
+                    <select id="equip-category" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="imagerie">Imagerie médicale</option>
+                        <option value="laboratoire">Équipement de laboratoire</option>
+                        <option value="chirurgie">Matériel chirurgical</option>
+                        <option value="monitoring">Monitoring / Surveillance</option>
+                        <option value="reanimation">Réanimation</option>
+                        <option value="stérilisation">Stérilisation</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group"><label id="equip-brand-label">Marque</label><input type="text" id="equip-brand"></div>
+                <div class="form-group"><label id="equip-model-label">Modèle</label><input type="text" id="equip-model"></div>
+                <div class="form-group"><label id="equip-serial-label">Numéro de série *</label><input type="text" id="equip-serial" required></div>
+                <div class="form-group"><label id="equip-manufacturer-label">Fabricant</label><input type="text" id="equip-manufacturer"></div>
+                <div class="form-group"><label id="equip-supplier-label">Fournisseur</label><input type="text" id="equip-supplier"></div>
+                <div class="form-group"><label id="equip-service-label">Service utilisateur *</label><input type="text" id="equip-service" required></div>
+                <div class="form-group"><label id="equip-acquisition-label">Date d'acquisition</label><input type="date" id="equip-acquisition"></div>
+                <div class="form-group"><label id="equip-service-date-label">Date de mise en service</label><input type="date" id="equip-service-date"></div>
+                <div class="form-group"><label id="equip-warranty-label">Garantie (date de fin)</label><input type="date" id="equip-warranty"></div>
+                <button type="submit" class="btn" id="btn-save-equip">Enregistrer</button>
+            </form>
+            <a class="back-link" onclick="showPage('equipment-page')">← Retour</a>
+        </div>
+    </div>
+
+    <!-- LISTE DES INTERVENTIONS -->
+    <div id="interventions-page" class="page">
+        <div class="container">
+            <h2 id="interventions-title">Interventions & Pannes</h2>
+            <div class="tabs">
+                <button class="tab active" onclick="filterInterventions('all', this)" id="tab-all">Toutes</button>
+                <button class="tab" onclick="filterInterventions('breakdown', this)" id="tab-breakdown">Pannes</button>
+                <button class="tab" onclick="filterInterventions('preventive', this)" id="tab-preventive">Préventives</button>
+                <button class="tab" onclick="filterInterventions('curative', this)" id="tab-curative">Curatives</button>
+            </div>
+            <div id="interventions-list"></div>
+            <button class="btn" style="width: 100%; margin-top: 15px;" onclick="showPage('add-intervention-page')">+ <span id="btn-new-intervention-text">Déclarer une intervention</span></button>
+            <a class="back-link" onclick="showPage('biomedical-dashboard-page')">← Retour</a>
+        </div>
+    </div>
+
+    <!-- DÉCLARATION D'INTERVENTION -->
+    <div id="add-intervention-page" class="page">
+        <div class="container">
+            <h2 id="add-intervention-title">Déclarer une intervention</h2>
+            <form id="add-intervention-form">
+                <div class="form-group"><label id="intervention-equip-label">Équipement concerné *</label>
+                    <select id="intervention-equip" required></select>
+                </div>
+                <div class="form-group"><label id="intervention-type-label">Type d'intervention *</label>
+                    <select id="intervention-type" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="breakdown">🚨 Panne déclarée</option>
+                        <option value="curative">🔧 Maintenance curative</option>
+                        <option value="preventive">📅 Maintenance préventive</option>
+                    </select>
+                </div>
+                <div class="form-group"><label id="intervention-date-label">Date *</label><input type="date" id="intervention-date" required></div>
+                <div class="form-group"><label id="intervention-technician-label">Technicien / Prestataire</label><input type="text" id="intervention-technician"></div>
+                <div class="form-group"><label id="intervention-desc-label">Description du problème / opération *</label><textarea id="intervention-desc" rows="4" required></textarea></div>
+                <div class="form-group"><label id="intervention-status-label">Statut</label>
+                    <select id="intervention-status">
+                        <option value="pending">En attente</option>
+                        <option value="in-progress">En cours</option>
+                        <option value="completed">Terminée</option>
+                    </select>
+                </div>
+                <div class="form-group"><label id="intervention-cost-label">Coût (FCFA)</label><input type="number" id="intervention-cost" step="1" min="0"></div>
+                <button type="submit" class="btn" id="btn-save-intervention">Enregistrer</button>
+            </form>
+            <a class="back-link" onclick="showPage('interventions-page')">← Retour</a>
+        </div>
+    </div>
+
+    <!-- MAINTENANCES PRÉVENTIVES -->
+    <div id="maintenance-page" class="page">
+        <div class="container">
+            <h2 id="maintenance-title">Maintenances préventives</h2>
+            <div class="warning-box" id="maintenance-info">Planifiez les entretiens réguliers de vos équipements pour éviter les pannes.</div>
+            <div id="maintenance-list"></div>
+            <button class="btn" style="width: 100%; margin-top: 15px;" onclick="showPage('add-maintenance-page')">+ <span id="btn-schedule-text">Planifier une maintenance</span></button>
+            <a class="back-link" onclick="showPage('biomedical-dashboard-page')">← Retour</a>
+        </div>
+    </div>
+
+    <!-- PLANIFICATION MAINTENANCE -->
+    <div id="add-maintenance-page" class="page">
+        <div class="container">
+            <h2 id="add-maintenance-title">Planifier une maintenance</h2>
+            <form id="add-maintenance-form">
+                <div class="form-group"><label id="maintenance-equip-label">Équipement *</label><select id="maintenance-equip" required></select></div>
+                <div class="form-group"><label id="maintenance-next-label">Date de la prochaine maintenance *</label><input type="date" id="maintenance-next" required></div>
+                <div class="form-group"><label id="maintenance-freq-label">Fréquence</label>
+                    <select id="maintenance-freq">
+                        <option value="once">Ponctuelle</option>
+                        <option value="monthly">Mensuelle</option>
+                        <option value="quarterly">Trimestrielle</option>
+                        <option value="biannual">Semestrielle</option>
+                        <option value="annual">Annuelle</option>
+                    </select>
+                </div>
+                <div class="form-group"><label id="maintenance-desc-label">Description</label><textarea id="maintenance-desc" rows="3"></textarea></div>
+                <button type="submit" class="btn" id="btn-save-maintenance">Planifier</button>
+            </form>
+            <a class="back-link" onclick="showPage('maintenance-page')">← Retour</a>
+        </div>
+    </div>
+
+    <!-- GESTION DES TECHNICIENS -->
+    <div id="technicians-page" class="page">
+        <div class="container">
+            <h2 id="technicians-title">Techniciens & Prestataires</h2>
+            <div id="technicians-list"></div>
+            <button class="btn" style="width: 100%; margin-top: 15px;" onclick="showPage('add-technician-page')">+ <span id="btn-add-tech-text">Ajouter un technicien</span></button>
+            <a class="back-link" onclick="showPage('biomedical-dashboard-page')">← Retour</a>
+        </div>
+    </div>
+
+    <!-- AJOUT TECHNICIEN -->
+    <div id="add-technician-page" class="page">
+        <div class="container">
+            <h2 id="add-tech-title">Ajouter un technicien</h2>
+            <form id="add-technician-form">
+                <div class="form-group"><label id="tech-name-label">Nom complet *</label><input type="text" id="tech-name" required></div>
+                <div class="form-group"><label id="tech-specialty-label">Spécialité *</label><input type="text" id="tech-specialty" required></div>
+                <div class="form-group"><label id="tech-company-label">Entreprise / Organisme</label><input type="text" id="tech-company"></div>
+                <div class="form-group"><label id="tech-phone-label">Téléphone</label><input type="tel" id="tech-phone"></div>
+                <div class="form-group"><label id="tech-email-label">Email</label><input type="email" id="tech-email"></div>
+                <button type="submit" class="btn" id="btn-save-tech">Enregistrer</button>
+            </form>
+            <a class="back-link" onclick="showPage('technicians-page')">← Retour</a>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODULES EXISTANTS (PRÉSERVÉS) -->
+    <!-- ============================================ -->
+
+    <div id="analytics-page" class="page">
+        <div class="container">
+            <h2 id="analytics-title">Tableau de Bord Analytique</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card"><div class="kpi-value" id="kpi-1-value">0</div><div class="kpi-label" id="kpi-1-label">KPI 1</div></div>
+                <div class="kpi-card"><div class="kpi-value" id="kpi-2-value">0</div><div class="kpi-label" id="kpi-2-label">KPI 2</div></div>
+                <div class="kpi-card"><div class="kpi-value" id="kpi-3-value">0</div><div class="kpi-label" id="kpi-3-label">KPI 3</div></div>
+                <div class="kpi-card"><div class="kpi-value" id="kpi-4-value">0</div><div class="kpi-label" id="kpi-4-label">KPI 4</div></div>
+            </div>
+            <h3 id="chart-orders-title">Évolution des commandes</h3>
+            <div class="chart-container"><canvas id="ordersLineChart"></canvas></div>
+            <h3 id="chart-equip-title">État du parc matériel</h3>
+            <div class="chart-container"><canvas id="equipmentDoughnutChart"></canvas></div>
+            <a class="back-link" onclick="showPage('dashboard-page')">← Retour au tableau de bord</a>
+        </div>
+    </div>
+
     <div id="admin-page" class="page">
         <div class="container">
             <h2 id="admin-title">Gestion des Inscriptions</h2>
@@ -286,7 +470,6 @@
         </div>
     </div>
 
-    <!-- PAGE NOTIFICATIONS (CORRIGÉE) -->
     <div id="notifications-page" class="page">
         <div class="container">
             <h2 id="notif-title">Notifications</h2>
@@ -299,7 +482,6 @@
         </div>
     </div>
 
-    <!-- PAGE MARKETPLACE -->
     <div id="marketplace-page" class="page">
         <div class="container">
             <h2 id="marketplace-title">Marketplace Médicale</h2>
@@ -309,7 +491,6 @@
         </div>
     </div>
 
-    <!-- PAGE PANIER -->
     <div id="cart-page" class="page">
         <div class="container">
             <h2 id="cart-title">Mon Panier</h2>
@@ -320,7 +501,6 @@
         </div>
     </div>
 
-    <!-- PAGE COMMANDES -->
     <div id="orders-page" class="page">
         <div class="container">
             <h2 id="orders-title">Mes Commandes</h2>
@@ -329,31 +509,6 @@
         </div>
     </div>
 
-    <!-- PAGE ÉQUIPEMENTS -->
-    <div id="equipment-page" class="page">
-        <div class="container">
-            <h2 id="equipment-title">Mes Équipements</h2>
-            <div id="equipment-list"></div>
-            <button class="btn" style="width: 100%; margin-top: 15px;" onclick="showPage('add-equipment-page')">+ Ajouter</button>
-            <a class="back-link" onclick="showPage('dashboard-page')">← Retour</a>
-        </div>
-    </div>
-
-    <!-- PAGE AJOUT ÉQUIPEMENT -->
-    <div id="add-equipment-page" class="page">
-        <div class="container">
-            <h2 id="add-equip-title">Ajouter un équipement</h2>
-            <form id="add-equipment-form">
-                <div class="form-group"><label id="equip-name-label">Nom *</label><input type="text" id="equip-name" required></div>
-                <div class="form-group"><label id="equip-serial-label">N° Série *</label><input type="text" id="equip-serial" required></div>
-                <div class="form-group"><label id="equip-location-label">Service *</label><input type="text" id="equip-location" required></div>
-                <button type="submit" class="btn" id="btn-save-equip">Enregistrer</button>
-            </form>
-            <a class="back-link" onclick="showPage('equipment-page')">← Retour</a>
-        </div>
-    </div>
-
-    <!-- PAGE SAV -->
     <div id="sav-page" class="page">
         <div class="container">
             <h2 id="sav-title">Service Après-Vente</h2>
@@ -363,7 +518,6 @@
         </div>
     </div>
 
-    <!-- PAGE AJOUT TICKET -->
     <div id="add-ticket-page" class="page">
         <div class="container">
             <h2 id="add-ticket-title">Créer un ticket SAV</h2>
@@ -376,7 +530,6 @@
         </div>
     </div>
 
-    <!-- PAGE PROFIL -->
     <div id="profile-page" class="page">
         <div class="container">
             <h2 id="profile-title">Mon Profil</h2>
@@ -385,7 +538,6 @@
         </div>
     </div>
 
-    <!-- PAGE AJOUT PRODUIT -->
     <div id="add-product-page" class="page">
         <div class="container">
             <h2 id="add-product-title">Ajouter un produit</h2>
@@ -399,7 +551,6 @@
         </div>
     </div>
 
-    <!-- PAGE MES PRODUITS -->
     <div id="my-products-page" class="page">
         <div class="container">
             <h2 id="my-products-title">Mes Produits</h2>
@@ -413,7 +564,6 @@
         // SÉCURITÉ : Hash des mots de passe
         // ============================================
         function hashPassword(password) {
-            // Hash simple pour prototype - sera remplacé par bcrypt côté serveur
             let hash = 0;
             for (let i = 0; i < password.length; i++) {
                 const char = password.charCodeAt(i);
@@ -423,31 +573,44 @@
             return 'h_' + Math.abs(hash).toString(36) + '_' + password.length;
         }
 
-        // Hash prédéfini pour le mot de passe admin par défaut
-        // NE PAS EXPOSER LE MOT DE PASSE EN CLAIR
         const ADMIN_EMAIL = 'admin@mediflow.com';
         const ADMIN_PASSWORD_HASH = hashPassword('Mediflow2027!');
 
         // ============================================
         // UTILITAIRES
         // ============================================
-        const formatFCFA = (amount) => Math.round(amount).toLocaleString('fr-FR') + ' FCFA';
+        const formatFCFA = (amount) => Math.round(amount || 0).toLocaleString('fr-FR') + ' FCFA';
+        
+        // Génère un identifiant unique pour les équipements : EQ-AAAA-XXXX
+        function generateEquipmentId() {
+            const year = new Date().getFullYear();
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `EQ-${year}-${random}`;
+        }
+
+        // Formate une date pour affichage
+        function formatDate(dateStr) {
+            if (!dateStr) return '—';
+            try {
+                return new Date(dateStr).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-US');
+            } catch(e) {
+                return dateStr;
+            }
+        }
 
         // ============================================
-        // BASE DE DONNÉES (LocalStorage avec isolation)
+        // BASE DE DONNÉES
         // ============================================
         const DB = {
             get: (key) => JSON.parse(localStorage.getItem('mf_' + key)) || [],
             set: (key, data) => localStorage.setItem('mf_' + key, JSON.stringify(data)),
             push: (key, item) => { const d = DB.get(key); d.unshift(item); DB.set(key, d); },
-            // Récupérer les données appartenant à l'utilisateur connecté
             getMyData: (key) => {
                 const user = DB.get('currentUser');
                 if (!user) return [];
-                if (user.type === 'admin') return DB.get(key); // Admin voit tout
+                if (user.type === 'admin') return DB.get(key);
                 return DB.get(key).filter(item => item.ownerEmail === user.email);
             },
-            // Ajouter une donnée avec ownerEmail
             pushMyData: (key, item) => {
                 const user = DB.get('currentUser');
                 if (user) item.ownerEmail = user.email;
@@ -455,9 +618,6 @@
             }
         };
 
-        // ============================================
-        // INITIALISATION ADMIN
-        // ============================================
         function initializeAdmin() {
             const users = DB.get('users');
             const adminExists = users.find(u => u.email === ADMIN_EMAIL);
@@ -471,12 +631,8 @@
                 });
             }
         }
-
         initializeAdmin();
 
-        // ============================================
-        // PRODUITS PAR DÉFAUT
-        // ============================================
         const defaultProducts = [
             { id: 'p1', name: 'Stéthoscope Pro', desc: 'Double face, cardiologie', price: 45000, emoji: '🩺' },
             { id: 'p2', name: 'Masques Chirurgicaux (x50)', desc: 'Norme EN 14683, type IIR', price: 8500, emoji: '😷' },
@@ -485,6 +641,8 @@
 
         let ordersLineChartInstance = null;
         let equipmentDoughnutChartInstance = null;
+        let currentEquipmentId = null;
+        let currentInterventionFilter = 'all';
 
         // ============================================
         // NAVIGATION
@@ -493,6 +651,7 @@
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0, 0);
+            
             if (pageId === 'dashboard-page') updateDashboardUI();
             if (pageId === 'cart-page') renderCart();
             if (pageId === 'orders-page') renderOrders();
@@ -504,6 +663,12 @@
             if (pageId === 'admin-page') renderAdmin();
             if (pageId === 'notifications-page') renderNotifications();
             if (pageId === 'analytics-page') renderAnalytics();
+            if (pageId === 'biomedical-dashboard-page') renderBiomedicalDashboard();
+            if (pageId === 'interventions-page') renderInterventions();
+            if (pageId === 'maintenance-page') renderMaintenance();
+            if (pageId === 'technicians-page') renderTechnicians();
+            if (pageId === 'add-intervention-page') populateEquipmentSelect('intervention-equip');
+            if (pageId === 'add-maintenance-page') populateEquipmentSelect('maintenance-equip');
         }
 
         function updateBadges() {
@@ -535,8 +700,7 @@
                 document.getElementById('stat-1-label').textContent = t.statSales;
                 document.getElementById('stat-2-label').textContent = t.statProducts;
                 document.getElementById('stat-3-label').textContent = t.statTickets;
-                const myOrders = DB.getMyData('orders');
-                document.getElementById('stat-1-num').textContent = myOrders.length;
+                document.getElementById('stat-1-num').textContent = DB.getMyData('orders').length;
                 document.getElementById('stat-2-num').textContent = DB.getMyData('custom_products').length;
                 document.getElementById('stat-3-num').textContent = DB.getMyData('tickets').length;
             } else {
@@ -551,7 +715,311 @@
         }
 
         // ============================================
-        // MODULE 5 : ANALYTIQUE (CORRIGÉ)
+        // MODULE BIOMÉDICAL : TABLEAU DE BORD
+        // ============================================
+        function renderBiomedicalDashboard() {
+            const user = DB.get('currentUser');
+            const t = translations[currentLang];
+            if (!user) return;
+
+            const equipment = DB.getMyData('equipment');
+            const interventions = DB.getMyData('interventions');
+            const maintenancePlans = DB.getMyData('maintenance_plans');
+
+            // KPIs
+            const operational = equipment.filter(e => e.status === 'operational').length;
+            const broken = equipment.filter(e => e.status === 'broken').length;
+            const maintenance = equipment.filter(e => e.status === 'maintenance').length;
+
+            document.getElementById('kpi-total-equip').textContent = equipment.length;
+            document.getElementById('kpi-operational').textContent = operational;
+            document.getElementById('kpi-broken').textContent = broken;
+            document.getElementById('kpi-maintenance').textContent = maintenance;
+            document.getElementById('kpi-total-equip-label').textContent = t.kpiTotalEquip;
+            document.getElementById('kpi-operational-label').textContent = t.kpiOperational;
+            document.getElementById('kpi-broken-label').textContent = t.kpiBroken;
+            document.getElementById('kpi-maintenance-label').textContent = t.kpiMaintenance;
+
+            // Alertes : maintenances à venir dans les 7 jours + équipements en panne
+            const alertsContainer = document.getElementById('maintenance-alerts');
+            alertsContainer.innerHTML = '';
+            
+            const today = new Date();
+            const in7Days = new Date();
+            in7Days.setDate(today.getDate() + 7);
+
+            const upcomingMaintenance = maintenancePlans.filter(m => {
+                const mDate = new Date(m.nextDate);
+                return mDate >= today && mDate <= in7Days;
+            });
+
+            if (broken > 0) {
+                alertsContainer.innerHTML += `<div class="alert-banner danger">🚨 <strong>${broken}</strong> ${t.alertBroken}</div>`;
+            }
+            if (upcomingMaintenance.length > 0) {
+                alertsContainer.innerHTML += `<div class="alert-banner warning">📅 <strong>${upcomingMaintenance.length}</strong> ${t.alertUpcomingMaintenance}</div>`;
+            }
+        }
+
+        // ============================================
+        // MODULE BIOMÉDICAL : ÉQUIPEMENTS
+        // ============================================
+        function renderEquipment() {
+            const equipment = DB.getMyData('equipment');
+            const searchTerm = (document.getElementById('search-equipment')?.value || '').toLowerCase();
+            const filtered = equipment.filter(e => 
+                e.name.toLowerCase().includes(searchTerm) ||
+                (e.serial || '').toLowerCase().includes(searchTerm) ||
+                (e.brand || '').toLowerCase().includes(searchTerm) ||
+                (e.service || '').toLowerCase().includes(searchTerm)
+            );
+            const container = document.getElementById('equipment-list');
+            const t = translations[currentLang];
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🏥</div><p>${t.noEquipment}</p></div>`;
+                return;
+            }
+
+            filtered.forEach(e => {
+                const statusClass = 'status-' + (e.status || 'operational');
+                const statusText = t['status_' + (e.status || 'operational')] || t.statusOperational;
+                container.innerHTML += `
+                    <div class="equipment-card ${statusClass}" onclick="openEquipmentDetail('${e.id}')">
+                        <div class="equipment-info">
+                            <h4>${e.name} <span style="color:#888; font-size:12px;">(${e.id})</span></h4>
+                            <p>${e.brand || '—'} ${e.model || ''} | ${t.equipSerial} ${e.serial}</p>
+                            <p>${t.equipService} ${e.service || '—'}</p>
+                        </div>
+                        <span class="status ${statusClass}">${statusText}</span>
+                    </div>`;
+            });
+        }
+
+        function openEquipmentDetail(equipId) {
+            currentEquipmentId = equipId;
+            showPage('equipment-detail-page');
+            renderEquipmentDetail();
+        }
+
+        function renderEquipmentDetail() {
+            const equipment = DB.getMyData('equipment');
+            const e = equipment.find(x => x.id === currentEquipmentId);
+            const t = translations[currentLang];
+            if (!e) return;
+
+            const interventions = DB.getMyData('interventions').filter(i => i.equipmentId === currentEquipmentId);
+            const statusClass = 'status-' + (e.status || 'operational');
+            const statusText = t['status_' + (e.status || 'operational')] || t.statusOperational;
+
+            document.getElementById('equip-detail-content').innerHTML = `
+                <div class="detail-info">
+                    <p><strong>${t.equipId}:</strong> ${e.id}</p>
+                    <p><strong>${t.equipName}:</strong> ${e.name}</p>
+                    <p><strong>${t.equipCategory}:</strong> ${t['cat_' + (e.category || 'autre')] || e.category}</p>
+                    <p><strong>${t.equipBrand}:</strong> ${e.brand || '—'}</p>
+                    <p><strong>${t.equipModel}:</strong> ${e.model || '—'}</p>
+                    <p><strong>${t.equipSerial}:</strong> ${e.serial}</p>
+                    <p><strong>${t.equipManufacturer}:</strong> ${e.manufacturer || '—'}</p>
+                    <p><strong>${t.equipSupplier}:</strong> ${e.supplier || '—'}</p>
+                    <p><strong>${t.equipService}:</strong> ${e.service || '—'}</p>
+                    <p><strong>${t.equipAcquisition}:</strong> ${formatDate(e.acquisitionDate)}</p>
+                    <p><strong>${t.equipServiceDate}:</strong> ${formatDate(e.serviceDate)}</p>
+                    <p><strong>${t.equipWarranty}:</strong> ${formatDate(e.warranty)}</p>
+                    <p><strong>${t.equipStatus}:</strong> <span class="status ${statusClass}">${statusText}</span></p>
+                </div>
+            `;
+
+            // Historique des interventions
+            const histContainer = document.getElementById('equip-interventions-list');
+            if (interventions.length === 0) {
+                histContainer.innerHTML = `<div class="empty-state"><p>${t.noInterventions}</p></div>`;
+            } else {
+                histContainer.innerHTML = interventions.map(i => `
+                    <div class="intervention-card">
+                        <div class="intervention-title">${t['type_' + i.type] || i.type} - ${formatDate(i.date)}</div>
+                        <div class="intervention-desc">${i.description}</div>
+                        ${i.technician ? `<p style="font-size:13px; color:#888;">👨‍🔧 ${i.technician}</p>` : ''}
+                        ${i.cost ? `<p style="font-size:13px; color:#888;">💰 ${formatFCFA(i.cost)}</p>` : ''}
+                        <span class="status status-${i.status === 'completed' ? 'completed' : (i.status === 'in-progress' ? 'processing' : 'pending')}">${t['intStatus_' + (i.status || 'pending')]}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function populateEquipmentSelect(selectId) {
+            const equipment = DB.getMyData('equipment');
+            const t = translations[currentLang];
+            const select = document.getElementById(selectId);
+            select.innerHTML = `<option value="">${t.selectEquipment}</option>`;
+            equipment.forEach(e => {
+                select.innerHTML += `<option value="${e.id}">${e.name} (${e.id})</option>`;
+            });
+        }
+
+        // ============================================
+        // MODULE BIOMÉDICAL : INTERVENTIONS
+        // ============================================
+        function renderInterventions() {
+            const interventions = DB.getMyData('interventions');
+            const container = document.getElementById('interventions-list');
+            const t = translations[currentLang];
+            container.innerHTML = '';
+
+            const filtered = currentInterventionFilter === 'all' 
+                ? interventions 
+                : interventions.filter(i => i.type === currentInterventionFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔧</div><p>${t.noInterventions}</p></div>`;
+                return;
+            }
+
+            const equipment = DB.getMyData('equipment');
+            filtered.forEach(i => {
+                const equip = equipment.find(e => e.id === i.equipmentId);
+                const equipName = equip ? equip.name : '—';
+                container.innerHTML += `
+                    <div class="intervention-card">
+                        <div class="intervention-title">${t['type_' + i.type] || i.type}</div>
+                        <div class="intervention-desc"><strong>${equipName}</strong> - ${formatDate(i.date)}</div>
+                        <div class="intervention-desc">${i.description}</div>
+                        ${i.technician ? `<p style="font-size:13px; color:#888;">👨‍🔧 ${i.technician}</p>` : ''}
+                        ${i.cost ? `<p style="font-size:13px; color:#888;">💰 ${formatFCFA(i.cost)}</p>` : ''}
+                        <span class="status status-${i.status === 'completed' ? 'completed' : (i.status === 'in-progress' ? 'processing' : 'pending')}">${t['intStatus_' + (i.status || 'pending')]}</span>
+                    </div>`;
+            });
+        }
+
+        function filterInterventions(filter, btn) {
+            currentInterventionFilter = filter;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderInterventions();
+        }
+
+        // ============================================
+        // MODULE BIOMÉDICAL : MAINTENANCES PRÉVENTIVES
+        // ============================================
+        function renderMaintenance() {
+            const plans = DB.getMyData('maintenance_plans');
+            const container = document.getElementById('maintenance-list');
+            const t = translations[currentLang];
+            container.innerHTML = '';
+
+            if (plans.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📅</div><p>${t.noMaintenance}</p></div>`;
+                return;
+            }
+
+            const equipment = DB.getMyData('equipment');
+            const today = new Date();
+            
+            plans.sort((a, b) => new Date(a.nextDate) - new Date(b.nextDate));
+
+            plans.forEach(p => {
+                const equip = equipment.find(e => e.id === p.equipmentId);
+                const equipName = equip ? equip.name : '—';
+                const nextDate = new Date(p.nextDate);
+                const daysUntil = Math.ceil((nextDate - today) / (1000 * 60 * 60 * 24));
+                const urgency = daysUntil < 0 ? 'danger' : (daysUntil <= 7 ? 'warning' : 'info');
+                const urgencyText = daysUntil < 0 ? t.overdue : (daysUntil === 0 ? t.today : `${daysUntil} ${t.days}`);
+
+                container.innerHTML += `
+                    <div class="maintenance-card">
+                        <div class="maintenance-title">${equipName}</div>
+                        <div class="maintenance-info">
+                            <p>📅 ${t.nextDate}: ${formatDate(p.nextDate)} <span class="status status-${urgency === 'danger' ? 'broken' : (urgency === 'warning' ? 'pending' : 'scheduled')}">${urgencyText}</span></p>
+                            <p>🔄 ${t.frequency}: ${t['freq_' + p.frequency] || p.frequency}</p>
+                            ${p.description ? `<p>📝 ${p.description}</p>` : ''}
+                        </div>
+                        <button class="btn btn-small btn-success" onclick="markMaintenanceDone('${p.id}')" style="margin-top:10px;">✓ ${t.markDone}</button>
+                    </div>`;
+            });
+        }
+
+        function markMaintenanceDone(planId) {
+            const plans = DB.get('maintenance_plans');
+            const plan = plans.find(p => p.id === planId);
+            if (!plan) return;
+
+            const t = translations[currentLang];
+            
+            // Créer une intervention de maintenance préventive
+            const intervention = {
+                id: 'INT-' + Date.now(),
+                equipmentId: plan.equipmentId,
+                type: 'preventive',
+                date: new Date().toISOString().split('T')[0],
+                description: plan.description || (t.autoMaintenance + ' - ' + plan.frequency),
+                technician: '',
+                status: 'completed',
+                cost: 0,
+                ownerEmail: plan.ownerEmail
+            };
+            DB.push('interventions', intervention);
+
+            // Mettre à jour la prochaine date selon la fréquence
+            const nextDate = new Date(plan.nextDate);
+            switch(plan.frequency) {
+                case 'monthly': nextDate.setMonth(nextDate.getMonth() + 1); break;
+                case 'quarterly': nextDate.setMonth(nextDate.getMonth() + 3); break;
+                case 'biannual': nextDate.setMonth(nextDate.getMonth() + 6); break;
+                case 'annual': nextDate.setFullYear(nextDate.getFullYear() + 1); break;
+                default: // 'once' - supprimer le plan
+                    const filtered = plans.filter(p => p.id !== planId);
+                    DB.set('maintenance_plans', filtered);
+                    addNotification(t.maintenanceCompleted, 'maintenance', 'success');
+                    renderMaintenance();
+                    return;
+            }
+            plan.nextDate = nextDate.toISOString().split('T')[0];
+            DB.set('maintenance_plans', plans);
+
+            addNotification(t.maintenanceCompleted, 'maintenance', 'success');
+            renderMaintenance();
+        }
+
+        // ============================================
+        // MODULE BIOMÉDICAL : TECHNICIENS
+        // ============================================
+        function renderTechnicians() {
+            const technicians = DB.getMyData('technicians');
+            const container = document.getElementById('technicians-list');
+            const t = translations[currentLang];
+            container.innerHTML = '';
+
+            if (technicians.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">👨‍🔧</div><p>${t.noTechnicians}</p></div>`;
+                return;
+            }
+
+            technicians.forEach(tech => {
+                container.innerHTML += `
+                    <div class="technician-card">
+                        <div class="technician-name">👨‍🔧 ${tech.name}</div>
+                        <div class="technician-info">
+                            <p>🔧 ${t.specialty}: ${tech.specialty}</p>
+                            ${tech.company ? `<p>🏢 ${tech.company}</p>` : ''}
+                            ${tech.phone ? `<p>📞 ${tech.phone}</p>` : ''}
+                            ${tech.email ? `<p>✉️ ${tech.email}</p>` : ''}
+                        </div>
+                        <button class="btn btn-danger btn-small" onclick="deleteTechnician('${tech.id}')" style="margin-top:10px;">✕ ${t.delete}</button>
+                    </div>`;
+            });
+        }
+
+        function deleteTechnician(id) {
+            const t = translations[currentLang];
+            if (!confirm(t.confirmDelete)) return;
+            const technicians = DB.get('technicians').filter(tech => tech.id !== id);
+            DB.set('technicians', technicians);
+            renderTechnicians();
+        }
+
+        // ============================================
+        // MODULE ANALYTIQUE (PRÉSERVÉ)
         // ============================================
         function renderAnalytics() {
             const user = DB.get('currentUser');
@@ -563,7 +1031,6 @@
             const equipment = isAdmin ? DB.get('equipment') : DB.getMyData('equipment');
             const tickets = isAdmin ? DB.get('tickets') : DB.getMyData('tickets');
 
-            // Calcul des KPIs selon le rôle
             let kpi1, kpi2, kpi3, kpi4;
             if (isAdmin) {
                 const totalRevenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
@@ -579,7 +1046,7 @@
                 kpi4 = { value: tickets.filter(tk => tk.status === 'processing').length, label: t.kpiPendingTickets };
             } else {
                 const totalSpent = orders.reduce((sum, o) => sum + (o.total || 0), 0);
-                const activeEquip = equipment.filter(e => e.status === 'active').length;
+                const activeEquip = equipment.filter(e => e.status === 'operational').length;
                 kpi1 = { value: formatFCFA(totalSpent), label: t.kpiTotalSpent };
                 kpi2 = { value: activeEquip, label: t.kpiActiveEquip };
                 kpi3 = { value: tickets.filter(tk => tk.status === 'processing').length, label: t.kpiPendingTickets };
@@ -595,26 +1062,15 @@
             document.getElementById('kpi-4-value').textContent = kpi4.value;
             document.getElementById('kpi-4-label').textContent = kpi4.label;
 
-            // Graphique 1 : Évolution des commandes (DONNÉES RÉELLES UNIQUEMENT)
             if (ordersLineChartInstance) ordersLineChartInstance.destroy();
             const ctx1 = document.getElementById('ordersLineChart').getContext('2d');
-            
             if (orders.length === 0) {
-                // État vide
                 ordersLineChartInstance = new Chart(ctx1, {
                     type: 'line',
                     data: { labels: [], datasets: [] },
-                    options: { 
-                        responsive: true, 
-                        maintainAspectRatio: false,
-                        plugins: { 
-                            title: { display: true, text: t.emptyStateChart },
-                            legend: { display: false }
-                        }
-                    }
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: t.emptyStateChart }, legend: { display: false } } }
                 });
             } else {
-                // Grouper les commandes par mois
                 const monthlyData = {};
                 const now = new Date();
                 for (let i = 5; i >= 0; i--) {
@@ -625,58 +1081,33 @@
                 orders.forEach(o => {
                     const orderDate = new Date(o.date);
                     const key = orderDate.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-US', { month: 'short' });
-                    if (monthlyData.hasOwnProperty(key)) {
-                        monthlyData[key]++;
-                    }
+                    if (monthlyData.hasOwnProperty(key)) monthlyData[key]++;
                 });
-                const labels = Object.keys(monthlyData);
-                const data = Object.values(monthlyData);
-
                 ordersLineChartInstance = new Chart(ctx1, {
                     type: 'line',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            label: t.chartOrdersLabel,
-                            data: data,
-                            borderColor: '#0056b3',
-                            backgroundColor: 'rgba(0, 86, 179, 0.1)',
-                            fill: true,
-                            tension: 0.4
-                        }]
-                    },
+                    data: { labels: Object.keys(monthlyData), datasets: [{ label: t.chartOrdersLabel, data: Object.values(monthlyData), borderColor: '#0056b3', backgroundColor: 'rgba(0, 86, 179, 0.1)', fill: true, tension: 0.4 }] },
                     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
                 });
             }
 
-            // Graphique 2 : État du parc matériel (DONNÉES RÉELLES UNIQUEMENT)
             if (equipmentDoughnutChartInstance) equipmentDoughnutChartInstance.destroy();
             const ctx2 = document.getElementById('equipmentDoughnutChart').getContext('2d');
-            
             if (equipment.length === 0) {
                 equipmentDoughnutChartInstance = new Chart(ctx2, {
                     type: 'doughnut',
                     data: { labels: [], datasets: [] },
-                    options: { 
-                        responsive: true, 
-                        maintainAspectRatio: false,
-                        plugins: { 
-                            title: { display: true, text: t.emptyStateChart }
-                        }
-                    }
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: t.emptyStateChart } } }
                 });
             } else {
-                const activeCount = equipment.filter(e => e.status === 'active').length;
-                const maintenanceCount = equipment.filter(e => e.status === 'maintenance').length;
-                
+                const operational = equipment.filter(e => e.status === 'operational').length;
+                const broken = equipment.filter(e => e.status === 'broken').length;
+                const maintenance = equipment.filter(e => e.status === 'maintenance').length;
+                const decommissioned = equipment.filter(e => e.status === 'decommissioned').length;
                 equipmentDoughnutChartInstance = new Chart(ctx2, {
                     type: 'doughnut',
                     data: {
-                        labels: [t.chartActive, t.chartMaintenance],
-                        datasets: [{
-                            data: [activeCount, maintenanceCount],
-                            backgroundColor: ['#28a745', '#dc3545']
-                        }]
+                        labels: [t.statusOperational, t.statusBroken, t.statusMaintenance, t.statusDecommissioned],
+                        datasets: [{ data: [operational, broken, maintenance, decommissioned], backgroundColor: ['#28a745', '#dc3545', '#ffc107', '#6c757d'] }]
                     },
                     options: { responsive: true, maintainAspectRatio: false }
                 });
@@ -684,19 +1115,11 @@
         }
 
         // ============================================
-        // MODULE 7 : NOTIFICATIONS (CORRIGÉ)
+        // NOTIFICATIONS (PRÉSERVÉ)
         // ============================================
         function addNotification(message, category = 'info', priority = 'info', targetEmail = null) {
             const notifs = DB.get('notifications');
-            notifs.unshift({ 
-                id: Date.now() + Math.random(), 
-                message, 
-                category, 
-                priority, 
-                targetEmail, // null = visible par tous (admin), sinon visible uniquement par cet utilisateur
-                date: new Date().toLocaleDateString(), 
-                read: false 
-            });
+            notifs.unshift({ id: Date.now() + Math.random(), message, category, priority, targetEmail, date: new Date().toLocaleDateString(), read: false });
             DB.set('notifications', notifs);
             updateBadges();
         }
@@ -704,21 +1127,16 @@
         function renderNotifications() {
             const user = DB.get('currentUser');
             let notifs = DB.get('notifications');
-            
-            // Filtrer par utilisateur : admin voit tout, sinon seulement ses notifs ou notifs globales
             if (user && user.type !== 'admin') {
                 notifs = notifs.filter(n => !n.targetEmail || n.targetEmail === user.email);
             }
-            
             const container = document.getElementById('notifications-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            
             if (notifs.length === 0) {
                 container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔔</div><p>${t.noNotifications}</p></div>`;
                 return;
             }
-            
             notifs.forEach(n => {
                 const priorityClass = n.priority === 'urgent' ? 'urgent' : (n.priority === 'warning' ? 'warning' : (n.priority === 'success' ? 'success' : 'info'));
                 const icon = n.priority === 'urgent' ? '🚨' : (n.priority === 'warning' ? '⚠️' : (n.priority === 'success' ? '✅' : 'ℹ️'));
@@ -735,40 +1153,13 @@
                         </div>
                     </div>`;
             });
-            // NE PLUS MARquer AUTO COMME LU
             updateBadges();
         }
 
-        function markAsRead(id) {
-            const notifs = DB.get('notifications');
-            const n = notifs.find(x => x.id === id);
-            if (n) n.read = true;
-            DB.set('notifications', notifs);
-            renderNotifications();
-            updateBadges();
-        }
-
-        function deleteNotif(id) {
-            let notifs = DB.get('notifications');
-            notifs = notifs.filter(x => x.id !== id);
-            DB.set('notifications', notifs);
-            renderNotifications();
-            updateBadges();
-        }
-
-        function markAllRead() {
-            const notifs = DB.get('notifications');
-            notifs.forEach(n => n.read = true);
-            DB.set('notifications', notifs);
-            renderNotifications();
-            updateBadges();
-        }
-
-        function clearNotifications() {
-            DB.set('notifications', []);
-            renderNotifications();
-            updateBadges();
-        }
+        function markAsRead(id) { const notifs = DB.get('notifications'); const n = notifs.find(x => x.id === id); if (n) n.read = true; DB.set('notifications', notifs); renderNotifications(); updateBadges(); }
+        function deleteNotif(id) { let notifs = DB.get('notifications'); notifs = notifs.filter(x => x.id !== id); DB.set('notifications', notifs); renderNotifications(); updateBadges(); }
+        function markAllRead() { const notifs = DB.get('notifications'); notifs.forEach(n => n.read = true); DB.set('notifications', notifs); renderNotifications(); updateBadges(); }
+        function clearNotifications() { DB.set('notifications', []); renderNotifications(); updateBadges(); }
 
         // ============================================
         // FONCTIONS EXISTANTES (PRÉSERVÉES)
@@ -778,10 +1169,7 @@
             const container = document.getElementById('pending-users-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (users.length === 0) { 
-                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">✅</div><p>${t.noPendingUsers}</p></div>`; 
-                return; 
-            }
+            if (users.length === 0) { container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">✅</div><p>${t.noPendingUsers}</p></div>`; return; }
             users.forEach(u => {
                 container.innerHTML += `<div class="supplier-card"><div class="supplier-info"><h4>${u.name}</h4><p>${u.type} | ${u.email}</p></div><div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-add" style="flex:1; font-size:14px;" onclick="validateUser('${u.email}')">${t.btnValidate}</button><button class="btn btn-remove" style="flex:1; font-size:14px; float:none;" onclick="rejectUser('${u.email}')">${t.btnReject}</button></div></div>`;
             });
@@ -793,10 +1181,7 @@
             if (user) {
                 user.status = 'validated';
                 DB.set('users', users);
-                addNotification(
-                    currentLang === 'fr' ? `Votre compte a été validé : ${user.name}` : `Your account has been validated: ${user.name}`,
-                    'system', 'success', email
-                );
+                addNotification(currentLang === 'fr' ? `Votre compte a été validé : ${user.name}` : `Your account has been validated: ${user.name}`, 'system', 'success', email);
                 renderAdmin();
                 updateBadges();
             }
@@ -807,12 +1192,7 @@
             const user = users.find(u => u.email === email);
             const filtered = users.filter(u => u.email !== email);
             DB.set('users', filtered);
-            if (user) {
-                addNotification(
-                    currentLang === 'fr' ? `Votre inscription a été rejetée : ${user.name}` : `Your registration was rejected: ${user.name}`,
-                    'system', 'warning', email
-                );
-            }
+            if (user) addNotification(currentLang === 'fr' ? `Votre inscription a été rejetée : ${user.name}` : `Your registration was rejected: ${user.name}`, 'system', 'warning', email);
             renderAdmin();
             updateBadges();
         }
@@ -824,10 +1204,7 @@
             const container = document.getElementById('products-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (filtered.length === 0) { 
-                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔍</div><p>${t.noProductsFound}</p></div>`; 
-                return; 
-            }
+            if (filtered.length === 0) { container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔍</div><p>${t.noProductsFound}</p></div>`; return; }
             filtered.forEach(p => {
                 container.innerHTML += `<div class="product-card"><div class="product-emoji">${p.emoji || '📦'}</div><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-price">${formatFCFA(p.price)}</div><button class="btn-add" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price})">${t.btnAddToCart}</button></div>`;
             });
@@ -861,33 +1238,14 @@
             if (cart.length === 0 || !user) return;
             const t = translations[currentLang];
             const total = cart.reduce((sum, item) => sum + item.price, 0);
-            const newOrder = {
-                id: 'CMD-' + Math.floor(1000 + Math.random() * 9000),
-                date: new Date().toLocaleDateString(),
-                items: cart.map(i => i.name).join(', '),
-                total: total,
-                status: 'processing',
-                buyer: user.name,
-                ownerEmail: user.email
-            };
+            const newOrder = { id: 'CMD-' + Math.floor(1000 + Math.random() * 9000), date: new Date().toLocaleDateString(), items: cart.map(i => i.name).join(', '), total: total, status: 'processing', buyer: user.name, ownerEmail: user.email };
             DB.push('orders', newOrder);
             DB.set('cart', []);
-            
-            // Notification pour l'acheteur
-            addNotification(
-                currentLang === 'fr' ? `Commande validée : ${newOrder.id}` : `Order validated: ${newOrder.id}`,
-                'order', 'success', user.email
-            );
-            
-            // Notification urgente pour tous les prestataires
+            addNotification(currentLang === 'fr' ? `Commande validée : ${newOrder.id}` : `Order validated: ${newOrder.id}`, 'order', 'success', user.email);
             const sellers = DB.get('users').filter(u => u.type === 'prestataire' && u.status === 'validated');
             sellers.forEach(seller => {
-                addNotification(
-                    currentLang === 'fr' ? `Nouvelle commande reçue : ${newOrder.id} de ${user.name}` : `New order received: ${newOrder.id} from ${user.name}`,
-                    'order', 'urgent', seller.email
-                );
+                addNotification(currentLang === 'fr' ? `Nouvelle commande reçue : ${newOrder.id} de ${user.name}` : `New order received: ${newOrder.id} from ${user.name}`, 'order', 'urgent', seller.email);
             });
-            
             alert(t.checkoutSuccess);
             showPage('orders-page');
             updateBadges();
@@ -898,30 +1256,11 @@
             const container = document.getElementById('orders-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (orders.length === 0) { 
-                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><p>${t.noOrders}</p></div>`; 
-                return; 
-            }
+            if (orders.length === 0) { container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><p>${t.noOrders}</p></div>`; return; }
             orders.forEach(o => {
                 const statusClass = o.status === 'processing' ? 'status-processing' : 'status-delivered';
                 const statusText = o.status === 'processing' ? t.statusProcessing : t.statusDelivered;
                 container.innerHTML += `<div class="order-card"><div class="order-info"><h4>${t.orderPrefix} ${o.id}</h4><p>${t.orderDate} ${o.date}</p><p>${o.items}</p><p><strong>${t.orderTotal} ${formatFCFA(o.total)}</strong></p></div><span class="status ${statusClass}">${statusText}</span></div>`;
-            });
-        }
-
-        function renderEquipment() {
-            const eq = DB.getMyData('equipment');
-            const container = document.getElementById('equipment-list');
-            const t = translations[currentLang];
-            container.innerHTML = '';
-            if (eq.length === 0) { 
-                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🏥</div><p>${t.noEquipment}</p></div>`; 
-                return; 
-            }
-            eq.forEach(e => {
-                const statusClass = e.status === 'maintenance' ? 'status-maintenance' : 'status-active';
-                const statusText = e.status === 'maintenance' ? t.statusMaintenance : t.statusActive;
-                container.innerHTML += `<div class="equipment-card"><div class="equipment-info"><h4>${e.name}</h4><p>${t.equipSerial} ${e.serial}</p><p>${t.equipLocation} ${e.location}</p></div><span class="status ${statusClass}">${statusText}</span></div>`;
             });
         }
 
@@ -930,10 +1269,7 @@
             const container = document.getElementById('tickets-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (tickets.length === 0) { 
-                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔧</div><p>${t.noTickets}</p></div>`; 
-                return; 
-            }
+            if (tickets.length === 0) { container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔧</div><p>${t.noTickets}</p></div>`; return; }
             tickets.forEach(tk => {
                 container.innerHTML += `<div class="ticket-card"><div class="ticket-info"><h4>${t.ticketPrefix} ${tk.id}</h4><p>${t.ticketEquip} ${tk.equipment}</p><p>${t.ticketIssue} ${tk.issue}</p><p>${t.ticketDate} ${tk.date}</p></div><span class="status status-processing">${t.statusInProgress}</span></div>`;
             });
@@ -950,10 +1286,7 @@
             const container = document.getElementById('my-products-list');
             const t = translations[currentLang];
             container.innerHTML = '';
-            if (products.length === 0) { 
-                container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><p>${t.noProducts}</p></div>`; 
-                return; 
-            }
+            if (products.length === 0) { container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><p>${t.noProducts}</p></div>`; return; }
             products.forEach(p => {
                 container.innerHTML += `<div class="product-card"><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-price">${formatFCFA(p.price)}</div></div>`;
             });
@@ -990,18 +1323,18 @@
                 statSales: "Ventes", statProducts: "Produits", statTotalUsers: "Utilisateurs", statPending: "En attente", statTotalOrders: "Commandes totales",
                 menuTitle: "Accès rapide", menuMarketplace: "Marketplace", menuCart: "Mon Panier", menuOrders: "Mes commandes",
                 menuEquipment: "Mes équipements", menuSav: "SAV", menuProfile: "Mon profil",
-                menuAddProduct: "Ajouter un produit", menuMyProducts: "Mes produits", menuAdmin: "Validation inscriptions",
+                menuAddProduct: "Ajouter un produit", menuMyProducts: "Mes produits", menuAdmin: "Validation inscriptions", menuBiomedical: "Parc biomédical",
                 btnLogout: "Déconnexion",
                 marketplaceTitle: "Marketplace", btnAddToCart: "Ajouter au panier", alertAdd: " ajouté au panier !", noProductsFound: "Aucun produit trouvé.",
                 cartTitle: "Mon Panier", cartEmpty: "Votre panier est vide.", cartTotal: "Total", btnCheckout: "Valider la commande", checkoutSuccess: "✅ Commande validée !",
-                ordersTitle: "Mes Commandes", noOrders: "Aucune commande pour le moment.", orderPrefix: "Commande #", orderDate: "Date: ", orderTotal: "Total: ",
-                statusProcessing: "En traitement", statusDelivered: "Livré", statusMaintenance: "En maintenance", statusActive: "Actif",
-                equipmentTitle: "Mes Équipements", noEquipment: "Aucun équipement enregistré.", equipSerial: "N° Série: ", equipLocation: "Service: ",
-                addEquipTitle: "Ajouter", equipNameLabel: "Nom *", equipSerialLabel: "N° Série *", equipLocationLabel: "Service *", btnSaveEquip: "Enregistrer",
+                ordersTitle: "Mes Commandes", noOrders: "Aucune commande.", orderPrefix: "Commande #", orderDate: "Date: ", orderTotal: "Total: ",
+                statusProcessing: "En traitement", statusDelivered: "Livré",
+                statusOperational: "Opérationnel", statusBroken: "En panne", statusMaintenance: "En maintenance", statusDecommissioned: "Hors service",
+                equipmentTitle: "Mes Équipements", noEquipment: "Aucun équipement enregistré.", equipSerial: "N° Série:", equipService: "Service:",
                 savTitle: "Service Après-Vente", noTickets: "Aucun ticket.", ticketPrefix: "Ticket #", ticketEquip: "Équipement: ", ticketIssue: "Problème: ", ticketDate: "Date: ", statusInProgress: "En cours",
                 profileTitle: "Mon Profil", profileName: "Nom", profileType: "Type", profileEmail: "Email", profileStatus: "Statut",
                 addProductTitle: "Ajouter un produit", prodNameLabel: "Nom *", prodDescLabel: "Description *", prodPriceLabel: "Prix (FCFA) *", btnSaveProduct: "Ajouter",
-                myProductsTitle: "Mes Produits", noProducts: "Aucun produit ajouté.",
+                myProductsTitle: "Mes Produits", noProducts: "Aucun produit.",
                 adminTitle: "Gestion des Inscriptions", adminSubtitle: "Validez ou rejetez les demandes.", noPendingUsers: "Aucune demande en attente.",
                 btnValidate: "✅ Valider", btnReject: "❌ Rejeter",
                 notifTitle: "Notifications", noNotifications: "Aucune notification.", btnClearNotif: "Tout effacer", btnMarkRead: "Tout marquer comme lu",
@@ -1010,13 +1343,72 @@
                 kpiTotalUsers: "Utilisateurs", kpiTotalOrders: "Commandes totales", kpiOrdersReceived: "Commandes reçues",
                 kpiProductsCount: "Produits", kpiActiveEquip: "Équipements actifs", kpiPendingTickets: "Tickets en cours",
                 chartOrdersTitle: "Évolution des commandes", chartEquipTitle: "État du parc matériel",
-                chartJan: "Jan", chartFeb: "Fév", chartMar: "Mar", chartApr: "Avr", chartMay: "Mai", chartJun: "Jun",
-                chartOrdersLabel: "Commandes", chartActive: "Actifs", chartMaintenance: "En maintenance",
-                emptyStateChart: "Aucune donnée disponible",
+                chartOrdersLabel: "Commandes", emptyStateChart: "Aucune donnée disponible",
                 registerSuccess: "✅ Inscription réussie ! En attente de validation.",
                 registerErrorExists: "❌ Cet email est déjà utilisé.",
                 loginError: "❌ Email ou mot de passe incorrect.",
-                loginPending: "⏳ Votre compte est en attente de validation."
+                loginPending: "⏳ Votre compte est en attente de validation.",
+                // BIOMÉDICAL
+                biomedicalDashboardTitle: "Parc Biomédical",
+                biomedicalMenuTitle: "Gestion du parc",
+                menuEquipList: "Liste des équipements",
+                menuEquipAdd: "Enregistrer un équipement",
+                menuInterventions: "Interventions & Pannes",
+                menuMaintenance: "Maintenances préventives",
+                menuTechnicians: "Techniciens",
+                kpiTotalEquip: "Total équipements",
+                kpiOperational: "Opérationnels",
+                kpiBroken: "En panne",
+                kpiMaintenance: "En maintenance",
+                alertBroken: "équipement(s) en panne - action requise",
+                alertUpcomingMaintenance: "maintenance(s) prévue(s) dans les 7 jours",
+                addEquipTitle: "Enregistrer un équipement",
+                addEquipInfo: "Un identifiant unique sera généré automatiquement.",
+                equipName: "Nom", equipId: "Identifiant", equipCategory: "Catégorie", equipBrand: "Marque",
+                equipModel: "Modèle", equipManufacturer: "Fabricant", equipSupplier: "Fournisseur",
+                equipAcquisition: "Date d'acquisition", equipServiceDate: "Date de mise en service",
+                equipWarranty: "Garantie (fin)", equipStatus: "État",
+                cat_imagerie: "Imagerie médicale", cat_laboratoire: "Équipement de laboratoire",
+                cat_chirurgie: "Matériel chirurgical", cat_monitoring: "Monitoring / Surveillance",
+                cat_reanimation: "Réanimation", cat_stérilisation: "Stérilisation", cat_autre: "Autre",
+                equipDetailTitle: "Détail de l'équipement",
+                equipHistoryTitle: "Historique des interventions",
+                btnDeclareBreakdown: "🚨 Déclarer une panne",
+                btnScheduleMaintenance: "📅 Planifier maintenance",
+                noInterventions: "Aucune intervention enregistrée.",
+                interventionsTitle: "Interventions & Pannes",
+                tabAll: "Toutes", tabBreakdown: "Pannes", tabPreventive: "Préventives", tabCurative: "Curatives",
+                btnNewIntervention: "Déclarer une intervention",
+                addInterventionTitle: "Déclarer une intervention",
+                interventionEquip: "Équipement concerné *", interventionType: "Type d'intervention *",
+                interventionDate: "Date *", interventionTechnician: "Technicien / Prestataire",
+                interventionDesc: "Description *", interventionStatus: "Statut", interventionCost: "Coût (FCFA)",
+                type_breakdown: "🚨 Panne déclarée", type_curative: "🔧 Maintenance curative", type_preventive: "📅 Maintenance préventive",
+                intStatus_pending: "En attente", intStatus_in_progress: "En cours", intStatus_completed: "Terminée",
+                selectEquipment: "-- Sélectionnez un équipement --",
+                maintenanceTitle: "Maintenances préventives",
+                maintenanceInfo: "Planifiez les entretiens réguliers de vos équipements pour éviter les pannes.",
+                noMaintenance: "Aucune maintenance planifiée.",
+                btnSchedule: "Planifier une maintenance",
+                addMaintenanceTitle: "Planifier une maintenance",
+                maintenanceEquip: "Équipement *", maintenanceNext: "Date de la prochaine maintenance *",
+                maintenanceFreq: "Fréquence", maintenanceDesc: "Description",
+                freq_once: "Ponctuelle", freq_monthly: "Mensuelle", freq_quarterly: "Trimestrielle",
+                freq_biannual: "Semestrielle", freq_annual: "Annuelle",
+                nextDate: "Prochaine date", frequency: "Fréquence",
+                overdue: "En retard", today: "Aujourd'hui", days: "jour(s)",
+                markDone: "Marquer terminée",
+                autoMaintenance: "Maintenance automatique",
+                maintenanceCompleted: "✅ Maintenance terminée et enregistrée.",
+                techniciansTitle: "Techniciens & Prestataires",
+                noTechnicians: "Aucun technicien enregistré.",
+                btnAddTech: "Ajouter un technicien",
+                addTechTitle: "Ajouter un technicien",
+                techName: "Nom complet *", techSpecialty: "Spécialité *", techCompany: "Entreprise / Organisme",
+                techPhone: "Téléphone", techEmail: "Email",
+                specialty: "Spécialité", delete: "Supprimer", confirmDelete: "Confirmer la suppression ?",
+                btnSaveEquip: "Enregistrer", btnSaveIntervention: "Enregistrer", btnSaveMaintenance: "Planifier", btnSaveTech: "Enregistrer",
+                btnAddEquipText: "Enregistrer un équipement"
             },
             en: {
                 welcome: "Welcome to MEDIFLOW", subtitle: "Independent medical platform.",
@@ -1030,18 +1422,18 @@
                 statSales: "Sales", statProducts: "Products", statTotalUsers: "Users", statPending: "Pending", statTotalOrders: "Total Orders",
                 menuTitle: "Quick Access", menuMarketplace: "Marketplace", menuCart: "My Cart", menuOrders: "My Orders",
                 menuEquipment: "My Equipment", menuSav: "After-Sales", menuProfile: "My Profile",
-                menuAddProduct: "Add a product", menuMyProducts: "My Products", menuAdmin: "Validate Registrations",
+                menuAddProduct: "Add a product", menuMyProducts: "My Products", menuAdmin: "Validate Registrations", menuBiomedical: "Biomedical Fleet",
                 btnLogout: "Log out",
                 marketplaceTitle: "Marketplace", btnAddToCart: "Add to cart", alertAdd: " added to cart!", noProductsFound: "No products found.",
                 cartTitle: "My Cart", cartEmpty: "Your cart is empty.", cartTotal: "Total", btnCheckout: "Checkout", checkoutSuccess: "✅ Order validated!",
-                ordersTitle: "My Orders", noOrders: "No orders yet.", orderPrefix: "Order #", orderDate: "Date: ", orderTotal: "Total: ",
-                statusProcessing: "Processing", statusDelivered: "Delivered", statusMaintenance: "Maintenance", statusActive: "Active",
-                equipmentTitle: "My Equipment", noEquipment: "No equipment registered.", equipSerial: "Serial No: ", equipLocation: "Dept: ",
-                addEquipTitle: "Add", equipNameLabel: "Name *", equipSerialLabel: "Serial No *", equipLocationLabel: "Dept *", btnSaveEquip: "Save",
+                ordersTitle: "My Orders", noOrders: "No orders.", orderPrefix: "Order #", orderDate: "Date: ", orderTotal: "Total: ",
+                statusProcessing: "Processing", statusDelivered: "Delivered",
+                statusOperational: "Operational", statusBroken: "Broken", statusMaintenance: "In Maintenance", statusDecommissioned: "Decommissioned",
+                equipmentTitle: "My Equipment", noEquipment: "No equipment registered.", equipSerial: "Serial No:", equipService: "Dept:",
                 savTitle: "After-Sales Service", noTickets: "No tickets.", ticketPrefix: "Ticket #", ticketEquip: "Equipment: ", ticketIssue: "Issue: ", ticketDate: "Date: ", statusInProgress: "In Progress",
                 profileTitle: "My Profile", profileName: "Name", profileType: "Type", profileEmail: "Email", profileStatus: "Status",
                 addProductTitle: "Add a product", prodNameLabel: "Name *", prodDescLabel: "Description *", prodPriceLabel: "Price (FCFA) *", btnSaveProduct: "Add",
-                myProductsTitle: "My Products", noProducts: "No products added.",
+                myProductsTitle: "My Products", noProducts: "No products.",
                 adminTitle: "Registration Management", adminSubtitle: "Validate or reject requests.", noPendingUsers: "No pending requests.",
                 btnValidate: "✅ Validate", btnReject: "❌ Reject",
                 notifTitle: "Notifications", noNotifications: "No notifications.", btnClearNotif: "Clear all", btnMarkRead: "Mark all as read",
@@ -1050,13 +1442,72 @@
                 kpiTotalUsers: "Users", kpiTotalOrders: "Total Orders", kpiOrdersReceived: "Orders Received",
                 kpiProductsCount: "Products", kpiActiveEquip: "Active Equipment", kpiPendingTickets: "Pending Tickets",
                 chartOrdersTitle: "Orders Trend", chartEquipTitle: "Equipment Status",
-                chartJan: "Jan", chartFeb: "Feb", chartMar: "Mar", chartApr: "Apr", chartMay: "May", chartJun: "Jun",
-                chartOrdersLabel: "Orders", chartActive: "Active", chartMaintenance: "Maintenance",
-                emptyStateChart: "No data available",
+                chartOrdersLabel: "Orders", emptyStateChart: "No data available",
                 registerSuccess: "✅ Registration successful! Pending validation.",
                 registerErrorExists: "❌ This email is already in use.",
                 loginError: "❌ Incorrect email or password.",
-                loginPending: "⏳ Your account is pending validation."
+                loginPending: "⏳ Your account is pending validation.",
+                // BIOMEDICAL
+                biomedicalDashboardTitle: "Biomedical Fleet",
+                biomedicalMenuTitle: "Fleet Management",
+                menuEquipList: "Equipment List",
+                menuEquipAdd: "Register Equipment",
+                menuInterventions: "Interventions & Breakdowns",
+                menuMaintenance: "Preventive Maintenance",
+                menuTechnicians: "Technicians",
+                kpiTotalEquip: "Total Equipment",
+                kpiOperational: "Operational",
+                kpiBroken: "Broken",
+                kpiMaintenance: "In Maintenance",
+                alertBroken: "equipment(s) broken - action required",
+                alertUpcomingMaintenance: "maintenance(s) scheduled in the next 7 days",
+                addEquipTitle: "Register Equipment",
+                addEquipInfo: "A unique ID will be generated automatically.",
+                equipName: "Name", equipId: "ID", equipCategory: "Category", equipBrand: "Brand",
+                equipModel: "Model", equipManufacturer: "Manufacturer", equipSupplier: "Supplier",
+                equipAcquisition: "Acquisition Date", equipServiceDate: "Commissioning Date",
+                equipWarranty: "Warranty (end)", equipStatus: "Status",
+                cat_imagerie: "Medical Imaging", cat_laboratoire: "Laboratory Equipment",
+                cat_chirurgie: "Surgical Equipment", cat_monitoring: "Monitoring",
+                cat_reanimation: "Resuscitation", cat_stérilisation: "Sterilization", cat_autre: "Other",
+                equipDetailTitle: "Equipment Details",
+                equipHistoryTitle: "Intervention History",
+                btnDeclareBreakdown: "🚨 Declare Breakdown",
+                btnScheduleMaintenance: "📅 Schedule Maintenance",
+                noInterventions: "No interventions recorded.",
+                interventionsTitle: "Interventions & Breakdowns",
+                tabAll: "All", tabBreakdown: "Breakdowns", tabPreventive: "Preventive", tabCurative: "Curative",
+                btnNewIntervention: "Declare Intervention",
+                addInterventionTitle: "Declare Intervention",
+                interventionEquip: "Equipment *", interventionType: "Intervention Type *",
+                interventionDate: "Date *", interventionTechnician: "Technician / Provider",
+                interventionDesc: "Description *", interventionStatus: "Status", interventionCost: "Cost (FCFA)",
+                type_breakdown: "🚨 Breakdown", type_curative: "🔧 Curative Maintenance", type_preventive: "📅 Preventive Maintenance",
+                intStatus_pending: "Pending", intStatus_in_progress: "In Progress", intStatus_completed: "Completed",
+                selectEquipment: "-- Select equipment --",
+                maintenanceTitle: "Preventive Maintenance",
+                maintenanceInfo: "Schedule regular maintenance to prevent breakdowns.",
+                noMaintenance: "No maintenance scheduled.",
+                btnSchedule: "Schedule Maintenance",
+                addMaintenanceTitle: "Schedule Maintenance",
+                maintenanceEquip: "Equipment *", maintenanceNext: "Next Maintenance Date *",
+                maintenanceFreq: "Frequency", maintenanceDesc: "Description",
+                freq_once: "One-time", freq_monthly: "Monthly", freq_quarterly: "Quarterly",
+                freq_biannual: "Biannual", freq_annual: "Annual",
+                nextDate: "Next Date", frequency: "Frequency",
+                overdue: "Overdue", today: "Today", days: "day(s)",
+                markDone: "Mark as Done",
+                autoMaintenance: "Automatic maintenance",
+                maintenanceCompleted: "✅ Maintenance completed and recorded.",
+                techniciansTitle: "Technicians & Providers",
+                noTechnicians: "No technicians registered.",
+                btnAddTech: "Add Technician",
+                addTechTitle: "Add Technician",
+                techName: "Full Name *", techSpecialty: "Specialty *", techCompany: "Company / Organization",
+                techPhone: "Phone", techEmail: "Email",
+                specialty: "Specialty", delete: "Delete", confirmDelete: "Confirm deletion?",
+                btnSaveEquip: "Save", btnSaveIntervention: "Save", btnSaveMaintenance: "Schedule", btnSaveTech: "Save",
+                btnAddEquipText: "Register Equipment"
             }
         };
 
@@ -1064,6 +1515,7 @@
 
         function updateLanguage() {
             const t = translations[currentLang];
+            // Éléments existants
             document.getElementById('welcome-text').textContent = t.welcome;
             document.getElementById('subtitle-text').textContent = t.subtitle;
             document.getElementById('btn-register').textContent = t.btnRegister;
@@ -1091,6 +1543,7 @@
             document.getElementById('menu-cart').textContent = t.menuCart;
             document.getElementById('menu-orders').textContent = t.menuOrders;
             document.getElementById('menu-equipment').textContent = t.menuEquipment;
+            document.getElementById('menu-biomedical').textContent = t.menuBiomedical;
             document.getElementById('menu-sav').textContent = t.menuSav;
             document.getElementById('menu-profile').textContent = t.menuProfile;
             document.getElementById('menu-add-product').textContent = t.menuAddProduct;
@@ -1103,11 +1556,6 @@
             document.getElementById('btn-checkout').textContent = t.btnCheckout;
             document.getElementById('orders-title').textContent = t.ordersTitle;
             document.getElementById('equipment-title').textContent = t.equipmentTitle;
-            document.getElementById('add-equip-title').textContent = t.addEquipTitle;
-            document.getElementById('equip-name-label').textContent = t.equipNameLabel;
-            document.getElementById('equip-serial-label').textContent = t.equipSerialLabel;
-            document.getElementById('equip-location-label').textContent = t.equipLocationLabel;
-            document.getElementById('btn-save-equip').textContent = t.btnSaveEquip;
             document.getElementById('sav-title').textContent = t.savTitle;
             document.getElementById('add-ticket-title').textContent = t.savTitle;
             document.getElementById('ticket-equip-label').textContent = t.ticketEquip;
@@ -1128,6 +1576,74 @@
             document.getElementById('analytics-title').textContent = t.analyticsTitle;
             document.getElementById('chart-orders-title').textContent = t.chartOrdersTitle;
             document.getElementById('chart-equip-title').textContent = t.chartEquipTitle;
+            
+            // BIOMÉDICAL
+            document.getElementById('biomedical-dashboard-title').textContent = t.biomedicalDashboardTitle;
+            document.getElementById('biomedical-menu-title').textContent = t.biomedicalMenuTitle;
+            document.getElementById('menu-equip-list').textContent = t.menuEquipList;
+            document.getElementById('menu-equip-add').textContent = t.menuEquipAdd;
+            document.getElementById('menu-interventions').textContent = t.menuInterventions;
+            document.getElementById('menu-maintenance').textContent = t.menuMaintenance;
+            document.getElementById('menu-technicians').textContent = t.menuTechnicians;
+            document.getElementById('kpi-total-equip-label').textContent = t.kpiTotalEquip;
+            document.getElementById('kpi-operational-label').textContent = t.kpiOperational;
+            document.getElementById('kpi-broken-label').textContent = t.kpiBroken;
+            document.getElementById('kpi-maintenance-label').textContent = t.kpiMaintenance;
+            document.getElementById('add-equip-title').textContent = t.addEquipTitle;
+            document.getElementById('add-equip-info').textContent = t.addEquipInfo;
+            document.getElementById('equip-name-label').textContent = t.equipName + ' *';
+            document.getElementById('equip-category-label').textContent = t.equipCategory + ' *';
+            document.getElementById('equip-brand-label').textContent = t.equipBrand;
+            document.getElementById('equip-model-label').textContent = t.equipModel;
+            document.getElementById('equip-serial-label').textContent = t.equipSerial.replace(':', '') + ' *';
+            document.getElementById('equip-manufacturer-label').textContent = t.equipManufacturer;
+            document.getElementById('equip-supplier-label').textContent = t.equipSupplier;
+            document.getElementById('equip-service-label').textContent = t.equipService.replace(':', '') + ' *';
+            document.getElementById('equip-acquisition-label').textContent = t.equipAcquisition;
+            document.getElementById('equip-service-date-label').textContent = t.equipServiceDate;
+            document.getElementById('equip-warranty-label').textContent = t.equipWarranty;
+            document.getElementById('btn-save-equip').textContent = t.btnSaveEquip;
+            document.getElementById('btn-add-equip-text').textContent = t.btnAddEquipText;
+            document.getElementById('equip-detail-title').textContent = t.equipDetailTitle;
+            document.getElementById('equip-history-title').textContent = t.equipHistoryTitle;
+            document.getElementById('btn-declare-breakdown').textContent = t.btnDeclareBreakdown;
+            document.getElementById('btn-schedule-maintenance').textContent = t.btnScheduleMaintenance;
+            document.getElementById('interventions-title').textContent = t.interventionsTitle;
+            document.getElementById('tab-all').textContent = t.tabAll;
+            document.getElementById('tab-breakdown').textContent = t.tabBreakdown;
+            document.getElementById('tab-preventive').textContent = t.tabPreventive;
+            document.getElementById('tab-curative').textContent = t.tabCurative;
+            document.getElementById('btn-new-intervention-text').textContent = t.btnNewIntervention;
+            document.getElementById('add-intervention-title').textContent = t.addInterventionTitle;
+            document.getElementById('intervention-equip-label').textContent = t.interventionEquip;
+            document.getElementById('intervention-type-label').textContent = t.interventionType;
+            document.getElementById('intervention-date-label').textContent = t.interventionDate;
+            document.getElementById('intervention-technician-label').textContent = t.interventionTechnician;
+            document.getElementById('intervention-desc-label').textContent = t.interventionDesc;
+            document.getElementById('intervention-status-label').textContent = t.interventionStatus;
+            document.getElementById('intervention-cost-label').textContent = t.interventionCost;
+            document.getElementById('btn-save-intervention').textContent = t.btnSaveIntervention;
+            document.getElementById('maintenance-title').textContent = t.maintenanceTitle;
+            document.getElementById('maintenance-info').textContent = t.maintenanceInfo;
+            document.getElementById('btn-schedule-text').textContent = t.btnSchedule;
+            document.getElementById('add-maintenance-title').textContent = t.addMaintenanceTitle;
+            document.getElementById('maintenance-equip-label').textContent = t.maintenanceEquip;
+            document.getElementById('maintenance-next-label').textContent = t.maintenanceNext;
+            document.getElementById('maintenance-freq-label').textContent = t.maintenanceFreq;
+            document.getElementById('maintenance-desc-label').textContent = t.maintenanceDesc;
+            document.getElementById('btn-save-maintenance').textContent = t.btnSaveMaintenance;
+            document.getElementById('technicians-title').textContent = t.techniciansTitle;
+            document.getElementById('btn-add-tech-text').textContent = t.btnAddTech;
+            document.getElementById('add-tech-title').textContent = t.addTechTitle;
+            document.getElementById('tech-name-label').textContent = t.techName;
+            document.getElementById('tech-specialty-label').textContent = t.techSpecialty;
+            document.getElementById('tech-company-label').textContent = t.techCompany;
+            document.getElementById('tech-phone-label').textContent = t.techPhone;
+            document.getElementById('tech-email-label').textContent = t.techEmail;
+            document.getElementById('btn-save-tech').textContent = t.btnSaveTech;
+            
+            document.getElementById('search-equipment').placeholder = t.menuEquipList;
+            
             updateDashboardUI();
             document.documentElement.lang = currentLang;
         }
@@ -1137,6 +1653,9 @@
             updateLanguage();
         });
 
+        // ============================================
+        // FORMULAIRES EXISTANTS (PRÉSERVÉS)
+        // ============================================
         document.getElementById('register-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = document.getElementById('email').value;
@@ -1153,22 +1672,11 @@
                 status: 'pending'
             };
             DB.push('users', newUser);
-            
-            // Notification pour les admins
             const admins = DB.get('users').filter(u => u.type === 'admin');
             admins.forEach(admin => {
-                addNotification(
-                    currentLang === 'fr' ? `Nouvelle inscription : ${newUser.name} (${newUser.type})` : `New registration: ${newUser.name} (${newUser.type})`,
-                    'system', 'warning', admin.email
-                );
+                addNotification(currentLang === 'fr' ? `Nouvelle inscription : ${newUser.name} (${newUser.type})` : `New registration: ${newUser.name} (${newUser.type})`, 'system', 'warning', admin.email);
             });
-            
-            // Notification pour l'utilisateur
-            addNotification(
-                currentLang === 'fr' ? `Inscription reçue. En attente de validation.` : `Registration received. Pending validation.`,
-                'system', 'info', email
-            );
-            
+            addNotification(currentLang === 'fr' ? `Inscription reçue. En attente de validation.` : `Registration received. Pending validation.`, 'system', 'info', email);
             alert(translations[currentLang].registerSuccess);
             document.getElementById('register-form').reset();
             showPage('home-page');
@@ -1182,79 +1690,124 @@
             const users = DB.get('users');
             const user = users.find(u => u.email === email && (u.passwordHash === passwordHash || u.password === password));
             if (user) {
-                if (user.status === 'pending') {
-                    alert(translations[currentLang].loginPending);
-                    return;
-                }
-                // Migration : si l'utilisateur a encore un mot de passe en clair, le hasher
-                if (user.password && !user.passwordHash) {
-                    user.passwordHash = hashPassword(user.password);
-                    delete user.password;
-                    DB.set('users', users);
-                }
+                if (user.status === 'pending') { alert(translations[currentLang].loginPending); return; }
+                if (user.password && !user.passwordHash) { user.passwordHash = hashPassword(user.password); delete user.password; DB.set('users', users); }
                 localStorage.setItem('mf_currentUser', JSON.stringify(user));
                 showPage('dashboard-page');
-            } else {
-                alert(translations[currentLang].loginError);
-            }
-        });
-
-        document.getElementById('add-equipment-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const newEquip = {
-                name: document.getElementById('equip-name').value,
-                serial: document.getElementById('equip-serial').value,
-                location: document.getElementById('equip-location').value,
-                date: new Date().toLocaleDateString(),
-                status: 'active'
-            };
-            DB.pushMyData('equipment', newEquip);
-            addNotification(
-                currentLang === 'fr' ? `Nouvel équipement ajouté : ${newEquip.name}` : `New equipment added: ${newEquip.name}`,
-                'equipment', 'info'
-            );
-            alert('✅ OK'); 
-            document.getElementById('add-equipment-form').reset(); 
-            showPage('equipment-page');
+            } else { alert(translations[currentLang].loginError); }
         });
 
         document.getElementById('add-ticket-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const newTicket = {
-                id: 'SAV-' + Math.floor(1000 + Math.random() * 9000),
-                equipment: document.getElementById('ticket-equip').value,
-                issue: document.getElementById('ticket-issue').value,
-                date: new Date().toLocaleDateString(),
-                status: 'processing'
-            };
+            const newTicket = { id: 'SAV-' + Math.floor(1000 + Math.random() * 9000), equipment: document.getElementById('ticket-equip').value, issue: document.getElementById('ticket-issue').value, date: new Date().toLocaleDateString(), status: 'processing' };
             DB.pushMyData('tickets', newTicket);
-            addNotification(
-                currentLang === 'fr' ? `Nouveau ticket créé : ${newTicket.id}` : `New ticket created: ${newTicket.id}`,
-                'ticket', 'info'
-            );
-            alert('✅ OK'); 
-            document.getElementById('add-ticket-form').reset(); 
-            showPage('sav-page');
+            alert('✅ OK'); document.getElementById('add-ticket-form').reset(); showPage('sav-page');
         });
 
         document.getElementById('add-product-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const newProduct = {
-                id: 'c-' + Date.now(),
-                name: document.getElementById('prod-name').value,
-                desc: document.getElementById('prod-desc').value,
-                price: parseFloat(document.getElementById('prod-price').value),
-                emoji: '📦'
-            };
+            const newProduct = { id: 'c-' + Date.now(), name: document.getElementById('prod-name').value, desc: document.getElementById('prod-desc').value, price: parseFloat(document.getElementById('prod-price').value), emoji: '📦' };
             DB.pushMyData('custom_products', newProduct);
-            addNotification(
-                currentLang === 'fr' ? `Nouveau produit ajouté : ${newProduct.name}` : `New product added: ${newProduct.name}`,
-                'product', 'info'
-            );
-            alert('✅ OK'); 
-            document.getElementById('add-product-form').reset(); 
-            showPage('my-products-page');
+            alert('✅ OK'); document.getElementById('add-product-form').reset(); showPage('my-products-page');
         });
+
+        // ============================================
+        // FORMULAIRES BIOMÉDICAUX (NOUVEAUX)
+        // ============================================
+        document.getElementById('add-equipment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const newEquip = {
+                id: generateEquipmentId(),
+                name: document.getElementById('equip-name').value,
+                category: document.getElementById('equip-category').value,
+                brand: document.getElementById('equip-brand').value,
+                model: document.getElementById('equip-model').value,
+                serial: document.getElementById('equip-serial').value,
+                manufacturer: document.getElementById('equip-manufacturer').value,
+                supplier: document.getElementById('equip-supplier').value,
+                service: document.getElementById('equip-service').value,
+                acquisitionDate: document.getElementById('equip-acquisition').value,
+                serviceDate: document.getElementById('equip-service-date').value,
+                warranty: document.getElementById('equip-warranty').value,
+                status: 'operational',
+                date: new Date().toLocaleDateString()
+            };
+            DB.pushMyData('equipment', newEquip);
+            addNotification(currentLang === 'fr' ? `Nouvel équipement enregistré : ${newEquip.name} (${newEquip.id})` : `New equipment registered: ${newEquip.name} (${newEquip.id})`, 'equipment', 'success');
+            alert('✅ ' + (currentLang === 'fr' ? 'Équipement enregistré avec succès !' : 'Equipment registered successfully!') + '\nID: ' + newEquip.id);
+            document.getElementById('add-equipment-form').reset();
+            showPage('equipment-page');
+        });
+
+        document.getElementById('add-intervention-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const equipmentId = document.getElementById('intervention-equip').value;
+            const type = document.getElementById('intervention-type').value;
+            
+            const newIntervention = {
+                id: 'INT-' + Date.now(),
+                equipmentId: equipmentId,
+                type: type,
+                date: document.getElementById('intervention-date').value,
+                technician: document.getElementById('intervention-technician').value,
+                description: document.getElementById('intervention-desc').value,
+                status: document.getElementById('intervention-status').value,
+                cost: parseFloat(document.getElementById('intervention-cost').value) || 0
+            };
+            DB.pushMyData('interventions', newIntervention);
+
+            // Si c'est une panne, mettre l'équipement en statut "broken"
+            if (type === 'breakdown') {
+                const equipment = DB.get('equipment');
+                const equip = equipment.find(eq => eq.id === equipmentId);
+                if (equip) {
+                    equip.status = 'broken';
+                    DB.set('equipment', equipment);
+                }
+            }
+
+            addNotification(currentLang === 'fr' ? `Intervention enregistrée : ${t['type_' + type]}` : `Intervention recorded: ${t['type_' + type]}`, 'intervention', 'info');
+            alert('✅ OK');
+            document.getElementById('add-intervention-form').reset();
+            showPage('interventions-page');
+        });
+
+        document.getElementById('add-maintenance-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newPlan = {
+                id: 'MP-' + Date.now(),
+                equipmentId: document.getElementById('maintenance-equip').value,
+                nextDate: document.getElementById('maintenance-next').value,
+                frequency: document.getElementById('maintenance-freq').value,
+                description: document.getElementById('maintenance-desc').value
+            };
+            DB.pushMyData('maintenance_plans', newPlan);
+            addNotification(translations[currentLang].maintenanceCompleted, 'maintenance', 'success');
+            alert('✅ OK');
+            document.getElementById('add-maintenance-form').reset();
+            showPage('maintenance-page');
+        });
+
+        document.getElementById('add-technician-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newTech = {
+                id: 'TECH-' + Date.now(),
+                name: document.getElementById('tech-name').value,
+                specialty: document.getElementById('tech-specialty').value,
+                company: document.getElementById('tech-company').value,
+                phone: document.getElementById('tech-phone').value,
+                email: document.getElementById('tech-email').value
+            };
+            DB.pushMyData('technicians', newTech);
+            alert('✅ OK');
+            document.getElementById('add-technician-form').reset();
+            showPage('technicians-page');
+        });
+
+        // Date par défaut pour intervention = aujourd'hui
+        document.getElementById('intervention-date').valueAsDate = new Date();
 
         updateLanguage();
         updateBadges();
